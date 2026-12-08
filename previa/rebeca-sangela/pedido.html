@@ -59,9 +59,9 @@
      <div class="fields">
       <label class="f full">Seu nome<input id="nm" autocomplete="name" placeholder="Como posso te chamar?"></label>
       <label class="f">CEP do preparo<input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cepmsg" id="cepmsg" aria-live="polite"></div></label>
-      <label class="f">Data preferida<input id="dt" type="date"></label>
-      <label class="f">Turno<select id="tn"><option>Manhã</option><option>Tarde</option><option>Dia inteiro</option></select></label>
-      <label class="f">Porções<select id="po"><option>Individuais</option><option>Familiares</option></select></label>
+      <div class="f">Data preferida<button type="button" class="fbtn" id="dtb"><span id="dtl">Escolher data</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>
+      <div class="f">Turno<div class="seg" id="tn" role="radiogroup" aria-label="Turno"><button type="button" role="radio" data-v="Manhã" aria-checked="true">Manhã</button><button type="button" role="radio" data-v="Tarde" aria-checked="false">Tarde</button><button type="button" role="radio" data-v="Dia inteiro" aria-checked="false">Dia todo</button></div></div>
+      <div class="f">Porções<div class="seg" id="po" role="radiogroup" aria-label="Porções"><button type="button" role="radio" data-v="Individuais" aria-checked="true">Individuais</button><button type="button" role="radio" data-v="Familiares" aria-checked="false">Familiares</button></div></div>
       <label class="f full">Alergias, restrições ou observações<textarea id="ob" placeholder="Ex.: sem lactose, não como coentro, sigo plano da nutricionista..."></textarea></label>
      </div>
     </div>

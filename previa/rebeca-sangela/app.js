@@ -20,12 +20,34 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const NB=B.map(norm);
+const fmtD=s=>{const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
+/* folha (bottom sheet) e confirmação de saída, sem nada com cara de sistema */
+document.body.insertAdjacentHTML('beforeend',`<div class="sh" id="sh" aria-hidden="true"><div class="sh-bg" data-x></div><div class="sh-p" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sh-h"><b id="sht"></b><button type="button" class="sh-x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shb"></div></div></div>
+<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p id="exd">Fica mais um pouquinho. Dá para montar o seu pacote em dois minutos.</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
+let shOpen=false,shFn=null,exOpen=false;
+function openSheet(title,html,fn){$('#sht').textContent=title;$('#shb').innerHTML=html;shFn=fn;$('#sh').classList.add('o');$('#sh').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');if(!shOpen){shOpen=true;history.pushState({g:'sheet'},'')}setTimeout(()=>{const f=$('#shb [aria-pressed=true],#shb .day.on,#shb button:not([disabled])');f&&f.focus({preventScroll:true})},60)}
+function hideSheet(){shOpen=false;$('#sh').classList.remove('o');$('#sh').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')}
+function closeSheet(){if(shOpen)history.back()}
+$('#sh').addEventListener('click',e=>{if(e.target.closest('[data-x]')){closeSheet();return}shFn&&shFn(e)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(shOpen)closeSheet();else if(exOpen)hideExit()}});
+const inSite=(()=>{try{return document.referrer&&new URL(document.referrer).pathname.includes('/rebeca-sangela/')}catch(_){return false}})();
+function showExit(){exOpen=true;const pd=!!$('#qty');$('#exd').textContent=pd?'O seu pedido ainda não foi enviado. Se sair agora, ele não chega até a Rebeca.':'Fica mais um pouquinho. Dá para montar o seu pacote em dois minutos.';$('#ex').classList.add('o');$('#ex').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('.ex-stay').focus(),60)}
+function hideExit(){exOpen=false;$('#ex').classList.remove('o');$('#ex').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')}
+if(!inSite&&!(history.state&&history.state.g)){history.replaceState({g:'base'},'');history.pushState({g:'top'},'')}
+addEventListener('popstate',e=>{
+ if(shOpen){hideSheet();return}
+ if(e.state&&e.state.g==='base'){history.pushState({g:'top'},'');if(exOpen)hideExit();else showExit()}
+});
+$('.ex-stay').onclick=hideExit;
+$('.ex-bg').onclick=hideExit;
+$('.ex-go').onclick=()=>{hideExit();history.go(-2);setTimeout(()=>{try{window.close()}catch(_){}},400)};
 
 if($('#cards'))$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span><span class="pr">${brl(p.v)}</span><span class="pu">${brl(p.v/u)} cada</span></span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
 if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big':''}${i>2?' hide':''}"><p>${esc(q.t)}</p><footer><span class="av">${esc(q.n.replace(/[^A-Za-zÀ-ú ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span><b>${esc(q.n)}</b>${esc(q.s)}</span></footer></blockquote>`).join('');$('#more').onclick=()=>{document.querySelectorAll('.q.hide').forEach(x=>x.classList.remove('hide'));$('#more').remove()}}
 
 if($('#qty')){
-const S={u:20,ex:0,buy:false,act:0,menus:[]};
+const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais'};
+try{const sv=JSON.parse(sessionStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
 const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
 const done=m=>m.carb&&m.prot&&m.acomp;
@@ -34,7 +56,7 @@ function renderQty(){$('#qty').innerHTML=P.map(p=>`<button class="chip" data-u="
 function renderMenus(){
  $('#tabs').innerHTML=S.menus.map((m,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===S.act}"><i class="${done(m)?'ok':''}"></i>Cardápio ${i+1}</button>`).join('');
  const m=S.menus[S.act];
- $('#menu').innerHTML=Object.keys(M).map(k=>`<div class="cat"><h4>${CL[k]}</h4><div class="chips dk">${M[k].map(o=>`<button class="chip" data-k="${k}" data-o="${esc(o)}" aria-pressed="${m[k]===o}">${esc(o)}</button>`).join('')}</div><select class="sel" data-k="${k}" aria-label="${CL[k]}"><option value="">Escolher ou deixar que eu sugira</option>${M[k].map(o=>`<option${m[k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`).join('');
+ $('#menu').innerHTML=Object.keys(M).map(k=>`<div class="cat"><h4>${CL[k]}</h4><div class="chips dk">${M[k].map(o=>`<button class="chip" data-k="${k}" data-o="${esc(o)}" aria-pressed="${m[k]===o}">${esc(o)}</button>`).join('')}</div><button type="button" class="fbtn sel${m[k]?' has':''}" data-k="${k}"><span>${m[k]?esc(m[k]):'Escolher ou deixar que eu sugira'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg></button></div>`).join('');
 }
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
@@ -43,16 +65,19 @@ function calc(){
  $('#s2').textContent=brl(t-200);
  $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(m.carb||m.prot||m.acomp?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;$('#exn').textContent=S.ex;
+ try{sessionStorage.setItem('rs_pedido',JSON.stringify({S,f:{nm:$('#nm').value,cep:$('#cep').value,ob:$('#ob').value}}))}catch(_){}
+ $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
+ document.querySelectorAll('#tn button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.tn));document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
  $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg(t,p))}`;
 }
 function msg(t,p){
- const v=id=>$(id).value.trim();const dt=v('#dt');
- const d=dt?dt.split('-').reverse().join('/'):'a combinar';
+ const v=id=>$(id).value.trim();
+ const d=S.dt?S.dt.split('-').reverse().join('/'):'a combinar';
  const L=[`Olá, Rebeca! Montei meu pacote pelo site:`,``,`*Pacote:* ${S.u} marmitas (${brl(p.v)})`];
  S.menus.forEach((m,i)=>L.push(`*Cardápio ${i+1}:* ${m.carb||m.prot||m.acomp?[m.carb||'carboidrato a definir',m.prot||'proteína a definir',m.acomp||'acompanhamento a definir'].join(', '):'a definir com você'}`));
  if(S.ex)L.push(`*Cardápios extras:* ${S.ex} (${brl(S.ex*50)})`);
  L.push(`*Serviço de compras:* ${S.buy?'sim (R$ 200)':'não, eu compro pela lista'}`);
- L.push(`*Porções:* ${v('#po')}`,`*Data preferida:* ${d}, ${v('#tn').toLowerCase()}`);
+ L.push(`*Porções:* ${S.po}`,`*Data preferida:* ${d}, ${S.tn.toLowerCase()}`);
  const c=v('#cep');if(c)L.push(`*CEP:* ${c}${S.bairro?' ('+S.bairro+')':''}`);
  if(v('#ob'))L.push(`*Observações:* ${v('#ob')}`);
  L.push(``,`*Total estimado:* ${brl(t)} (sinal de R$ 200 para reservar a data)`);
@@ -68,9 +93,26 @@ document.addEventListener('click',e=>{
 });
 $('#exp').onclick=()=>{S.ex=Math.min(5,S.ex+1);syncMenus();renderMenus();calc()};
 $('#exm').onclick=()=>{S.ex=Math.max(0,S.ex-1);syncMenus();renderMenus();calc()};
-$('#buy').onclick=()=>{S.buy=!S.buy;$('#buy').setAttribute('aria-pressed',S.buy);calc()};
-['#nm','#dt','#tn','#po','#ob'].forEach(id=>$(id).addEventListener('input',calc));
-const td=new Date();td.setDate(td.getDate()+2);$('#dt').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+$('#buy').onclick=()=>{S.buy=!S.buy;calc()};
+['#nm','#ob','#cep'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.id]=b.dataset.v;calc()}));
+/* seletor de pratos no celular */
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('.fbtn.sel');if(!b)return;const k=b.dataset.k,m=S.menus[S.act];
+ const opts=[['','Deixar a Rebeca sugerir'],...M[k].map(o=>[o,o])];
+ openSheet(`${CL[k]}, cardápio ${S.act+1}`,'<div class="opts">'+opts.map(([v,l])=>`<button type="button" class="opt" data-v="${esc(v)}" aria-pressed="${m[k]===v}"><span>${esc(l)}</span><i></i></button>`).join('')+'</div>',x=>{const o=x.target.closest('.opt');if(!o)return;m[k]=o.dataset.v;renderMenus();calc();closeSheet()})});
+/* calendário próprio */
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);
+let cal=null;
+function calHTML(){const y=cal.getFullYear(),mo=cal.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+ const canPrev=new Date(y,mo,1)>new Date(minD.getFullYear(),minD.getMonth(),1);let c='';
+ for(let i=0;i<first;i++)c+='<span></span>';
+ for(let d=1;d<=n;d++){const dd=new Date(y,mo,d),id=ymd(dd),off=dd<minD;c+=`<button type="button" class="day${id===S.dt?' on':''}" data-d="${id}"${off?' disabled':''}>${d}</button>`}
+ return `<div class="cal"><div class="calh"><button type="button" class="cn" data-m="-1" aria-label="Mês anterior"${canPrev?'':' disabled'}>‹</button><b>${MES[mo]} de ${y}</b><button type="button" class="cn" data-m="1" aria-label="Próximo mês">›</button></div><div class="wk"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="grid">${c}</div><p class="calnote">A data só fica garantida depois do sinal.</p></div>`}
+$('#dtb').onclick=()=>{const b=S.dt?new Date(S.dt+'T12:00'):minD;cal=new Date(b.getFullYear(),b.getMonth(),1);
+ openSheet('Data preferida',calHTML(),e=>{const n=e.target.closest('.cn');if(n&&!n.disabled){cal.setMonth(cal.getMonth()+(+n.dataset.m));$('#shb').innerHTML=calHTML();return}
+  const d=e.target.closest('.day');if(d&&!d.disabled){S.dt=d.dataset.d;calc();closeSheet()}})};
 $('#cep').addEventListener('input',async e=>{
  let r=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=r.length>5?r.slice(0,5)+'-'+r.slice(5):r;S.bairro='';const out=$('#cepmsg');out.className='cepmsg';out.textContent='';calc();
  if(r.length!==8)return;out.textContent='Consultando...';
@@ -83,7 +125,6 @@ $('#cep').addEventListener('input',async e=>{
 });
 $('#cp').onclick=async()=>{const p=P.find(x=>x.u===S.u);try{await navigator.clipboard.writeText(msg(p.v+S.ex*50+(S.buy?200:0),p));$('#cp').textContent='Mensagem copiada'}catch(_){$('#cp').textContent='Não deu para copiar aqui'}setTimeout(()=>$('#cp').textContent='Copiar a mensagem',2200)};
 
-document.addEventListener('change',e=>{const s=e.target.closest('#menu .sel');if(!s)return;const m=S.menus[S.act];m[s.dataset.k]=s.value;renderMenus();calc()});
 syncMenus();renderQty();renderMenus();calc();
 const vis={mk:false,sum:false};const bar=$('#bar');
 const bo=new IntersectionObserver(es=>{es.forEach(x=>vis[x.target.id==='sum'?'sum':'mk']=x.isIntersecting);bar.classList.toggle('on',vis.mk&&!vis.sum)},{threshold:0});
