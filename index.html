@@ -86,6 +86,11 @@ main.wrap{padding-top:84px;padding-bottom:40px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .facts span{font:500 13px var(--sans);padding:6px 11px;border-radius:999px;border:1px solid var(--rule);color:#33405A}
 
+.art.rb{background:#DCC9B2}.art.rb::after{background:linear-gradient(90deg,#DCC9B2 0%,#DCC9B2 38%,rgba(220,201,178,0) 62%)}
+.art.rb>.bg{left:auto;right:0;width:68%;object-position:center top}
+.art.rb .logo{left:7%;top:50%;bottom:auto;transform:translateY(-50%);width:44%}
+.wide .art.rb{min-height:360px}
+@media (max-width:960px){.wide .art.rb{aspect-ratio:16/10;min-height:0}}
 /* arte: video abstracts */
 .a-va{background:#E7E8DE;display:flex;align-items:center;gap:5%;padding:5% 6% 5% 6%}
 .a-va .cel{position:relative;flex:none;width:34%;aspect-ratio:9/16;border-radius:24px;padding:6px;background:#121212;z-index:2;box-shadow:0 40px 60px -28px rgba(15,23,38,.7);transform:rotate(-4deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -199,35 +204,17 @@ footer{padding:44px 0 50px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 
   <div class="grid">
-    <a class="card wide rv" href="/video-abstracts/">
-      <div class="art a-va" aria-hidden="true">
-        <div class="cel"><video src="video-abstract-screens-sleep-vertical.mp4" poster="posters/screens-sleep-vertical.jpg" muted loop playsinline preload="none"></video></div>
-        <div class="board">
-          <p class="ref"><i>Liebig et al.</i> Frontiers in Psychiatry, 2026</p>
-          <div class="frames"><img src="f_en1.jpg" alt="" loading="lazy"><img src="f_en2.jpg" alt="" loading="lazy"><img src="f_en3.jpg" alt="" loading="lazy"><img src="f_en4.jpg" alt="" loading="lazy"><img src="f_en5.jpg" alt="" loading="lazy"><img src="f_en6.jpg" alt="" loading="lazy"><img src="f_en7.jpg" alt="" loading="lazy"><img src="f_en8.jpg" alt="" loading="lazy"></div>
-          <p class="cap">Quadros reais do vídeo, cena por cena</p>
-        </div>
-      </div>
+    <a class="card wide rv" href="/previa/rebeca-sangela/">
+      <div class="art shot rb" aria-hidden="true"><img class="bg" src="assets/rebeca-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/rebeca-logo.webp" alt="" loading="lazy"></div>
       <div class="body">
-        <div class="path">levytikus.com/<b>video-abstracts</b><span class="tag">Serviço</span></div>
-        <h3>Video abstracts</h3>
-        <p class="d">Resumos em vídeo animados de artigos científicos. O estudo publicado vira um filme curto e fiel, pronto para redes sociais, aulas e páginas de revista. Em português, inglês e espanhol.</p>
-        <div class="facts"><span>Roteiro aprovado pelo autor</span><span>Entrega em até 5 dias</span><span>Números conferidos à mão</span></div>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Ver as amostras</span>
+        <div class="path">levytikus.com/previa/<b>rebeca-sangela</b><span class="tag">Site</span></div>
+        <h3>Rebeca Sângela</h3>
+        <p class="d">Site da personal chef Rebeca Sângela, de São Paulo. O cliente monta o pacote de marmitas, escolhe data e turno e faz o pedido online, com sinal e painel de pedidos para a chef.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Ver o site</span>
       </div>
     </a>
 
-    <a class="card rv" href="https://www.instagram.com/levytikus/" target="_blank" rel="noopener">
-      <div class="art shot rl" aria-hidden="true"><div class="fan"><img src="assets/reel1.webp" alt="" loading="lazy"><img src="assets/reel2.webp" alt="" loading="lazy"><img src="assets/reel3.webp" alt="" loading="lazy"></div></div>
-      <div class="body">
-        <div class="path">instagram.com/<b>levytikus</b><span class="tag">Serviço</span></div>
-        <h3>Reels para negócios</h3>
-        <p class="d">Vídeos para o Instagram montados com as fotos que a empresa já tem. Cada negócio recebe a própria página com a amostra, feita só para ele.</p>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Falar no Instagram</span>
-      </div>
-    </a>
-
-    <a class="card rv" href="/pezim/">
+    <a class="card third rv" href="/pezim/">
       <div class="art shot pz" aria-hidden="true"><img class="bg" src="assets/pezim-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/pezim-logo.png" alt="" loading="lazy"><div class="cel"><img src="assets/pezim-tela.webp" alt="" loading="lazy"></div></div>
       <div class="body">
         <div class="path">levytikus.com/<b>pezim</b><span class="tag">App</span></div>
@@ -237,7 +224,7 @@ footer{padding:44px 0 50px;display:flex;justify-content:space-between;gap:20px;f
       </div>
     </a>
 
-    <a class="card rv" href="/cuti/">
+    <a class="card third rv" href="/cuti/">
       <div class="art shot ct" aria-hidden="true"><img class="bg" src="assets/cuti-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/cuti-logo.png" alt="" loading="lazy"><div class="cel"><img src="assets/cuti-tela.webp" alt="" loading="lazy"></div></div>
       <div class="body">
         <div class="path">levytikus.com/<b>cuti</b><span class="tag">App</span></div>
@@ -247,7 +234,7 @@ footer{padding:44px 0 50px;display:flex;justify-content:space-between;gap:20px;f
       </div>
     </a>
 
-    <a class="card rv" href="/faro/">
+    <a class="card third rv" href="/faro/">
       <div class="art shot fr" aria-hidden="true"><img class="logo" src="assets/faro-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/faro-tela.webp" alt="" loading="lazy"></div></div>
       <div class="body">
         <div class="path">levytikus.com/<b>faro</b><span class="tag">Jogo</span></div>
@@ -276,10 +263,6 @@ footer{padding:44px 0 50px;display:flex;justify-content:space-between;gap:20px;f
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const v=document.querySelector('.a-va video');
-if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.3}).observe(v);
-}
 </script>
 </body>
 </html>
