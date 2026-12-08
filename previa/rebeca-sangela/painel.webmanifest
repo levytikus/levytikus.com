@@ -1,0 +1,16 @@
+{
+  "name": "Pedidos Rebeca Sângela",
+  "short_name": "Pedidos",
+  "description": "Painel de pedidos da personal chef Rebeca Sângela",
+  "start_url": "./painel.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1E7DA",
+  "theme_color": "#371014",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -6,10 +6,16 @@
 <title>Painel de pedidos | Rebeca Sângela</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#371014">
+<link rel="manifest" href="painel.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedidos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796747574">
+<link rel="stylesheet" href="style.css?v=1796748086">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -45,6 +51,10 @@ body{padding-bottom:0}
 .msg{color:var(--coD);font-weight:600;min-height:1.4em;margin-top:10px}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.od-g{grid-template-columns:minmax(0,1fr)}}
 .ag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg);font:500 14px Figtree,sans-serif;color:var(--mut)}.agb{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:600 13px Figtree,sans-serif;color:var(--coD);cursor:pointer}
+.nt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:16px 0 4px;padding:16px 18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line)}
+.nt-t{display:flex;flex-direction:column;gap:3px;max-width:560px;font:500 14.5px/1.5 Figtree,sans-serif;color:var(--mut)}.nt-t b{font:600 18px Fraunces,serif;color:var(--ink)}
+.nt-b{display:flex;flex-wrap:wrap;gap:8px}.nt-b button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14px Figtree,sans-serif;color:var(--coD);cursor:pointer}.nt-b button.on{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+.nt.ok{border-color:var(--ol)}
 </style>
 </head>
 <body>
@@ -66,6 +76,7 @@ body{padding-bottom:0}
  </form>
  <section id="app" hidden>
   <h1 style="font-size:clamp(30px,4vw,42px)">Pedidos</h1>
+  <div class="nt" id="nt" hidden><div class="nt-t"><b id="ntt"></b><span id="ntd"></span></div><div class="nt-b" id="ntb"></div></div>
   <div class="kpis" id="kpis"></div>
   <div class="flt" id="flt"></div>
   <div class="list" id="list"></div>
@@ -108,7 +119,7 @@ async function load(){try{const j=await call('GET');P=j.pedidos||[];render()}cat
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
  const troca=!!data.session?.user?.user_metadata?.trocar_senha;
  $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;
- if(tok&&!troca){load();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
+ if(tok&&!troca){load();notifUI();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
 $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1').value,b=$('#p2').value;$('#pmsg').textContent='';
  if(a.length<8){$('#pmsg').textContent='Use pelo menos 8 caracteres.';return}
  if(a!==b){$('#pmsg').textContent='As duas senhas não são iguais.';return}
@@ -123,6 +134,23 @@ document.addEventListener('click',async e=>{const f=e.target.closest('#flt butto
  const a=e.target.closest('.acts button');if(a){const p=P.find(x=>x.id===a.dataset.id);if(!p||p.status===a.dataset.s)return;const old=p.status;p.status=a.dataset.s;render();try{await call('POST',{id:p.id,status:p.status})}catch(x){p.status=old;render();alertBox(x.message)}}});
 function alertBox(m){const d=document.createElement('p');d.className='msg';d.textContent=m;$('#app').prepend(d);setTimeout(()=>d.remove(),4000)}
 sb.auth.onAuthStateChange((_e,s)=>{tok=s?.access_token||null});
+// app no celular: avisos de pedido novo (Web Push), inclusive com o app fechado
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+let swReg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;notifUI()}).catch(()=>{});
+function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
+async function notifUI(){if(!tok)return;
+ if(isIOS&&!standalone){setNT('Instale o app no iPhone','Para receber o aviso de cada pedido novo, abra esta página no Safari, toque em Compartilhar (o quadrado com a seta) e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone e ative as notificações aqui.',[]);return}
+ if(!('PushManager' in window)||!swReg){setNT('Notificações indisponíveis neste navegador','Use o Safari no iPhone (com o app instalado na Tela de Início) ou o Chrome no Android ou no computador.',[]);return}
+ const sub=await swReg.pushManager.getSubscription();
+ if(sub&&Notification.permission==='granted'){setNT('Notificações ativadas neste aparelho','A cada pedido novo chega um aviso, mesmo com o app fechado.',[['ntt1','Enviar teste'],['ntoff','Desativar']],1)}
+ else if(Notification.permission==='denied'){setNT('Notificações bloqueadas','Elas foram negadas neste aparelho. Libere em Ajustes, Notificações, Pedidos (no iPhone) ou nas permissões do site (no Android).',[])}
+ else setNT('Receber aviso de pedido novo','Ative para o celular tocar e mostrar um aviso a cada pedido, mesmo com o app fechado.',[['nton','Ativar notificações',1]])}
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#nton')){try{const p=await Notification.requestPermission();if(p!=='granted'){notifUI();return}const {pub}=await call('POST',{acao:'vapid'});const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(pub)});await call('POST',{acao:'push_sub',sub:sub.toJSON()});await call('POST',{acao:'push_teste'});notifUI()}catch(x){alertBox('Não foi possível ativar: '+(x.message||x))}return}
+ if(e.target.closest('#ntt1')){try{const s=await swReg.pushManager.getSubscription();if(s)await call('POST',{acao:'push_sub',sub:s.toJSON()});const r=await call('POST',{acao:'push_teste'});alertBox(r.enviados?'Teste enviado. O aviso deve aparecer em instantes.':'Nenhum aparelho recebeu. Desative e ative de novo.')}catch(x){alertBox(x.message)}return}
+ if(e.target.closest('#ntoff')){try{const s=await swReg.pushManager.getSubscription();if(s){await call('POST',{acao:'push_off',endpoint:s.endpoint});await s.unsubscribe()}}catch(_){}notifUI();return}});
 start();
 }
 </script>
