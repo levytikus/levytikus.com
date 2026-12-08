@@ -248,7 +248,7 @@ details p{padding:0 0 22px;color:var(--mut);max-width:68ch}
  .tabbar a[aria-current=page]{color:var(--olD);background:var(--coL)}
  .tabbar a.cta-t{color:var(--olD)}
  .bar{bottom:calc(76px + env(safe-area-inset-bottom))!important}
- .ft{padding:22px 0 20px}.ft .g{display:none}.ft .bt{margin-top:0;padding-top:0;border-top:0;font-size:13px}
+ .ft{padding:30px 0 22px}.ft .g{display:block}.ft .g>div:not(:nth-child(2)){display:none}.ft .g>div:nth-child(2){display:flex;flex-direction:column;gap:8px}.ft h4{font:500 22px Fraunces,serif;margin:0 0 6px}.ft .g>div:nth-child(2) a{display:flex;align-items:center;min-height:50px;padding:0 18px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:15.5px;overflow-wrap:anywhere}.ft .bt{margin-top:22px;padding-top:16px;font-size:13px}
  .nx:not(.go){display:none}.next{gap:0}
  .steps{gap:26px;margin-top:32px}.st p{font-size:15px}
  .hero{padding:14px 0 40px}.scene{max-width:330px!important}.hero .lead{margin:16px 0 24px}.facts{margin-top:26px;padding-top:18px}
