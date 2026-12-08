@@ -14,7 +14,13 @@ window.drawMarmita=(fig,m,idx,mini)=>{
   const img=FOODCUT(v),sl=img.split('/').pop().slice(0,-5),as=ASP[sl]||1;let g='';
   // cada terço: pedaços espalhados até a parede e um pouco além da linha do vizinho, para encostarem sem divisória
   const L=n===0?OX-10:c0+(n===1?-2:8),R=n===2?OX+OW+10:c0+CW-(n===0?8:-2);
-  if(/omelete/.test(sl)){g=piece(img,mx,my,OH*1.12,OH*1.12/as,98)}
+  if(/omelete/.test(sl)){
+   // omelete fatiada: tiras cortadas da mesma omelete, empilhadas para encher o terço inteiro
+   const nS=5,sh=OH/(nS-1.2),sw=CW+24;
+   for(let i=0;i<nS;i++){const y=OY-4+i*(OH+8-sh)/(nS-1),r=(rnd(idx+i,n)-.5)*5,cid=`${id}om${i}`;
+    const ox=(rnd(i,idx)-.5)*16,oy=(rnd(idx,i)-.5)*14+10,big=sw*3;
+    g+=`<clipPath id="${cid}"><rect x="${(-sw/2).toFixed(1)}" y="${(-sh/2).toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" rx="9"/></clipPath><g transform="translate(${mx.toFixed(1)} ${(y+sh/2).toFixed(1)}) rotate(${r.toFixed(1)})" clip-path="url(#${cid})"><image href="${img}" x="${(-big/2+ox).toFixed(1)}" y="${(-big/2+oy).toFixed(1)}" width="${big.toFixed(1)}" height="${(big/as).toFixed(1)}" preserveAspectRatio="none"/><rect x="${(-sw/2).toFixed(1)}" y="${(-sh/2).toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" rx="9" fill="none" stroke="#d9a441" stroke-opacity=".35" stroke-width="2.4"/></g>`}
+  }
   else{
    const [fw,fh]=fit(62,62,as);
    for(let y=OY+6;y<=OY+OH-6;y+=19)for(let x=L+16;x<=R-16;x+=19){const r=rnd(x+idx*5,y+n*11)*360;g+=piece(img,x+(rnd(y,x)-.5)*8,y+(rnd(x,y)-.5)*8,fw,fh,r)}
@@ -42,7 +48,7 @@ window.drawMarmita=(fig,m,idx,mini)=>{
 <g clip-path="url(#${id}op)">${food}
 <rect x="${OX}" y="${OY}" width="${OW}" height="${OH}" rx="${RO-6}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="${WB*2}"/>
 <rect x="${OX+WB}" y="${OY+WB}" width="${OW-2*WB}" height="${OH-2*WB}" rx="8" fill="none" stroke="#2a160c" stroke-opacity=".22" stroke-width="5" filter="url(#${id}bl)"/>
-<g stroke="rgba(255,255,255,.32)" stroke-width=".8">${ribs}</g>
+<g stroke="rgba(255,255,255,.2)" stroke-width=".7">${ribs}</g>
 <rect x="${OX+WB}" y="${OY+WB}" width="${OW-2*WB}" height="${OH-2*WB}" rx="8" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".8"/></g>
 <rect x="${X+.5}" y="${Y+.5}" width="${W-1}" height="${H-1}" rx="${RO-.5}" fill="none" stroke="url(#${id}rim)" stroke-width="${FL-1}"/>
 <rect x="${OX-.5}" y="${OY-.5}" width="${OW+1}" height="${OH+1}" rx="${RO-5.5}" fill="none" stroke="rgba(110,86,70,.4)" stroke-width="1"/>

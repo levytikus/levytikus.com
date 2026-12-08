@@ -60,6 +60,13 @@ const TIT={q:'Quantas marmitas?',c:'Seus cardápios',e:'Entrega e valor',d:'Fina
 const ORD=['q','c','m','e','d','ok'];
 const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
 const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
+// conta do cliente: quem já pediu neste aparelho não preenche os dados de novo
+let TOK='';try{TOK=localStorage.getItem('rs_cli')||''}catch(_){}
+const fillMe=c=>{const set=(k,v)=>{if(v!=null&&v!=='')$('#'+k).value=v};set('nm',c.nome);set('tel',c.telefone);set('em',c.email);set('cep',c.cep);set('bai',c.bairro);set('end',c.endereco);set('num',c.numero);set('comp',c.complemento);if(!$('#ob').value)set('ob',c.observacoes);S.cidade=c.cidade||S.cidade;S.uf=c.uf||S.uf;
+ $('#men').textContent=c.nome;$('#mec').textContent=c.telefone+' · '+c.email;$('#mea').textContent=[c.endereco+', '+c.numero,c.complemento,c.bairro].filter(Boolean).join(' · ');$('#me').hidden=false;$('#fin').classList.add('logged')};
+if(TOK)fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'perfil',token:TOK})}).then(r=>r.status===401?(localStorage.removeItem('rs_cli'),TOK='',null):r.json()).then(j=>{if(j&&j.ok)fillMe(j.cliente)}).catch(()=>{});
+document.addEventListener('click',e=>{if(e.target.closest('#medit')){$('#fin').classList.remove('logged');$('#me').hidden=true;$('#nm').focus()}
+ if(e.target.closest('#mesair')){try{localStorage.removeItem('rs_cli')}catch(_){}TOK='';$('#fin').classList.remove('logged');$('#me').hidden=true;FIELDS.forEach(k=>$('#'+k).value='');$('#nm').focus()}});
 
 function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
 function renderGrid(){
@@ -122,10 +129,10 @@ $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#fe
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){er.textContent='Confira o e-mail.';$('#em').focus();return}
  const b=$('#pay');b.disabled=true;b.textContent='Registrando seu pedido...';
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOK||undefined,nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível registrar o pedido. Tente de novo.');
-  S.sent=j.numero;try{localStorage.removeItem('rs_pedido')}catch(_){}
+  S.sent=j.numero;try{localStorage.removeItem('rs_pedido');if(j.token){localStorage.setItem('rs_cli',j.token);TOK=j.token}}catch(_){}
   $('#okt').textContent=`Pedido nº ${j.numero} recebido!`;
   if(j.link_pagamento){$('#okd').textContent='Estamos te levando para a página segura do PagBank para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';$('#okpay').href=j.link_pagamento;$('#okpay').style.display='';show('ok',1,true);setTimeout(()=>{location.href=j.link_pagamento},1800)}
   else{$('#okd').textContent='Seu pedido já chegou para a Rebeca, e ela vai te enviar o link para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';show('ok',1,true)}

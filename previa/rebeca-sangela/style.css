@@ -375,3 +375,9 @@ html.lock{overflow:hidden}
 div.f.sw0{display:flex}
 .seg button:disabled{opacity:.38;cursor:not-allowed}
 .hint2{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--mut);min-height:1em}
+
+.me{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;padding:16px 18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);margin-bottom:14px}
+.me-t{display:flex;flex-direction:column;gap:3px;min-width:0;font:500 14px/1.4 Figtree,sans-serif;color:var(--mut)}
+.me-t b{font:600 19px/1.25 Fraunces,serif;color:var(--ink)}.me-k{font:600 12px Figtree,sans-serif;color:var(--mut)}
+.me-b{display:flex;gap:14px}.lk{background:none;border:0;padding:4px 0;font:600 14px Figtree,sans-serif;color:var(--coD);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#fin.logged .fields .f:not(.keep){display:none}
