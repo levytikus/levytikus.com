@@ -182,7 +182,7 @@ $('#cep').addEventListener('input',async e=>{
  try{const j=await (await fetch(`https://viacep.com.br/ws/${r}/json/`)).json();if(j.erro)throw 0;
   S.bairro=j.bairro||j.localidade||'';S.cidade=j.localidade||'';S.uf=j.uf||'';if(j.logradouro&&!$('#end').value)$('#end').value=j.logradouro;if(j.bairro)$('#bai').value=j.bairro;const nb=norm(j.bairro||'');if(j.logradouro)setTimeout(()=>$('#num').focus(),50);
   out.className='cepmsg';out.textContent='Calculando a distância...';
-  const km=await distKm(j);S.km=km;out.className='cepmsg '+(km==null||km<=RAIO?'ok':'no');out.innerHTML=areaMsg(km,j.bairro||j.localidade);
+  const km=await distKm(j);S.km=km;out.className='cepmsg '+(km==null||km<=RAIO?'ok':'no');out.innerHTML=areaMsg(km,j.bairro?(j.localidade!=='São Paulo'?j.bairro+', '+j.localidade:j.bairro):j.localidade);
  }catch(_){out.textContent='CEP anotado. Confirmo a região com você.'}
  calc();
 });
