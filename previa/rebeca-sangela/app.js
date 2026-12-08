@@ -219,3 +219,8 @@ c.querySelector('[data-p]').onclick=()=>{go(cur-1);stop()};c.querySelector('[dat
 const stop=()=>clearInterval(tm);const play=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(cur+1),4500)};
 ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
 addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
+// logo sobre a foto do topo: acompanha o enquadramento da foto (object-fit: cover) em qualquer tela
+(()=>{const l=document.querySelector('.hc-l'),im=document.querySelector('.hc-p img');if(!l||!im)return;
+const pos=()=>{const W=im.clientWidth,H=im.clientHeight;if(!W)return;const s=Math.max(W/941,H/1672),py=parseFloat(getComputedStyle(im).objectPosition.split(' ')[1])/100||.2;
+const ox=(W-941*s)/2,oy=(H-1672*s)*py;l.style.width=330*s+'px';l.style.left=ox+20*s+'px';l.style.top=oy+415*s+'px'};
+pos();addEventListener('resize',pos);im.complete||im.addEventListener('load',pos)})();

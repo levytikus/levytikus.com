@@ -574,3 +574,22 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .hero:has(.hc){min-height:min(820px,100vh)}
 .hcta{display:flex;flex-wrap:nowrap;gap:12px}
 @media(max-width:560px){.hcta .btn{flex:1 1 auto;min-width:0;padding-left:16px;padding-right:16px;font-size:15px;white-space:nowrap;justify-content:center}.hcta .btn.g{flex:0 0 auto}.hcta .btn svg{width:16px;height:16px}}
+/* abertura com a logo e entrada do topo */
+:root{--d:1.7s}html.nointro{--d:.1s}
+#intro{position:fixed;inset:0;z-index:200;background:#F1E7DA;display:grid;place-items:center;animation:curtain .9s cubic-bezier(.76,0,.24,1) 1.6s forwards;pointer-events:none}
+html.nointro #intro{display:none}
+#intro .in{display:grid;justify-items:center;gap:22px;animation:introOut .45s ease 1.4s forwards}
+#intro img{width:min(280px,66vw);height:auto;clip-path:inset(0 100% 0 0);animation:logoW 1.1s cubic-bezier(.65,0,.35,1) .15s forwards}
+#intro i{display:block;width:min(200px,50vw);height:2px;border-radius:2px;background:rgba(184,145,63,.2);overflow:hidden}
+#intro i:after{content:"";display:block;height:100%;background:#B8913F;transform:scaleX(0);transform-origin:left;animation:bar 1.2s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes logoW{to{clip-path:inset(0 0 0 0)}}
+@keyframes bar{to{transform:scaleX(1)}}
+@keyframes introOut{to{opacity:0;transform:translateY(-12px)}}
+@keyframes curtain{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hc-p img{animation:heroZoom 2.2s cubic-bezier(.22,1,.36,1) calc(var(--d) - .1s) both}
+.hc-l{position:absolute;z-index:2;height:auto;clip-path:inset(0 100% 0 0);animation:logoW 1.3s cubic-bezier(.65,0,.35,1) calc(var(--d) + .5s) forwards;filter:drop-shadow(0 0 14px rgba(255,248,238,.55))}
+.hero .wrap>.rv:first-child>*{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.hero .wrap>.rv:first-child>:nth-child(1){animation-delay:calc(var(--d) + .2s)}.hero .wrap>.rv:first-child>:nth-child(2){animation-delay:calc(var(--d) + .35s)}.hero .wrap>.rv:first-child>:nth-child(3){animation-delay:calc(var(--d) + .5s)}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.hc-p img,.hc-l,.hero .wrap>.rv:first-child>*{animation:none;clip-path:none}}
