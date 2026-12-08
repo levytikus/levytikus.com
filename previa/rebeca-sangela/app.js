@@ -210,4 +210,12 @@ syncMenus();renderQty();calc();show('q',1,false);
 const top=$('#top');const onS=()=>top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-}
+}document.querySelectorAll('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d=c.querySelector('.cdots');
+const per=()=>Math.max(1,Math.round(t.clientWidth/(s[0].getBoundingClientRect().width+12)));const pages=()=>Math.max(1,s.length-per()+1);
+let cur=0,tm;const draw=()=>{const n=pages();if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);[...d.children].forEach((x,i)=>x.classList.toggle('on',i===Math.min(cur,n-1)))};
+const go=i=>{const n=pages();cur=(i+n)%n;t.scrollTo({left:s[cur].offsetLeft-s[0].offsetLeft,behavior:'smooth'});draw()};
+t.addEventListener('scroll',()=>{const w=s[1].offsetLeft-s[0].offsetLeft;cur=Math.round(t.scrollLeft/w);draw()},{passive:true});
+c.querySelector('[data-p]').onclick=()=>{go(cur-1);stop()};c.querySelector('[data-n]').onclick=()=>{go(cur+1);stop()};
+const stop=()=>clearInterval(tm);const play=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(cur+1),4500)};
+['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
+addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
