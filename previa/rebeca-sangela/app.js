@@ -60,13 +60,19 @@ const TIT={q:'Quantas marmitas?',c:'Seus cardápios',e:'Entrega e valor',d:'Fina
 const ORD=['q','c','m','e','d','ok'];
 const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
 const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
-// conta do cliente: quem já pediu neste aparelho não preenche os dados de novo
-let TOK='';try{TOK=localStorage.getItem('rs_cli')||''}catch(_){}
-const fillMe=c=>{const set=(k,v)=>{if(v!=null&&v!=='')$('#'+k).value=v};set('nm',c.nome);set('tel',c.telefone);set('em',c.email);set('cep',c.cep);set('bai',c.bairro);set('end',c.endereco);set('num',c.numero);set('comp',c.complemento);if(!$('#ob').value)set('ob',c.observacoes);S.cidade=c.cidade||S.cidade;S.uf=c.uf||S.uf;
- $('#men').textContent=c.nome;$('#mec').textContent=c.telefone+' · '+c.email;$('#mea').textContent=[c.endereco+', '+c.numero,c.complemento,c.bairro].filter(Boolean).join(' · ');$('#me').hidden=false;$('#fin').classList.add('logged')};
-if(TOK)fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'perfil',token:TOK})}).then(r=>r.status===401?(localStorage.removeItem('rs_cli'),TOK='',null):r.json()).then(j=>{if(j&&j.ok)fillMe(j.cliente)}).catch(()=>{});
-document.addEventListener('click',e=>{if(e.target.closest('#medit')){$('#fin').classList.remove('logged');$('#me').hidden=true;$('#nm').focus()}
- if(e.target.closest('#mesair')){try{localStorage.removeItem('rs_cli')}catch(_){}TOK='';$('#fin').classList.remove('logged');$('#me').hidden=true;FIELDS.forEach(k=>$('#'+k).value='');$('#nm').focus()}});
+// cadastro pelo CPF: quem já pediu só informa o CPF; quem é novo preenche os dados uma única vez
+const CPFOK=c=>{if(!/^\d{11}$/.test(c)||/^(\d)\1{10}$/.test(c))return false;for(const n of [9,10]){let t=0;for(let i=0;i<n;i++)t+=+c[i]*(n+1-i);if(((t*10)%11)%10!==+c[n])return false}return true};
+const setM=m=>{$('#fin').dataset.m=m;$('#me').hidden=m!=='existe';$('#novo').hidden=m!=='novo';$('#pay').textContent=m==='cpf'?'Continuar':'Ir para pagamento'};
+setM('cpf');
+try{const c=localStorage.getItem('rs_cpf');if(c)$('#cpf').value=c}catch(_){}
+$('#cpf').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if($('#fin').dataset.m!=='cpf')setM('cpf')});
+document.addEventListener('click',e=>{if(e.target.closest('#mesair')){$('#cpf').value='';try{localStorage.removeItem('rs_cpf')}catch(_){}setM('cpf');$('#cpf').focus()}});
+const checkCPF=async()=>{const er=$('#ferr'),c=$('#cpf').value.replace(/\D/g,'');if(!CPFOK(c)){er.textContent='Confira o CPF.';$('#cpf').focus();return}
+ const b=$('#pay');b.disabled=true;b.textContent='Procurando seu cadastro...';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'cpf',cpf:c})});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Tente de novo.');
+  try{localStorage.setItem('rs_cpf',$('#cpf').value)}catch(_){}
+  if(j.existe){$('#men').textContent='Olá, '+j.nome+'!';$('#mec').textContent=['Telefone final '+j.tel_final,j.bairro].filter(Boolean).join(' · ');setM('existe')}else{setM('novo');$('#nm').focus()}
+ }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}finally{b.disabled=false;$('#pay').textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}};
 
 function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
 function renderGrid(){
@@ -122,22 +128,23 @@ document.addEventListener('click',e=>{
 $('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';history.replaceState({g:'w',s:'m',a:S.act},'');show('m',1,false)}else{show('e',1,true)}};
 $('#buy').onclick=()=>{S.buy=!S.buy;calc()};
 $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#ferr');er.textContent='';
- const v=k=>$('#'+k).value.trim();
- const need=[['nm','seu nome completo'],['tel','seu telefone com DDD'],['em','seu e-mail'],['end','o endereço'],['num','o número']].find(([k])=>!v(k));
+ const v=k=>$('#'+k).value.trim(),M=$('#fin').dataset.m;
+ if(M==='cpf'){checkCPF();return}
+ if(M==='novo'){const need=[['nm','seu nome completo'],['tel','seu telefone com DDD'],['em','seu e-mail'],['end','o endereço'],['num','o número']].find(([k])=>!v(k));
  if(need){er.textContent='Falta preencher '+need[1]+'.';$('#'+need[0]).focus();return}
  if(v('tel').replace(/\D/g,'').length<10){er.textContent='Confira o telefone, com DDD.';$('#tel').focus();return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){er.textContent='Confira o e-mail.';$('#em').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){er.textContent='Confira o e-mail.';$('#em').focus();return}}
  const b=$('#pay');b.disabled=true;b.textContent='Registrando seu pedido...';
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOK||undefined,nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cpf:v('cpf').replace(/\D/g,''),nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível registrar o pedido. Tente de novo.');
-  S.sent=j.numero;try{localStorage.removeItem('rs_pedido');if(j.token){localStorage.setItem('rs_cli',j.token);TOK=j.token}}catch(_){}
+  S.sent=j.numero;try{localStorage.removeItem('rs_pedido');}catch(_){}
   $('#okt').textContent=`Pedido nº ${j.numero} recebido!`;
   if(j.link_pagamento){$('#okd').textContent='Estamos te levando para a página segura do PagBank para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';$('#okpay').href=j.link_pagamento;$('#okpay').style.display='';show('ok',1,true);setTimeout(()=>{location.href=j.link_pagamento},1800)}
   else{$('#okd').textContent='Seu pedido já chegou para a Rebeca, e ela vai te enviar o link para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';show('ok',1,true)}
  }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}
- finally{b.disabled=false;b.textContent='Ir para pagamento'}
+ finally{b.disabled=false;b.textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}
 });
 FIELDS.filter(k=>k!=='cep').forEach(k=>$('#'+k).addEventListener('input',calc));
 $('#tel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
