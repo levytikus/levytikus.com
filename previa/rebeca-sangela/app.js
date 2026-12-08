@@ -85,7 +85,7 @@ function calc(){
  $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
- document.querySelectorAll('#tn button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.tn));document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
+ if(S.u<50&&S.tn==='Dia inteiro')S.tn='Manhã';document.querySelectorAll('#tn button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v===S.tn);if(b.dataset.v==='Dia inteiro'){b.disabled=S.u<50;b.title=S.u<50?'Disponível a partir de 50 marmitas':''}});$('#tnh').textContent=S.u<50?'Dia todo disponível a partir de 50 marmitas.':'';document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
 }
 /* telas: cada passo vira uma tela, e o voltar do celular volta um passo */
 function show(s,dir,push){
@@ -134,7 +134,7 @@ $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#fe
 });
 FIELDS.filter(k=>k!=='cep').forEach(k=>$('#'+k).addEventListener('input',calc));
 $('#tel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
-document.querySelectorAll('.seg[id="tn"],.seg[id="po"]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.id]=b.dataset.v;calc()}));
+document.querySelectorAll('.seg[id="tn"],.seg[id="po"]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[g.id]=b.dataset.v;calc()}));
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);

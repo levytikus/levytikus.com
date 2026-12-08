@@ -373,3 +373,5 @@ html.lock{overflow:hidden}
 .cats button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
 .cats button i{margin:0!important;flex:none}
 div.f.sw0{display:flex}
+.seg button:disabled{opacity:.38;cursor:not-allowed}
+.hint2{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--mut);min-height:1em}
