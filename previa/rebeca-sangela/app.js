@@ -48,7 +48,7 @@ if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big'
 
 if($('#qty')){
 const SL={'Arroz branco':'arroz-branco','Arroz integral':'arroz-integral','Batata-doce assada':'batata-doce','Batata inglesa':'batata-inglesa','Aipim no azeite':'aipim','Purê de abóbora cabotiá':'pure-abobora','Macarrão integral':'macarrao','Quinoa':'quinoa','Frango grelhado':'frango-grelhado','Frango desfiado':'frango-desfiado','Patinho moído refogado':'patinho','Iscas de filé mignon':'iscas','Peixe assado':'peixe','Omelete com ervas':'omelete','Tofu temperado':'tofu','Lombo suíno magro':'lombo','Brócolis no vapor':'brocolis','Cenoura sauté':'cenoura','Abobrinha grelhada':'abobrinha','Vagem no azeite':'vagem','Mix de legumes assados':'mix-legumes','Couve refogada no alho':'couve','Salada verde':'salada','Abóbora assada':'abobora'};
-window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;
+window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
 const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q'};
 try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
 S.scr='q';delete S.sent;
