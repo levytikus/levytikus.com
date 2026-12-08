@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=Allura&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796751875">
+<link rel="stylesheet" href="style.css?v=1796752728">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -55,6 +55,30 @@ body{padding-bottom:0}
 .nt-t{display:flex;flex-direction:column;gap:3px;max-width:560px;font:500 14.5px/1.5 Figtree,sans-serif;color:var(--mut)}.nt-t b{font:600 18px "Cormorant Garamond",serif;color:var(--ink)}
 .nt-b{display:flex;flex-wrap:wrap;gap:8px}.nt-b button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14px Figtree,sans-serif;color:var(--coD);cursor:pointer}.nt-b button.on{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
 .nt.ok{border-color:var(--ol)}
+
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin:14px 0 4px}
+.tabs button{border:0;background:none;padding:10px 22px;border-radius:999px;font:600 15px Figtree;color:var(--mut);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--olD);color:#F6ECDF}
+.agh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
+.agh b{font:500 28px/1.1 "Cormorant Garamond",serif;text-align:center}
+.agh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--olD);font-size:20px;cursor:pointer}
+.agh .hj{width:auto;padding:0 16px;border-radius:999px;font:600 14px Figtree}
+.agw,.agg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.agw span{text-align:center;font:600 12px Figtree;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding-bottom:4px}
+.agd{min-height:74px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:6px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit;min-width:0}
+.agd.out{visibility:hidden}.agd.past{opacity:.5}
+.agd .n{font:600 14px Figtree}.agd.hoje .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--olD);color:#F6ECDF}
+.agd.sel{outline:2px solid var(--co);outline-offset:1px}
+.agd i{display:block;font:600 10.5px/1.5 Figtree;font-style:normal;border-radius:6px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agd i .s{display:none}.agd i.p{background:#5A1A22;color:#F6ECDF}.agd i.f{background:repeating-linear-gradient(135deg,#E3D5C2 0 4px,#D6C4AC 4px 8px);color:var(--olD)}.agd i.l{background:var(--coL);color:var(--olD)}
+.agleg{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;font-size:13px;color:var(--mut)}.agleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.agdet{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.agdet h3{margin:0 0 10px;font:500 24px "Cormorant Garamond",serif}
+.agt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.agt>div{min-width:0}.agt b{display:block;font-size:15px}.agt small{color:var(--mut);font-size:14px;display:block}
+.agt button{flex:none;border:1px solid var(--olD);background:none;color:var(--olD);border-radius:999px;padding:9px 16px;font:600 13.5px Figtree;cursor:pointer}
+.agt button.on{background:var(--olD);color:#F6ECDF}
+@media(max-width:600px){.agh b{font-size:23px}.agd i .g{display:none}.agd i .s{display:inline}.agw,.agg{gap:4px}.agd{min-height:62px;padding:4px;border-radius:10px}.agd i{font-size:9.5px;padding:0 3px}.agd .n{font-size:13px}.tabs button{padding:10px 18px}}
 </style>
 </head>
 <body>
@@ -75,11 +99,21 @@ body{padding-bottom:0}
   <p class="msg" id="pmsg" role="alert"></p>
  </form>
  <section id="app" hidden>
-  <h1 style="font-size:clamp(30px,4vw,42px)">Pedidos</h1>
+  <h1 style="font-size:clamp(30px,4vw,42px)" id="ttl">Pedidos</h1>
   <div class="nt" id="nt" hidden><div class="nt-t"><b id="ntt"></b><span id="ntd"></span></div><div class="nt-b" id="ntb"></div></div>
+  <div class="tabs" role="tablist"><button type="button" data-v="ped" aria-pressed="true">Pedidos</button><button type="button" data-v="ag" aria-pressed="false">Agenda</button></div>
+  <div id="vped">
   <div class="kpis" id="kpis"></div>
   <div class="flt" id="flt"></div>
   <div class="list" id="list"></div>
+  </div>
+  <div id="vag" hidden>
+  <div class="agh"><button type="button" id="agp" aria-label="Mês anterior">‹</button><b id="agm"></b><span style="display:flex;gap:8px"><button type="button" class="hj" id="agh">Hoje</button><button type="button" id="agn" aria-label="Próximo mês">›</button></span></div>
+  <div class="agw"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+  <div class="agg" id="agg"></div>
+  <div class="agleg"><span><i style="background:#5A1A22"></i>Pedido</span><span><i style="background:repeating-linear-gradient(135deg,#E3D5C2 0 4px,#D6C4AC 4px 8px)"></i>Folga bloqueada</span><span><i style="background:var(--coL)"></i>Pedido com data liberada</span></div>
+  <div class="agdet" id="agdet"></div>
+  </div>
  </section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -115,7 +149,7 @@ function render(){
   ${p.data_preferida&&p.status!=='cancelado'?`<div class="ag"><span>${p.libera_agenda?'Data e turno liberados para outros clientes':'Data e turno bloqueados na agenda'}</span><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`:''}
   <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';
 }
-async function load(){try{const j=await call('GET');P=j.pedidos||[];render()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+async function load(){try{const j=await call('GET');P=j.pedidos||[];BL=j.bloqueios||[];render();if(vw==='ag')renderAg()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
  const troca=!!data.session?.user?.user_metadata?.trocar_senha;
  $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;
@@ -130,8 +164,40 @@ $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1')
 $('#login').addEventListener('submit',async e=>{e.preventDefault();$('#lmsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lmsg').textContent='E-mail ou senha incorretos.';return}start()});
 $('#out').onclick=async()=>{await sb.auth.signOut();start()};
 document.addEventListener('click',async e=>{const f=e.target.closest('#flt button');if(f){flt=f.dataset.f;render();return}
- const g=e.target.closest('.agb');if(g){const p=P.find(x=>x.id===g.dataset.id);if(!p)return;const old=p.libera_agenda;p.libera_agenda=!old;render();try{await call('POST',{id:p.id,libera_agenda:p.libera_agenda})}catch(x){p.libera_agenda=old;render();alertBox(x.message||'Não foi possível salvar.')}return}
+ const g=e.target.closest('.agb');if(g){const p=P.find(x=>x.id===g.dataset.id);if(!p)return;const old=p.libera_agenda;p.libera_agenda=!old;render();if(vw==='ag')renderAg();try{await call('POST',{id:p.id,libera_agenda:p.libera_agenda})}catch(x){p.libera_agenda=old;render();alertBox(x.message||'Não foi possível salvar.')}return}
  const a=e.target.closest('.acts button');if(a){const p=P.find(x=>x.id===a.dataset.id);if(!p||p.status===a.dataset.s)return;const old=p.status;p.status=a.dataset.s;render();try{await call('POST',{id:p.id,status:p.status})}catch(x){p.status=old;render();alertBox(x.message)}}});
+
+// Agenda: mês inteiro com pedidos e folgas; a chef bloqueia ou libera turnos tocando no dia
+let BL=[],vw='ped';const hoje=new Date();hoje.setHours(0,0,0,0);let AM=new Date(hoje.getFullYear(),hoje.getMonth(),1),SEL=iso(hoje);
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),TS={'Manhã':'Man','Tarde':'Tar','Dia inteiro':'Dia'};const TN=['Manhã','Tarde','Dia inteiro'],TA={'Manhã':'Manhã','Tarde':'Tarde','Dia inteiro':'Dia todo'};
+const dia=d=>({peds:P.filter(p=>p.data_preferida&&String(p.data_preferida).slice(0,10)===d&&p.status!=='cancelado'),bls:BL.filter(b=>b.d===d).map(b=>b.t)});
+function renderAg(){
+ $('#agm').textContent=cap(AM.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
+ const ini=AM.getDay(),n=new Date(AM.getFullYear(),AM.getMonth()+1,0).getDate();let h='';
+ for(let i=0;i<ini;i++)h+='<span class="agd out"></span>';
+ for(let k=1;k<=n;k++){const dt=new Date(AM.getFullYear(),AM.getMonth(),k),d=iso(dt),{peds,bls}=dia(d);
+  const tags=peds.map(p=>`<i class="${p.libera_agenda?'l':'p'}"><span class="g">${esc(TA[p.turno]||'A combinar')} · ${esc(String(p.nome).split(' ')[0])}</span><span class="s">${esc(TS[p.turno]||'?')}</span></i>`).join('')+bls.map(t=>`<i class="f"><span class="g">${esc(TA[t])} · folga</span><span class="s">${esc(TS[t])}</span></i>`).join('');
+  h+=`<button type="button" class="agd${dt<hoje?' past':''}${+dt===+hoje?' hoje':''}${d===SEL?' sel':''}" data-d="${d}"><span class="n">${k}</span>${tags}</button>`}
+ $('#agg').innerHTML=h;
+ const {peds,bls}=dia(SEL),sd=new Date(SEL+'T12:00:00'),passado=sd<hoje;
+ let rows=peds.map(p=>`<div class="agt"><div><b>${esc(TA[p.turno]||'Turno a combinar')} · Nº ${esc(p.numero)} · ${esc(p.nome)}</b><small>${esc(p.pacote)} marmitas · ${esc(ST[p.status]||p.status)}${p.bairro?' · '+esc(p.bairro):''}${p.libera_agenda?' · data liberada para outros clientes':''}</small></div><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`).join('');
+ const ocup=peds.filter(p=>!p.libera_agenda).map(p=>p.turno);
+ rows+=TN.map(t=>{const b=bls.includes(t);if(!b&&(ocup.includes(t)||(t==='Dia inteiro'&&ocup.length)))return'';
+  const sub=b?'Bloqueado por você: não aparece no site':t==='Dia inteiro'?'Fecha o dia todo para novos pedidos':'Livre para pedidos';
+  return passado&&!b?'':`<div class="agt"><div><b>${t==='Dia inteiro'?'Dia todo':t}</b><small>${sub}</small></div><button type="button" class="agf${b?' on':''}" data-t="${t}">${b?'Desbloquear':'Bloquear'}</button></div>`}).join('');
+ $('#agdet').innerHTML=`<h3>${cap(sd.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</h3>${rows||'<p class="empty" style="margin:0">Nada marcado neste dia.</p>'}`;
+}
+function setV(v){vw=v;$('#vped').hidden=v!=='ped';$('#vag').hidden=v!=='ag';$('#ttl').textContent=v==='ag'?'Agenda':'Pedidos';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='ag')renderAg()}
+document.addEventListener('click',async e=>{
+ const tb=e.target.closest('.tabs button');if(tb){setV(tb.dataset.v);return}
+ if(e.target.closest('#agp')){AM=new Date(AM.getFullYear(),AM.getMonth()-1,1);renderAg();return}
+ if(e.target.closest('#agn')){AM=new Date(AM.getFullYear(),AM.getMonth()+1,1);renderAg();return}
+ if(e.target.closest('#agh')){AM=new Date(hoje.getFullYear(),hoje.getMonth(),1);SEL=iso(hoje);renderAg();return}
+ const dd=e.target.closest('.agd[data-d]');if(dd){SEL=dd.dataset.d;renderAg();$('#agdet').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ const f=e.target.closest('.agf');if(f){const t=f.dataset.t,ligar=!BL.some(b=>b.d===SEL&&b.t===t),old=BL.slice();
+  BL=ligar?[...BL,{d:SEL,t}]:BL.filter(b=>!(b.d===SEL&&b.t===t));renderAg();
+  try{await call('POST',{acao:'bloqueio',data:SEL,turno:t,ligar})}catch(x){BL=old;renderAg();alertBox(x.message||'Não foi possível salvar.')}}});
 function alertBox(m){const d=document.createElement('p');d.className='msg';d.textContent=m;$('#app').prepend(d);setTimeout(()=>d.remove(),4000)}
 sb.auth.onAuthStateChange((_e,s)=>{tok=s?.access_token||null});
 // app no celular: avisos de pedido novo (Web Push), inclusive com o app fechado
