@@ -602,3 +602,6 @@ html.nointro #intro{display:none}
 .hero .wrap>.rv:first-child{text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.hcta{justify-content:center}}
 @media(max-width:760px){.hc{height:min(96vw,400px)!important}.hc-p img{object-position:50% 16%}.hlogo{margin-top:-14px}}
 @media(max-width:760px){.hc{height:min(122vw,520px)!important}.hc-p img{object-position:50% 14%}.hlogo{margin:-4px auto 40px}}
+.hc-p{background:var(--bg)}.hc-p::after{bottom:-2px}@media(max-width:760px){.hc.rv{opacity:1!important;transform:none!important;transition:none!important}}
+@media(max-width:760px){.hc{height:max(300px,calc(100svh - 75px - env(safe-area-inset-bottom) - min(150px,38.4vw)))!important}.hlogo{margin-bottom:48px}}
+@media(max-width:760px){.hlogo{margin-bottom:84px}}
