@@ -390,3 +390,5 @@ div.f.sw0{display:flex}
 .pix-qr svg{display:block;width:100%;height:100%}
 .pix-v{margin:4px 0 0;font:500 17px Figtree,sans-serif;color:var(--ink)}.pix-v b{font-family:Fraunces,serif;font-size:21px;color:var(--wine,#371014)}
 .pix-s{margin:0;max-width:380px;text-align:center;font:500 14px/1.5 Figtree,sans-serif;color:var(--mut)}
+
+.cal .day.full{text-decoration:line-through;opacity:.45}

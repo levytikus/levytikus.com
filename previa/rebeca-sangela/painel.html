@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796744296">
+<link rel="stylesheet" href="style.css?v=1796744818">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -44,6 +44,7 @@ body{padding-bottom:0}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
 .msg{color:var(--coD);font-weight:600;min-height:1.4em;margin-top:10px}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.od-g{grid-template-columns:minmax(0,1fr)}}
+.ag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg);font:500 14px Figtree,sans-serif;color:var(--mut)}.agb{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:600 13px Figtree,sans-serif;color:var(--coD);cursor:pointer}
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ function render(){
   <div><dt>Valores</dt><dd>Total ${brl(p.total)} · sinal ${brl(p.sinal)}</dd></div></dl>
   <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
   ${p.observacoes?`<div class="obs"><b>Observações:</b> ${esc(p.observacoes)}</div>`:''}
+  ${p.data_preferida&&p.status!=='cancelado'?`<div class="ag"><span>${p.libera_agenda?'Data e turno liberados para outros clientes':'Data e turno bloqueados na agenda'}</span><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`:''}
   <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';
 }
 async function load(){try{const j=await call('GET');P=j.pedidos||[];render()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
@@ -117,6 +119,7 @@ $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1')
 $('#login').addEventListener('submit',async e=>{e.preventDefault();$('#lmsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lmsg').textContent='E-mail ou senha incorretos.';return}start()});
 $('#out').onclick=async()=>{await sb.auth.signOut();start()};
 document.addEventListener('click',async e=>{const f=e.target.closest('#flt button');if(f){flt=f.dataset.f;render();return}
+ const g=e.target.closest('.agb');if(g){const p=P.find(x=>x.id===g.dataset.id);if(!p)return;const old=p.libera_agenda;p.libera_agenda=!old;render();try{await call('POST',{id:p.id,libera_agenda:p.libera_agenda})}catch(x){p.libera_agenda=old;render();alertBox(x.message||'Não foi possível salvar.')}return}
  const a=e.target.closest('.acts button');if(a){const p=P.find(x=>x.id===a.dataset.id);if(!p||p.status===a.dataset.s)return;const old=p.status;p.status=a.dataset.s;render();try{await call('POST',{id:p.id,status:p.status})}catch(x){p.status=old;render();alertBox(x.message)}}});
 function alertBox(m){const d=document.createElement('p');d.className='msg';d.textContent=m;$('#app').prepend(d);setTimeout(()=>d.remove(),4000)}
 sb.auth.onAuthStateChange((_e,s)=>{tok=s?.access_token||null});

@@ -109,7 +109,10 @@ function calc(){
  $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
- if(S.u<50&&S.tn==='Dia inteiro')S.tn='Manhã';document.querySelectorAll('#tn button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v===S.tn);if(b.dataset.v==='Dia inteiro'){b.disabled=S.u<50;b.title=S.u<50?'Disponível a partir de 50 marmitas':''}});$('#tnh').textContent=S.u<50?'Dia todo disponível a partir de 50 marmitas.':'';document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
+ if(S.u<50&&S.tn==='Dia inteiro')S.tn='Manhã';
+ const tOk=t=>!(t==='Dia inteiro'&&S.u<50)&&(!S.dt||livre(S.dt,t));if(!tOk(S.tn)){const f=['Manhã','Tarde','Dia inteiro'].find(tOk);if(f)S.tn=f}
+ document.querySelectorAll('#tn button').forEach(b=>{const v=b.dataset.v,oc=S.dt&&!livre(S.dt,v);b.setAttribute('aria-checked',v===S.tn);b.disabled=(v==='Dia inteiro'&&S.u<50)||!!oc;b.title=oc?'Já reservado nessa data':v==='Dia inteiro'&&S.u<50?'Disponível a partir de 50 marmitas':''});
+ $('#tnh').textContent=[S.dt&&ocup(S.dt).length?'Turnos já reservados nessa data aparecem apagados.':'',S.u<50?'Dia todo disponível a partir de 50 marmitas.':''].filter(Boolean).join(' ');document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
 }
 /* telas: cada passo vira uma tela, e o voltar do celular volta um passo */
 function show(s,dir,push){
@@ -149,6 +152,7 @@ $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#fe
  try{
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cpf:v('cpf').replace(/\D/g,''),distancia_km:S.km??null,nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
   const j=await r.json().catch(()=>({}));
+  if(j.ocupado){loadAgenda()}
   if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível registrar o pedido. Tente de novo.');
   S.sent=j.numero;try{localStorage.removeItem('rs_pedido');}catch(_){}
   $('#okt').textContent=`Pedido nº ${j.numero} recebido!`;
@@ -168,11 +172,15 @@ const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);
 let cal=null;
+// agenda: datas e turnos já escolhidos por outros clientes ficam bloqueados (a chef pode liberar no painel)
+let OC={};const ocup=d=>OC[d]||[];const livre=(d,t)=>{const k=ocup(d);return!(k.includes('Dia inteiro')||(t==='Dia inteiro'&&k.length)||k.includes(t))};const cheio=d=>!['Manhã','Tarde'].some(t=>livre(d,t));
+const loadAgenda=()=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'agenda'})}).then(r=>r.json()).then(j=>{OC={};(j.ocupados||[]).forEach(([d,t])=>(OC[d]=OC[d]||[]).push(t));if(S.dt&&cheio(S.dt))S.dt='';calc()}).catch(()=>{});
+loadAgenda();
 function calHTML(){const y=cal.getFullYear(),mo=cal.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
  const canPrev=new Date(y,mo,1)>new Date(minD.getFullYear(),minD.getMonth(),1);let c='';
  for(let i=0;i<first;i++)c+='<span></span>';
- for(let d=1;d<=n;d++){const dd=new Date(y,mo,d),id=ymd(dd),off=dd<minD;c+=`<button type="button" class="day${id===S.dt?' on':''}" data-d="${id}"${off?' disabled':''}>${d}</button>`}
- return `<div class="cal"><div class="calh"><button type="button" class="cn" data-m="-1" aria-label="Mês anterior"${canPrev?'':' disabled'}>‹</button><b>${MES[mo]} de ${y}</b><button type="button" class="cn" data-m="1" aria-label="Próximo mês">›</button></div><div class="wk"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="grid">${c}</div><p class="calnote">A data só fica garantida depois do sinal.</p></div>`}
+ for(let d=1;d<=n;d++){const dd=new Date(y,mo,d),id=ymd(dd),full=dd>=minD&&cheio(id),off=dd<minD||full;c+=`<button type="button" class="day${id===S.dt?' on':''}${full?' full':''}" data-d="${id}"${off?' disabled':''}${full?' title="Data já reservada"':''}>${d}</button>`}
+ return `<div class="cal"><div class="calh"><button type="button" class="cn" data-m="-1" aria-label="Mês anterior"${canPrev?'':' disabled'}>‹</button><b>${MES[mo]} de ${y}</b><button type="button" class="cn" data-m="1" aria-label="Próximo mês">›</button></div><div class="wk"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="grid">${c}</div><p class="calnote">Datas riscadas já estão reservadas. A data só fica garantida depois do sinal.</p></div>`}
 $('#dtb').onclick=()=>{const b=S.dt?new Date(S.dt+'T12:00'):minD;cal=new Date(b.getFullYear(),b.getMonth(),1);
  openSheet('Data preferida',calHTML(),e=>{const n=e.target.closest('.cn');if(n&&!n.disabled){cal.setMonth(cal.getMonth()+(+n.dataset.m));$('#shb').innerHTML=calHTML();return}
   const d=e.target.closest('.day');if(d&&!d.disabled){S.dt=d.dataset.d;calc();closeSheet()}})};
