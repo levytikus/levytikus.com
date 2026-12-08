@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796737901">
+<link rel="stylesheet" href="style.css?v=1796738431">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -56,6 +56,13 @@ body{padding-bottom:0}
   <button class="btn p" type="submit">Entrar</button>
   <p class="msg" id="lmsg" role="alert"></p>
  </form>
+ <form class="login" id="pw" hidden>
+  <h1>Crie sua senha</h1><p>Este é o seu primeiro acesso. Para sua segurança, troque a senha provisória por uma só sua.</p>
+  <label class="f">Nova senha<input id="p1" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label class="f" style="margin-top:12px">Repita a nova senha<input id="p2" type="password" autocomplete="new-password" minlength="8" required></label>
+  <button class="btn p" type="submit">Salvar e entrar</button>
+  <p class="msg" id="pmsg" role="alert"></p>
+ </form>
  <section id="app" hidden>
   <h1 style="font-size:clamp(30px,4vw,42px)">Pedidos</h1>
   <div class="kpis" id="kpis"></div>
@@ -97,7 +104,16 @@ function render(){
 }
 async function load(){try{const j=await call('GET');P=j.pedidos||[];render()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
- $('#login').hidden=!!tok;$('#app').hidden=!tok;$('#out').hidden=!tok;if(tok){load();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
+ const troca=!!data.session?.user?.user_metadata?.trocar_senha;
+ $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;
+ if(tok&&!troca){load();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
+$('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1').value,b=$('#p2').value;$('#pmsg').textContent='';
+ if(a.length<8){$('#pmsg').textContent='Use pelo menos 8 caracteres.';return}
+ if(a!==b){$('#pmsg').textContent='As duas senhas não são iguais.';return}
+ if(a==='12345678'){$('#pmsg').textContent='Escolha uma senha diferente da provisória.';return}
+ const {error}=await sb.auth.updateUser({password:a,data:{trocar_senha:false}});
+ if(error){$('#pmsg').textContent='Não deu para salvar a senha. Tente outra.';return}
+ await sb.auth.refreshSession();start()});
 $('#login').addEventListener('submit',async e=>{e.preventDefault();$('#lmsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lmsg').textContent='E-mail ou senha incorretos.';return}start()});
 $('#out').onclick=async()=>{await sb.auth.signOut();start()};
 document.addEventListener('click',async e=>{const f=e.target.closest('#flt button');if(f){flt=f.dataset.f;render();return}
