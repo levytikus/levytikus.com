@@ -20,6 +20,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const NB=B.map(norm);
+// área de atendimento: raio de 20 km (em linha reta) a partir do centro de operações, Rua Conde de Sarzedas, 270
+const BASE=[-23.5541619,-46.6305565],RAIO=20;
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const distKm=async j=>{const tries=[];
+ if(j.logradouro)tries.push(`street=${encodeURIComponent(j.logradouro)}&city=${encodeURIComponent(j.localidade)}&state=${encodeURIComponent(j.uf)}`);
+ tries.push(`postalcode=${j.cep}&country=Brasil`);
+ if(j.bairro)tries.push(`q=${encodeURIComponent(j.bairro+', '+j.localidade+', '+j.uf)}`);
+ for(const t of tries){try{const r=await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&${t}`)).json();if(r&&r[0])return Math.round(hav(BASE,[+r[0].lat,+r[0].lon])*10)/10}catch(_){}}
+ try{const b=await (await fetch(`https://brasilapi.com.br/api/cep/v2/${j.cep.replace(/\D/g,'')}`)).json();const c=b.location&&b.location.coordinates;if(c&&c.latitude&&!(c.latitude==='-23.5475'&&c.longitude==='-46.63611'))return Math.round(hav(BASE,[+c.latitude,+c.longitude])*10)/10}catch(_){}
+ return null};
+const areaMsg=(km,lugar)=>km==null?`${esc(lugar)}: CEP anotado. A Rebeca confirma a distância com você.`:km<=RAIO?`${esc(lugar)}: dentro da área de atendimento.`:`<b>${esc(lugar)} fica a cerca de ${String(km).replace('.',',')} km do centro de operações</b>, fora do raio de ${RAIO} km. Poderá haver cobrança extra de deslocamento, a combinar com a chef.`;
 const fmtD=s=>{const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
 /* folha (bottom sheet) e confirmação de saída, sem nada com cara de sistema */
 document.body.insertAdjacentHTML('beforeend',`<div class="sh" id="sh" aria-hidden="true"><div class="sh-bg" data-x></div><div class="sh-p" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sh-h"><b id="sht"></b><button type="button" class="sh-x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shb"></div></div></div>
@@ -71,7 +82,7 @@ const checkCPF=async()=>{const er=$('#ferr'),c=$('#cpf').value.replace(/\D/g,'')
  const b=$('#pay');b.disabled=true;b.textContent='Procurando seu cadastro...';
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'cpf',cpf:c})});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Tente de novo.');
   try{localStorage.setItem('rs_cpf',$('#cpf').value)}catch(_){}
-  if(j.existe){$('#men').textContent='Olá, '+j.nome+'!';$('#mec').textContent=['Telefone final '+j.tel_final,j.bairro].filter(Boolean).join(' · ');setM('existe')}else{setM('novo');$('#nm').focus()}
+  if(j.existe){$('#men').textContent='Olá, '+j.nome+'!';$('#mec').textContent=['Telefone final '+j.tel_final,j.bairro].filter(Boolean).join(' · ');$('#mefora').hidden=!(j.km>RAIO);if(j.km>RAIO)$('#mefora').innerHTML=areaMsg(j.km,j.bairro||'Seu endereço');setM('existe')}else{setM('novo');$('#nm').focus()}
  }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}finally{b.disabled=false;$('#pay').textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}};
 
 function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
@@ -136,7 +147,7 @@ $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#fe
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){er.textContent='Confira o e-mail.';$('#em').focus();return}}
  const b=$('#pay');b.disabled=true;b.textContent='Registrando seu pedido...';
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cpf:v('cpf').replace(/\D/g,''),nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cpf:v('cpf').replace(/\D/g,''),distancia_km:S.km??null,nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível registrar o pedido. Tente de novo.');
   S.sent=j.numero;try{localStorage.removeItem('rs_pedido');}catch(_){}
@@ -170,8 +181,8 @@ $('#cep').addEventListener('input',async e=>{
  if(r.length!==8)return;out.textContent='Consultando...';
  try{const j=await (await fetch(`https://viacep.com.br/ws/${r}/json/`)).json();if(j.erro)throw 0;
   S.bairro=j.bairro||j.localidade||'';S.cidade=j.localidade||'';S.uf=j.uf||'';if(j.logradouro&&!$('#end').value)$('#end').value=j.logradouro;if(j.bairro)$('#bai').value=j.bairro;const nb=norm(j.bairro||'');if(j.logradouro)setTimeout(()=>$('#num').focus(),50);
-  const ok=j.localidade==='São Paulo'&&NB.some(b=>nb===b||(b.length>4&&nb.includes(b)));
-  out.className='cepmsg '+(ok?'ok':'no');out.textContent=ok?`${j.bairro}: dentro da área de atendimento.`:`${j.bairro||j.localidade}: fora da área padrão, mas a gente combina no WhatsApp.`;
+  out.className='cepmsg';out.textContent='Calculando a distância...';
+  const km=await distKm(j);S.km=km;out.className='cepmsg '+(km==null||km<=RAIO?'ok':'no');out.innerHTML=areaMsg(km,j.bairro||j.localidade);
  }catch(_){out.textContent='CEP anotado. Confirmo a região com você.'}
  calc();
 });
