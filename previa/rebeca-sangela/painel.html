@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796745559">
+<link rel="stylesheet" href="style.css?v=1796747574">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -94,7 +94,7 @@ function render(){
  $('#list').innerHTML=L.length?L.map(p=>{const tel=String(p.telefone||'').replace(/\D/g,'');const d=p.data_preferida?String(p.data_preferida).slice(0,10).split('-').reverse().join('/'):'a combinar';
   return `<article class="od"><div class="od-h"><div><h3>Nº ${esc(p.numero)} · ${esc(p.nome)}</h3><small>Recebido em ${new Date(p.criado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></div><span class="st ${esc(p.status)}">${ST[p.status]||esc(p.status)}</span></div>
   <dl class="od-g"><div><dt>Contato</dt><dd><a href="https://wa.me/55${esc(tel)}" target="_blank" rel="noopener">${esc(p.telefone)}</a><br>${esc(p.email)}</dd></div>
-  <div><dt>Endereço</dt><dd>${esc(p.endereco)}, ${esc(p.numero_end)} ${esc(p.complemento||'')}<br>${esc(p.bairro||'')} ${esc(p.cep||'')}${p.cpf?'<br>CPF '+esc(String(p.cpf).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4')):''}<br>${p.distancia_km==null?'Distância não calculada':(+p.distancia_km>20?'<b>'+String(p.distancia_km).replace('.',',')+' km: fora do raio, combinar deslocamento</b>':String(p.distancia_km).replace('.',',')+' km do centro de operações')}</dd></div>
+  <div><dt>Endereço</dt><dd>${esc(p.endereco)}, ${esc(p.numero_end)} ${esc(p.complemento||'')}<br>${esc(p.bairro||'')} ${esc(p.cep||'')}${p.cpf?'<br>CPF '+esc(String(p.cpf).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4')):''}<br>${p.distancia_km==null?'Distância não calculada':(+p.distancia_km>20?'<b>'+String(p.distancia_km).replace('.',',')+' km de carro: acima de 20 km, combinar deslocamento</b>':String(p.distancia_km).replace('.',',')+' km de carro do centro de operações')}</dd></div>
   <div><dt>Data e turno</dt><dd>${esc(d)}, ${esc((p.turno||'').toLowerCase())}</dd></div>
   <div><dt>Pacote</dt><dd>${esc(p.pacote)} marmitas, ${esc(p.porcoes||'')}${p.cardapios_extras?`, +${esc(p.cardapios_extras)} cardápio(s) extra`:''}</dd></div>
   <div><dt>Compras pela chef</dt><dd>${p.servico_compras?'Sim':'Não'}</dd></div>

@@ -20,17 +20,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const NB=B.map(norm);
-// área de atendimento: raio de 20 km (em linha reta) a partir do centro de operações, Rua Conde de Sarzedas, 270
+// área de atendimento: até 20 km de deslocamento de carro a partir do centro de operações, Rua Conde de Sarzedas, 270
 const BASE=[-23.5541619,-46.6305565],RAIO=20;
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-const distKm=async j=>{const tries=[];
+// distância de rota (de carro), que é o que importa para o deslocamento: acha o endereço no mapa e traça a rota pelo OpenStreetMap
+const geo=async j=>{const tries=[];
  if(j.logradouro)tries.push(`street=${encodeURIComponent(j.logradouro)}&city=${encodeURIComponent(j.localidade)}&state=${encodeURIComponent(j.uf)}`);
  tries.push(`postalcode=${j.cep}&country=Brasil`);
  if(j.bairro)tries.push(`q=${encodeURIComponent(j.bairro+', '+j.localidade+', '+j.uf)}`);
- for(const t of tries){try{const r=await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&${t}`)).json();if(r&&r[0])return Math.round(hav(BASE,[+r[0].lat,+r[0].lon])*10)/10}catch(_){}}
- try{const b=await (await fetch(`https://brasilapi.com.br/api/cep/v2/${j.cep.replace(/\D/g,'')}`)).json();const c=b.location&&b.location.coordinates;if(c&&c.latitude&&!(c.latitude==='-23.5475'&&c.longitude==='-46.63611'))return Math.round(hav(BASE,[+c.latitude,+c.longitude])*10)/10}catch(_){}
+ for(const t of tries){try{const r=await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&${t}`)).json();if(r&&r[0])return[+r[0].lat,+r[0].lon]}catch(_){}}
+ try{const b=await (await fetch(`https://brasilapi.com.br/api/cep/v2/${j.cep.replace(/\D/g,'')}`)).json();const c=b.location&&b.location.coordinates;if(c&&c.latitude&&!(c.latitude==='-23.5475'&&c.longitude==='-46.63611'))return[+c.latitude,+c.longitude]}catch(_){}
  return null};
-const areaMsg=(km,lugar)=>km==null?`${esc(lugar)}: CEP anotado. A Rebeca confirma a distância com você.`:km<=RAIO?`${esc(lugar)}: dentro da área de atendimento.`:`<b>${esc(lugar)} fica a cerca de ${String(km).replace('.',',')} km do centro de operações</b>, fora do raio de ${RAIO} km. Poderá haver cobrança extra de deslocamento, a combinar com a chef.`;
+const distKm=async j=>{const p=await geo(j);if(!p)return null;
+ try{const o=await (await fetch(`https://router.project-osrm.org/route/v1/driving/${BASE[1]},${BASE[0]};${p[1]},${p[0]}?overview=false&alternatives=true`)).json();if(o.routes&&o.routes.length)return Math.round(Math.min(...o.routes.map(r=>r.distance))/100)/10}catch(_){}
+ return null};
+const areaMsg=(km,lugar)=>km==null?`${esc(lugar)}: CEP anotado. A Rebeca confirma a distância com você.`:km<=RAIO?`${esc(lugar)}: dentro da área de atendimento.`:`<b>${esc(lugar)} fica a cerca de ${String(km).replace('.',',')} km de carro do centro de operações</b>, acima dos ${RAIO} km de deslocamento incluídos. Poderá haver cobrança extra de deslocamento, a combinar com a chef.`;
 const fmtD=s=>{const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
 /* folha (bottom sheet) e confirmação de saída, sem nada com cara de sistema */
 document.body.insertAdjacentHTML('beforeend',`<div class="sh" id="sh" aria-hidden="true"><div class="sh-bg" data-x></div><div class="sh-p" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sh-h"><b id="sht"></b><button type="button" class="sh-x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shb"></div></div></div>
