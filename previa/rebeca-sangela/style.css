@@ -605,3 +605,4 @@ html.nointro #intro{display:none}
 .hc-p{background:var(--bg)}.hc-p::after{bottom:-2px}@media(max-width:760px){.hc.rv{opacity:1!important;transform:none!important;transition:none!important}}
 @media(max-width:760px){.hc{height:max(300px,calc(100svh - 75px - env(safe-area-inset-bottom) - min(150px,38.4vw)))!important}.hlogo{margin-bottom:48px}}
 @media(max-width:760px){.hlogo{margin-bottom:84px}}
+html,html{scroll-padding-top:16px}.sum{top:24px}
