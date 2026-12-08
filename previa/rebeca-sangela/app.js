@@ -58,7 +58,9 @@ $('.ex-stay').onclick=hideExit;
 $('.ex-bg').onclick=hideExit;
 $('.ex-go').onclick=()=>{hideExit();history.go(-2);setTimeout(()=>{try{window.close()}catch(_){}},400)};
 
+if($('#pl')){const ic='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h22a11 11 0 0 1-22 0z"/><path d="M9 16c0-3 2-5 4-5s3 1 4 2c1-2 3-3 5-2 2 1 2 3 2 5"/><path d="M24 9.2c-1-1.6-3.4-1-3.2.8.2 1.5 2.4 2.6 3.2 3.2.8-.6 3-1.7 3.2-3.2.2-1.8-2.2-2.4-3.2-.8z" fill="currentColor" stroke="none"/></svg>';$('#pl').innerHTML=P.map(p=>`<a class="row2${p.u===50?' big':''}" href="pedido.html?u=${p.u}"><span class="tile">${ic}</span><span class="nm"><b>${p.u} refeições</b><span>Escolha até <em>${p.m}</em> pratos</span></span><span class="dots"></span><span class="pr2">${brl(p.v)}</span></a>`).join('')}
 if($('#cards'))$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span class="pr">${brl(p.v)}</span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
+if($('#more2'))$('#more2').onclick=()=>{$('#grv').classList.add('all');$('#more2').remove()};
 if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big':''}${i>2?' hide':''}"><p>${esc(q.t)}</p><footer><span class="av">${esc(q.n.replace(/[^A-Za-zÀ-ú ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span><b>${esc(q.n)}</b>${esc(q.s)}</span></footer></blockquote>`).join('');$('#more').onclick=()=>{document.querySelectorAll('.q.hide').forEach(x=>x.classList.remove('hide'));$('#more').remove()}}
 
 if($('#qty')){
@@ -67,6 +69,7 @@ window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${S
 const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q'};
 try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
 S.scr='q';delete S.sent;
+try{const qu=+new URLSearchParams(location.search).get('u');if(P.some(p=>p.u===qu))S.u=qu}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
 const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
 const done=m=>m.carb&&m.prot&&m.acomp;
