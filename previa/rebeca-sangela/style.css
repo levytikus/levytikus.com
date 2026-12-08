@@ -609,3 +609,4 @@ html,html{scroll-padding-top:16px}.sum{top:24px}
 .hlogo{width:clamp(280px,28vw,380px)}
 #intro img{width:min(340px,78vw)}
 @media(max-width:760px){.hlogo{width:min(300px,76vw)}.hc{height:max(300px,calc(100svh - 75px - env(safe-area-inset-bottom) - min(131px,33.4vw)))!important}}
+@media(max-width:760px){.hc{height:max(300px,calc(100svh - 61px - env(safe-area-inset-bottom) - min(131px,33.4vw)))!important}}
