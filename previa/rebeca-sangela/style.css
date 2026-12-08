@@ -622,3 +622,4 @@ html,html{scroll-padding-top:16px}.sum{top:24px}
 .cph img{object-position:50% 20%}
 .cph::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(220,201,178,.6) 12%,rgba(220,201,178,0) 32%)}}
 @media(max-width:760px){.cph{margin-bottom:-8px}}
+.hero{overflow-anchor:none}body{overflow-anchor:none}
