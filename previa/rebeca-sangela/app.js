@@ -224,3 +224,11 @@ addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isInters
 const pos=()=>{const W=im.clientWidth,H=im.clientHeight;if(!W)return;const s=Math.max(W/941,H/1672),py=parseFloat(getComputedStyle(im).objectPosition.split(' ')[1])/100||.2;
 const ox=(W-941*s)/2,oy=(H-1672*s)*py;const mb=matchMedia('(max-width:760px)').matches;l.style.width=(mb?290:330)*s+'px';l.style.left=ox+(mb?14:20)*s+'px';l.style.top=oy+415*s+'px'};
 pos();addEventListener('resize',pos);im.complete||im.addEventListener('load',pos)})();
+// celular: foto + logo ocupam a primeira tela; o título só aparece depois de rolar
+(()=>{const lg=document.querySelector('.hlogo'),hc=document.querySelector('.hc');if(!lg||!hc)return;
+const bot=e=>{let y=e.offsetHeight;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
+const fit=()=>{if(!matchMedia('(max-width:760px)').matches){lg.style.marginBottom='';hc.style.removeProperty('height');return}
+hc.style.removeProperty('height');lg.style.marginBottom='40px';const tb=document.querySelector('.tabbar'),vh=innerHeight-(tb?tb.offsetHeight:0);
+const extra=vh-18-bot(lg);hc.style.setProperty('height',Math.max(300,Math.min(hc.offsetHeight+extra,900))+'px','important');
+lg.style.marginBottom=Math.max(40,vh-bot(lg)+28)+'px'};
+fit();addEventListener('resize',fit);addEventListener('load',fit);lg.complete||lg.addEventListener('load',fit)})();
