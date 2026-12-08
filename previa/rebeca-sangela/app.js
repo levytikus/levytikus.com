@@ -66,13 +66,13 @@ function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
  $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
- document.querySelectorAll('#mgrid .plate.mini').forEach(f=>drawPlate(f,S.menus[+f.dataset.i],+f.dataset.i,true));
+ document.querySelectorAll('#mgrid .plate.mini').forEach(f=>drawMarmita(f,S.menus[+f.dataset.i],+f.dataset.i,true));
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
 function renderMont(){
  const m=S.menus[S.act];
  $('#wzt').textContent=`Cardápio ${S.act+1}`;
- drawPlate($('#plate'),m,S.act);
+ drawMarmita($('#plate'),m,S.act);
  const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Legumes'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${m[k]?'ok':''}"></i>${CT[k]}</button>`).join('');
  $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
