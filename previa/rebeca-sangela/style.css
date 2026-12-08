@@ -623,3 +623,7 @@ html,html{scroll-padding-top:16px}.sum{top:24px}
 .cph::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(220,201,178,.6) 12%,rgba(220,201,178,0) 32%)}}
 @media(max-width:760px){.cph{margin-bottom:-8px}}
 .hero{overflow-anchor:none}body{overflow-anchor:none}
+.glink{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(55,16,20,.45),inset 0 0 0 1px rgba(184,145,63,.35);transition:transform .2s,box-shadow .2s;flex:none}
+.glink:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(55,16,20,.55),inset 0 0 0 1px rgba(184,145,63,.6)}
+.glink .gli{width:24px;height:24px}
+@media(max-width:600px){.gscore{border-radius:26px;padding:16px 20px}}
