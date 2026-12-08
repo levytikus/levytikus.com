@@ -74,7 +74,7 @@ function renderMont(){
  $('#wzt').textContent=`Cardápio ${S.act+1}`;
  drawPlate($('#plate'),m,S.act);
  const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Legumes'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${m[k]?'ok':''}"></i>${CT[k]}</button>`).join('');
- $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODIMG(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
+ $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
 }
 function calc(){

@@ -368,7 +368,7 @@ html.lock{overflow:hidden}
 .done-box h3{font-size:28px}.done-box p{color:var(--mut);max-width:46ch}
 .wz .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:520px){.wz .fields{grid-template-columns:minmax(0,1fr)}}
-.tile img{height:auto;flex:none}
+.tile img{height:auto;flex:none;object-fit:contain;background:radial-gradient(circle at 50% 45%,#fff 0,#F6F0E8 70%);padding:7%;box-sizing:border-box}
 .tile.sug .qm{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--paper);border:1.5px dashed var(--line);font:500 34px Fraunces,serif;color:var(--coD)}
 .cats button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
 .cats button i{margin:0!important;flex:none}
