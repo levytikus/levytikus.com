@@ -627,3 +627,5 @@ html,html{scroll-padding-top:16px}.sum{top:24px}
 .glink:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(55,16,20,.55),inset 0 0 0 1px rgba(184,145,63,.6)}
 .glink .gli{width:24px;height:24px}
 @media(max-width:600px){.gscore{border-radius:26px;padding:16px 20px}}
+@media(max-width:760px){.hc{height:max(300px,calc(100svh - 104px - env(safe-area-inset-bottom) - min(131px,33.4vw)))!important}
+.hc-p img{position:absolute;left:0;top:-43px;height:calc(100% + 43px)}}
