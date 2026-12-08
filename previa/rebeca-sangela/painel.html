@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de pedidos | Rebeca Sângela</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#371014">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1796737901">
+<style>
+body{padding-bottom:0}
+.pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
+.pn-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.pn-top img{height:34px;width:auto}
+.pn-top button{background:none;border:0;font:600 15px Figtree,sans-serif;color:var(--coD);cursor:pointer;min-height:44px}
+.pn{padding:28px 0 60px}
+.login{max-width:420px;margin:40px auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.login h1{font-size:30px;margin-bottom:6px}.login p{color:var(--mut);margin-bottom:18px}
+.login .btn{width:100%;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:500 28px Fraunces,serif}.kpi span{color:var(--mut);font-size:14px}
+.kpi.hl{background:var(--olD);border-color:var(--olD)}.kpi.hl b{color:#F6ECDF}.kpi.hl span{color:#D8C2AC}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.flt button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14.5px Figtree,sans-serif;color:var(--mut);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+.list{display:grid;gap:14px}
+.od{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.od-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.od-h h3{font-size:22px}.od-h small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.st{font:700 12.5px Figtree,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.st.aguardando_pagamento{background:#EADBB6;color:#6B4B12}.st.sinal_pago{background:#D8E3C2;color:#3D4A17}.st.confirmado{background:#371014;color:#F6ECDF}.st.concluido{background:#C4AE95;color:#2B0B0F}.st.cancelado{background:#F0D6D2;color:#7A1F17}
+.od-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:14px;font-size:15px}
+.od-g dt{font-size:12.5px;font-weight:700;color:var(--mut)}.od-g dd{margin:2px 0 0}
+.od-g a{color:var(--coD);font-weight:600}
+.od ul{margin:12px 0 0;padding-left:18px;font-size:15px}
+.od .obs{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 14px Figtree,sans-serif;color:var(--ink);cursor:pointer}
+.acts button[aria-pressed=true]{border-color:var(--olD);background:var(--olD);color:#F6ECDF}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.msg{color:var(--coD);font-weight:600;min-height:1.4em;margin-top:10px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.od-g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="pn-top"><div class="wrap"><img src="img/logo.png" alt="Rebeca Sângela Personal Chef" width="722" height="99"><button id="out" hidden>Sair</button></div></header>
+<main class="pn"><div class="wrap">
+ <form class="login" id="login" hidden>
+  <h1>Seus pedidos</h1><p>Entre com o e-mail e a senha do painel.</p>
+  <label class="f">E-mail<input id="le" type="email" autocomplete="username" required></label>
+  <label class="f" style="margin-top:12px">Senha<input id="lp" type="password" autocomplete="current-password" required></label>
+  <button class="btn p" type="submit">Entrar</button>
+  <p class="msg" id="lmsg" role="alert"></p>
+ </form>
+ <section id="app" hidden>
+  <h1 style="font-size:clamp(30px,4vw,42px)">Pedidos</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="flt" id="flt"></div>
+  <div class="list" id="list"></div>
+ </section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL_='https://fgriygnczmhmomewdihu.supabase.co',KEY='sb_publishable_B4g27mIC-y0BMbrXKQQz-Q_yy4-kar4';
+const API=URL_+'/functions/v1/rebeca-admin';
+const sb=supabase.createClient(URL_,KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2});
+const ST={aguardando_pagamento:'Aguardando sinal',sinal_pago:'Sinal pago',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'};
+const FL=[['abertos','Em aberto'],['aguardando_pagamento','Aguardando sinal'],['sinal_pago','Sinal pago'],['confirmado','Confirmados'],['todos','Todos']];
+let P=[],flt='abertos',tok=null;
+async function call(method,body){const r=await fetch(API,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:KEY},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Falha de conexão');return j}
+function render(){
+ const ab=P.filter(p=>!['concluido','cancelado'].includes(p.status));
+ const mes=new Date();mes.setDate(1);mes.setHours(0,0,0,0);
+ const pagos=P.filter(p=>['sinal_pago','confirmado','concluido'].includes(p.status)&&new Date(p.criado_em)>=mes);
+ $('#kpis').innerHTML=`<div class="kpi hl"><b>${ab.length}</b><span>pedidos em aberto</span></div><div class="kpi"><b>${P.filter(p=>p.status==='aguardando_pagamento').length}</b><span>aguardando sinal</span></div><div class="kpi"><b>${P.filter(p=>p.status==='sinal_pago').length}</b><span>sinal pago, a confirmar</span></div><div class="kpi"><b>${brl(pagos.reduce((s,p)=>s+Number(p.total),0)).replace(',00','')}</b><span>fechado neste mês</span></div>`;
+ $('#flt').innerHTML=FL.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${flt===k}">${l}</button>`).join('');
+ const L=P.filter(p=>flt==='todos'?true:flt==='abertos'?!['concluido','cancelado'].includes(p.status):p.status===flt);
+ $('#list').innerHTML=L.length?L.map(p=>{const tel=String(p.telefone||'').replace(/\D/g,'');const d=p.data_preferida?String(p.data_preferida).slice(0,10).split('-').reverse().join('/'):'a combinar';
+  return `<article class="od"><div class="od-h"><div><h3>Nº ${esc(p.numero)} · ${esc(p.nome)}</h3><small>Recebido em ${new Date(p.criado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></div><span class="st ${esc(p.status)}">${ST[p.status]||esc(p.status)}</span></div>
+  <dl class="od-g"><div><dt>Contato</dt><dd><a href="https://wa.me/55${esc(tel)}" target="_blank" rel="noopener">${esc(p.telefone)}</a><br>${esc(p.email)}</dd></div>
+  <div><dt>Endereço</dt><dd>${esc(p.endereco)}, ${esc(p.numero_end)} ${esc(p.complemento||'')}<br>${esc(p.bairro||'')} ${esc(p.cep||'')}</dd></div>
+  <div><dt>Data e turno</dt><dd>${esc(d)}, ${esc((p.turno||'').toLowerCase())}</dd></div>
+  <div><dt>Pacote</dt><dd>${esc(p.pacote)} marmitas, ${esc(p.porcoes||'')}${p.cardapios_extras?`, +${esc(p.cardapios_extras)} cardápio(s) extra`:''}</dd></div>
+  <div><dt>Compras pela chef</dt><dd>${p.servico_compras?'Sim':'Não'}</dd></div>
+  <div><dt>Valores</dt><dd>Total ${brl(p.total)} · sinal ${brl(p.sinal)}</dd></div></dl>
+  <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
+  ${p.observacoes?`<div class="obs"><b>Observações:</b> ${esc(p.observacoes)}</div>`:''}
+  <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';
+}
+async function load(){try{const j=await call('GET');P=j.pedidos||[];render()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
+ $('#login').hidden=!!tok;$('#app').hidden=!tok;$('#out').hidden=!tok;if(tok){load();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
+$('#login').addEventListener('submit',async e=>{e.preventDefault();$('#lmsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lmsg').textContent='E-mail ou senha incorretos.';return}start()});
+$('#out').onclick=async()=>{await sb.auth.signOut();start()};
+document.addEventListener('click',async e=>{const f=e.target.closest('#flt button');if(f){flt=f.dataset.f;render();return}
+ const a=e.target.closest('.acts button');if(a){const p=P.find(x=>x.id===a.dataset.id);if(!p||p.status===a.dataset.s)return;const old=p.status;p.status=a.dataset.s;render();try{await call('POST',{id:p.id,status:p.status})}catch(x){p.status=old;render();alertBox(x.message)}}});
+function alertBox(m){const d=document.createElement('p');d.className='msg';d.textContent=m;$('#app').prepend(d);setTimeout(()=>d.remove(),4000)}
+sb.auth.onAuthStateChange((_e,s)=>{tok=s?.access_token||null});
+start();
+}
+</script>
+</body>
+</html>

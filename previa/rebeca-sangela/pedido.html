@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fazer meu pedido | Rebeca Sângela</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Monte seu pacote de marmitas e envie o pedido pelo WhatsApp.">
+<meta name="description" content="Monte seu pacote de marmitas e finalize o pedido online.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Rebeca Sângela Personal Chef">
 <meta property="og:title" content="Monte seu pacote de marmitas | Rebeca Sângela">
-<meta property="og:description" content="Marmitas saudáveis feitas na sua cozinha, com cardápio sob medida. Monte seu pacote e peça pelo WhatsApp.">
+<meta property="og:description" content="Marmitas saudáveis feitas na sua cozinha, com cardápio sob medida. Monte seu pacote e faça o pedido online.">
 <meta property="og:url" content="https://levytikus.com/previa/rebeca-sangela/pedido.html">
 <meta property="og:image" content="https://levytikus.com/previa/rebeca-sangela/img/compartilhar.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796736113">
+<link rel="stylesheet" href="style.css?v=1796737901">
 </head>
 <body>
 <header class="top" id="top">
@@ -34,52 +34,88 @@
   <a class="wa-ic" href="https://wa.me/5511964477919?text=Ol%C3%A1%2C%20Rebeca!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20marmitas." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
  </div>
 </header>
-<section class="mk band" id="monte">
+<section class="wz band" id="monte">
  <div class="wrap">
-  <div class="rv"><span class="tag">simulador</span><h2 style="margin-top:6px">Monte o seu pacote e veja o valor na hora</h2><p class="lead" style="margin-top:18px">Escolha a quantidade, monte os cardápios e mande tudo prontinho no meu WhatsApp. Eu confirmo a data e os detalhes com você.</p></div>
-  <div class="bld">
-   <div>
-    <div class="panel">
-     <h3>Quantas marmitas?</h3><p class="hint">Cada pacote já inclui alguns cardápios diferentes.</p>
-     <div class="chips qty" id="qty" role="group" aria-label="Quantidade de marmitas"></div>
-    </div>
-    <div class="panel">
-     <h3>Seus cardápios</h3><p class="hint">Em cada um, escolha 1 carboidrato, 1 proteína e 1 acompanhamento. Pode deixar em branco que eu sugiro.</p>
-     <div class="tabs" id="tabs" role="tablist" aria-label="Cardápios"></div>
-     <div class="mwrap"><figure class="plate" id="plate" aria-live="polite"></figure><div id="menu"></div></div>
-     <p class="note">Quer mais de uma opção da mesma categoria no mesmo cardápio, ou outro prato que não está aqui? Escreva nas observações. Opções a mais têm custo extra de ingredientes e preparo.</p>
-    </div>
-    <div class="panel">
-     <h3>Extras</h3>
-     <div class="sw"><div><b>Cardápios extras</b>R$ 50 cada, além dos inclusos</div><div class="step"><button id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">0</span><button id="exp" aria-label="Mais um cardápio extra">+</button></div></div>
-     <div class="sw"><div><b>Serviço de compras</b>Eu vou ao mercado por você, R$ 200</div><button class="tg" id="buy" aria-pressed="false" aria-label="Serviço de compras"></button></div>
-    </div>
-    <div class="panel">
-     <h3>Seus dados</h3><p class="hint">Só o necessário para eu te responder. Nada de cadastro.</p>
-     <div class="fields">
-      <label class="f full">Seu nome<input id="nm" autocomplete="name" placeholder="Como posso te chamar?"></label>
-      <label class="f">CEP do preparo<input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cepmsg" id="cepmsg" aria-live="polite"></div></label>
-      <div class="f">Data preferida<button type="button" class="fbtn" id="dtb"><span id="dtl">Escolher data</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>
-      <div class="f">Turno<div class="seg" id="tn" role="radiogroup" aria-label="Turno"><button type="button" role="radio" data-v="Manhã" aria-checked="true">Manhã</button><button type="button" role="radio" data-v="Tarde" aria-checked="false">Tarde</button><button type="button" role="radio" data-v="Dia inteiro" aria-checked="false">Dia todo</button></div></div>
-      <div class="f">Porções<div class="seg" id="po" role="radiogroup" aria-label="Porções"><button type="button" role="radio" data-v="Individuais" aria-checked="true">Individuais</button><button type="button" role="radio" data-v="Familiares" aria-checked="false">Familiares</button></div></div>
-      <label class="f full">Alergias, restrições ou observações<textarea id="ob" placeholder="Ex.: sem lactose, não como coentro, sigo plano da nutricionista..."></textarea></label>
+  <div class="wz-top">
+   <div><span class="tag">seu pedido</span><h2 id="wzt">Quantas marmitas?</h2></div>
+   <div class="wz-tot"><small>Total do serviço</small><b id="tot">R$ 0</b></div>
+  </div>
+  <ol class="steps-bar" id="sbar" aria-label="Etapas"><li data-s="q">Quantidade</li><li data-s="c">Cardápios</li><li data-s="e">Entrega</li><li data-s="d">Finalizar</li><li data-s="ok">Pagamento</li></ol>
+  <div class="wz-stage" id="stage">
+
+   <div class="scr" data-s="q">
+    <p class="hint">Cada pacote já inclui alguns cardápios diferentes. Você monta cada um na próxima etapa.</p>
+    <div class="qty" id="qty" role="radiogroup" aria-label="Quantidade de marmitas"></div>
+    <div class="nav1"><button type="button" class="btn p go" data-go="c">Montar os cardápios</button></div>
+   </div>
+
+   <div class="scr" data-s="c">
+    <p class="hint">Toque em um cardápio para montar o prato. Pode deixar algum em branco que eu sugiro.</p>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="nav1"><button type="button" class="btn g back">Voltar</button><button type="button" class="btn p go" data-go="e">Continuar</button></div>
+   </div>
+
+   <div class="scr" data-s="m">
+    <div class="mont">
+     <figure class="plate" id="plate"></figure>
+     <div class="mpick">
+      <div class="seg cats" id="cats" role="tablist" aria-label="Categoria"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="note">Quer mais de uma opção na mesma categoria, ou um prato que não está aqui? Escreva nas observações. Opções a mais têm custo extra de ingredientes e preparo.</p>
      </div>
     </div>
+    <div class="nav1"><button type="button" class="btn g back">Voltar aos cardápios</button><button type="button" class="btn p" id="mnext">Próximo cardápio</button></div>
    </div>
-   <aside class="sum" id="sum" aria-live="polite">
-    <h3>Seu pedido</h3>
-    <div id="lines" style="margin-top:12px"></div>
-    <div class="tot" id="tot">R$ 0</div>
-    <div class="per" id="per"></div>
-    <div class="sig">Sinal para reservar a data: <b>R$ 200</b>, descontado do total. No dia do preparo: <b id="s2"></b>. <a href="reserva.html" style="color:#CCA957">Condições da reserva</a></div>
-    <div class="menus-list" id="ml"></div>
-    <a class="btn" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar pedido no WhatsApp</a>
-    <button class="cp" id="cp">Copiar a mensagem</button>
-   </aside>
+
+   <div class="scr" data-s="e">
+    <div class="fields">
+     <div class="f full sw0"><div><b>Serviço de compras</b>Eu vou ao mercado por você, por R$ 200</div><button class="tg" id="buy" aria-pressed="false" aria-label="Serviço de compras"></button></div>
+     <div class="f">Data preferida<button type="button" class="fbtn" id="dtb"><span id="dtl">Escolher data</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>
+     <div class="f">Turno<div class="seg" id="tn" role="radiogroup" aria-label="Turno"><button type="button" role="radio" data-v="Manhã" aria-checked="true">Manhã</button><button type="button" role="radio" data-v="Tarde" aria-checked="false">Tarde</button><button type="button" role="radio" data-v="Dia inteiro" aria-checked="false">Dia todo</button></div></div>
+     <div class="f full">Porções<div class="seg" id="po" role="radiogroup" aria-label="Porções"><button type="button" role="radio" data-v="Individuais" aria-checked="true">Individuais</button><button type="button" role="radio" data-v="Familiares" aria-checked="false">Familiares</button></div></div>
+    </div>
+    <div class="sum mini-sum" id="sum">
+     <div id="lines"></div>
+     <div class="tot2" id="tot2"></div>
+     <div class="per" id="per"></div>
+     <div class="sig">Para reservar a data você paga agora só o sinal de <b>R$ 200</b>, descontado do total. No dia do preparo: <b id="s2"></b>. <a href="reserva.html" style="color:#CCA957">Condições da reserva</a></div>
+     <div class="menus-list" id="ml"></div>
+    </div>
+    <div class="nav1"><button type="button" class="btn g back">Voltar</button><button type="button" class="btn p go" data-go="d">Finalizar pedido</button></div>
+   </div>
+
+   <div class="scr" data-s="d">
+    <form id="fin" novalidate>
+    <div class="fields">
+     <label class="f full">Nome completo<input id="nm" name="nome" autocomplete="name" required placeholder="Como está no seu documento"></label>
+     <label class="f">Telefone (WhatsApp)<input id="tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 90000-0000"></label>
+     <label class="f">E-mail<input id="em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="voce@email.com"></label>
+     <label class="f">CEP<input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cepmsg" id="cepmsg" aria-live="polite"></div></label>
+     <label class="f">Bairro<input id="bai" name="bairro" autocomplete="address-level3"></label>
+     <label class="f full">Endereço<input id="end" name="endereco" autocomplete="address-line1" required placeholder="Rua, avenida..."></label>
+     <label class="f">Número<input id="num" name="numero" inputmode="numeric" required></label>
+     <label class="f">Complemento<input id="comp" name="complemento" autocomplete="address-line2" placeholder="Apto, bloco..."></label>
+     <label class="f full">Alergias, restrições ou observações<textarea id="ob" name="observacoes" placeholder="Ex.: sem lactose, não como coentro, sigo plano da nutricionista..."></textarea></label>
+    </div>
+    <p class="ferr" id="ferr" role="alert"></p>
+    <div class="nav1"><button type="button" class="btn g back">Voltar</button><button type="submit" class="btn p" id="pay">Ir para pagamento</button></div>
+    <p class="note">Ao continuar, você vai para a página segura do PagBank para pagar o sinal de R$ 200 com PIX ou cartão em até 6 vezes.</p>
+    </form>
+   </div>
+
+   <div class="scr" data-s="ok">
+    <div class="done-box">
+     <div class="done-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25l8 8 16-18"/></svg></div>
+     <h3 id="okt">Pedido recebido!</h3>
+     <p id="okd"></p>
+     <a class="btn p" id="okpay" href="#" style="display:none">Pagar o sinal agora</a>
+     <a class="btn g" href="https://wa.me/5511964477919" target="_blank" rel="noopener">Falar com a Rebeca</a>
+    </div>
+   </div>
+
   </div>
  </div>
 </section>
-<div class="bar" id="bar" aria-hidden="true"><div><small id="barn"></small><b id="bart"></b></div><a class="btn" href="#sum" tabindex="-1">Ver pedido</a></div>
 <footer class="ft">
  <div class="wrap">
   <div class="g">
@@ -91,7 +127,7 @@
  </div>
 </footer>
 <nav class="tabbar" aria-label="Páginas"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Início</a><a href="pacotes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Pacotes</a><a href="pedido.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 10h20M9 6c0-1 1-2 3-2s3 1 3 2"/></svg>Pedido</a><a href="chef.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14c-2.8 0-4-2-4-4a4 4 0 0 1 4-4c.6-2 2.5-3 5-3s4.4 1 5 3a4 4 0 0 1 4 4c0 2-1.2 4-4 4"/><path d="M7 14v6h10v-6M7 17h10"/></svg>A chef</a><a href="reserva.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reserva</a></nav>
-<script src="plate.js?v=1796736113"></script>
-<script src="app.js?v=1796736113"></script>
+<script src="plate.js?v=1796737901"></script>
+<script src="app.js?v=1796737901"></script>
 </body>
 </html>
