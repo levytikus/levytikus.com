@@ -595,3 +595,8 @@ html.nointro #intro{display:none}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.hc-p img,.hc-l,.hero .wrap>.rv:first-child>*{animation:none;clip-path:none}}
 @media(max-width:760px){.hc-p img{width:122%;max-width:none;object-position:0 18%}}
 .hc-l{animation:none!important;clip-path:none!important}
+.hlogo{display:block;width:clamp(240px,24vw,320px);height:auto;margin:0 0 26px -6px}
+.hero .wrap>.rv:first-child>.hlogo{animation-delay:calc(var(--d) + .05s)}
+@media(max-width:760px){.hlogo{width:min(250px,64vw);margin:-64px auto 18px;position:relative;z-index:3;filter:drop-shadow(0 6px 18px rgba(241,231,218,.9))}}
+@media(max-width:760px){.hlogo{margin:-6px auto 20px;filter:none}.hc-p img{width:100%;object-position:50% 18%}
+.hero .wrap>.rv:first-child{text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.hcta{justify-content:center}}
