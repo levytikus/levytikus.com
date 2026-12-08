@@ -109,10 +109,13 @@ function calc(){
  $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
- if(S.u<50&&S.tn==='Dia inteiro')S.tn='Manhã';
- const tOk=t=>!(t==='Dia inteiro'&&S.u<50)&&(!S.dt||livre(S.dt,t));if(!tOk(S.tn)){const f=['Manhã','Tarde','Dia inteiro'].find(tOk);if(f)S.tn=f}
- document.querySelectorAll('#tn button').forEach(b=>{const v=b.dataset.v,oc=S.dt&&!livre(S.dt,v);b.setAttribute('aria-checked',v===S.tn);b.disabled=(v==='Dia inteiro'&&S.u<50)||!!oc;b.title=oc?'Já reservado nessa data':v==='Dia inteiro'&&S.u<50?'Disponível a partir de 50 marmitas':''});
- $('#tnh').textContent=[S.dt&&ocup(S.dt).length?'Turnos já reservados nessa data aparecem apagados.':'',S.u<50?'Dia todo disponível a partir de 50 marmitas.':''].filter(Boolean).join(' ');document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
+ // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
+ let lost=false;if(S.dt&&cheio(S.dt)){S.dt='';lost=true;$('#dtl').textContent='Escolher data';$('#dtb').classList.remove('has')}
+ const big=S.u>=50,okT=t=>big?t==='Dia inteiro':t!=='Dia inteiro';if(!okT(S.tn))S.tn=big?'Dia inteiro':'Manhã';
+ const tOk=t=>okT(t)&&(!S.dt||livre(S.dt,t));if(!tOk(S.tn)){const f=['Manhã','Tarde','Dia inteiro'].find(tOk);if(f)S.tn=f}
+ document.querySelectorAll('#tn button').forEach(b=>{const v=b.dataset.v,oc=S.dt&&!livre(S.dt,v);b.hidden=!okT(v);b.setAttribute('aria-checked',v===S.tn);b.disabled=!!oc;b.title=oc?'Já reservado nessa data':''});
+ $('#tnh').textContent=lost?'A data escolhida não está livre para esse tamanho de pedido. Escolha outra.':big?'Pedidos a partir de 50 marmitas ocupam o dia todo.':(S.dt&&ocup(S.dt).length?'Turno já reservado nessa data aparece apagado.':'');
+ document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
 }
 /* telas: cada passo vira uma tela, e o voltar do celular volta um passo */
 function show(s,dir,push){
@@ -173,7 +176,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);
 let cal=null;
 // agenda: datas e turnos já escolhidos por outros clientes ficam bloqueados (a chef pode liberar no painel)
-let OC={};const ocup=d=>OC[d]||[];const livre=(d,t)=>{const k=ocup(d);return!(k.includes('Dia inteiro')||(t==='Dia inteiro'&&k.length)||k.includes(t))};const cheio=d=>!['Manhã','Tarde'].some(t=>livre(d,t));
+let OC={};const ocup=d=>OC[d]||[];const livre=(d,t)=>{const k=ocup(d);return!(k.includes('Dia inteiro')||(t==='Dia inteiro'&&k.length)||k.includes(t))};const cheio=d=>S.u>=50?!livre(d,'Dia inteiro'):!['Manhã','Tarde'].some(t=>livre(d,t));
 const loadAgenda=()=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'agenda'})}).then(r=>r.json()).then(j=>{OC={};(j.ocupados||[]).forEach(([d,t])=>(OC[d]=OC[d]||[]).push(t));if(S.dt&&cheio(S.dt))S.dt='';calc()}).catch(()=>{});
 loadAgenda();
 function calHTML(){const y=cal.getFullYear(),mo=cal.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();

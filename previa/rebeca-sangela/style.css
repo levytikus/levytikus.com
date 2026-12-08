@@ -392,3 +392,4 @@ div.f.sw0{display:flex}
 .pix-s{margin:0;max-width:380px;text-align:center;font:500 14px/1.5 Figtree,sans-serif;color:var(--mut)}
 
 .cal .day.full{text-decoration:line-through;opacity:.45}
+.seg button[hidden]{display:none}
