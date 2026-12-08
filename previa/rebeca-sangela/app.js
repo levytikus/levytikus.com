@@ -66,16 +66,17 @@ if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big'
 if($('#qty')){
 const SL={'Arroz branco':'arroz-branco','Arroz integral':'arroz-integral','Batata-doce assada':'batata-doce','Batata inglesa':'batata-inglesa','Aipim no azeite':'aipim','Purê de abóbora cabotiá':'pure-abobora','Macarrão integral':'macarrao','Quinoa':'quinoa','Frango grelhado':'frango-grelhado','Frango desfiado':'frango-desfiado','Patinho moído refogado':'patinho','Iscas de filé mignon':'iscas','Peixe assado':'peixe','Omelete com ervas':'omelete','Tofu temperado':'tofu','Lombo suíno magro':'lombo','Brócolis no vapor':'brocolis','Cenoura sauté':'cenoura','Abobrinha grelhada':'abobrinha','Vagem no azeite':'vagem','Mix de legumes assados':'mix-legumes','Couve refogada no alho':'couve','Salada verde':'salada','Abóbora assada':'abobora'};
 window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
-const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q'};
+const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q',pc:0};
 try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
 S.scr='q';delete S.sent;
 try{const qu=+new URLSearchParams(location.search).get('u');if(P.some(p=>p.u===qu))S.u=qu}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
-const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
-const done=m=>m.carb&&m.prot&&m.acomp;
-const cnt=m=>['carb','prot','acomp'].filter(k=>m[k]).length;
-const TIT={q:'Quantas marmitas?',c:'Seus cardápios',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
-const ORD=['q','c','m','e','d','ok'];
+const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:'',sug:'',pc:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
+const done=m=>!!m.sug||!!(m.carb&&m.prot&&m.acomp);
+const mtxt=m=>m.sug||[m.carb,m.prot,m.acomp].filter(Boolean).join(', ');
+const cnt=m=>m.sug?3:['carb','prot','acomp'].filter(k=>m[k]).length;
+const TIT={q:'Quantas marmitas?',c:'Seus cardápios',o:'Escolha como montar',p:'Sugestões da Chef',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
+const ORD=['q','c','o','m','p','l','e','d','ok'];
 const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
 const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
 // cadastro pelo CPF: quem já pediu só informa o CPF; quem é novo preenche os dados uma única vez
@@ -93,11 +94,12 @@ const checkCPF=async()=>{const er=$('#ferr'),c=$('#cpf').value.replace(/\D/g,'')
  }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}finally{b.disabled=false;$('#pay').textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}};
 
 function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
+const CHEFIC='<svg viewBox="0 0 300 220" role="img" aria-label="Sugestão da Chef"><rect x="10" y="12" width="266" height="195" rx="22" fill="#371014"/><g fill="none" stroke="#CCA957" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M62 150h152M76 150a62 62 0 0 1 124 0M138 88V68M122 68h32"/></g></svg>';
 function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
- $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
+ $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
- document.querySelectorAll('#mgrid .plate.mini').forEach(f=>drawMarmita(f,S.menus[+f.dataset.i],+f.dataset.i,true));
+ document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
 function renderMont(){
@@ -108,12 +110,14 @@ function renderMont(){
  $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
 }
+function renderP(){$('#prots').innerHTML=SUG.map((g,i)=>`<button type="button" class="prot" data-k="${i}"><img src="img/pratos/p/${g.img}.webp" alt="" loading="lazy" width="200" height="200"><b>${g.k}</b><small>${g.l.length} combinações</small></button>`).join('')}
+function renderL(){const m=S.menus[S.act];$('#dishes').innerHTML=SUG[S.pc].l.map((t,j)=>{const p=t.split(' + ');return `<button type="button" class="dish" data-j="${j}" aria-pressed="${m.sug===t}"><b>${esc(p[0])}</b>${p.length>1?`<span>${esc(p.slice(1).join(' + '))}</span>`:''}</button>`}).join('')}
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
  $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'')+`<div class="ln"><span>Data preferida</span><span>${S.dt?fmtD(S.dt)+', '+S.tn.toLowerCase():'a combinar'}</span></div><div class="ln"><span>Porções</span><span>${S.po}</span></div>`;
  $('#tot').textContent=brl(t);$('#tot2').textContent=brl(t);$('#per').textContent='Valor do serviço, sem os ingredientes';
  $('#s2').textContent=brl(t-200);
- $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
+ $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc(mtxt(m)):(cnt(m)?esc(mtxt(m))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
  // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
@@ -130,26 +134,30 @@ function show(s,dir,push){
  const prev=S.scr;S.scr=s;
  if(dir==null)dir=ORD.indexOf(s)>=ORD.indexOf(prev)?1:-1;
  document.querySelectorAll('#stage .scr').forEach(x=>{const on=x.dataset.s===s;x.classList.toggle('on',on);x.classList.remove('fwd','bwd');if(on){void x.offsetWidth;x.classList.add(dir>0?'fwd':'bwd')}});
- const st=s==='m'?'c':s;document.querySelectorAll('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(st);li.className=li.dataset.s===st?'cur':i<c?'done':''});
- if(s==='m')renderMont();else $('#wzt').textContent=TIT[s];
+ const st=['m','o','p','l'].includes(s)?'c':s;document.querySelectorAll('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(st);li.className=li.dataset.s===st?'cur':i<c?'done':''});
+ if(s==='m')renderMont();else if(s==='o'){$('#wzt').textContent=`Cardápio ${S.act+1}`}else if(s==='l'){$('#wzt').textContent=SUG[S.pc].k;renderL()}else $('#wzt').textContent=TIT[s];
+ if(s==='p')renderP();
  if(s==='c')renderGrid();
  if(s==='e')calc();
- if(push)history.pushState({g:'w',s,a:S.act},'');
+ const ix=push?((history.state&&history.state.i)||0)+1:((history.state&&history.state.i)||0);if(push)history.pushState({g:'w',s,a:S.act,c:S.pc,i:ix},'');if(s==='c')S.ci=ix;
  const top=$('#monte').getBoundingClientRect().top;if(top<0||top>innerHeight*.4)$('#monte').scrollIntoView({behavior:'smooth'});
 }
-window.__wzPop=st=>{if(st&&st.g==='w'){if(st.s==='m')S.act=st.a||0;show(st.s,null,false)}else show('q',-1,false)};
+window.__wzPop=st=>{if(st&&st.g==='w'){if(st.a!=null)S.act=st.a;if(st.c!=null)S.pc=st.c;show(st.s,null,false)}else show('q',-1,false)};
 document.addEventListener('click',e=>{
  const qb=e.target.closest('.qb');if(qb){S.u=+qb.dataset.u;syncMenus();renderQty();calc();return}
  const go=e.target.closest('#stage .go');if(go){show(go.dataset.go,1,true);return}
  const bk=e.target.closest('#stage .back');if(bk){history.back();return}
- const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true);return}
+ const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;show('o',1,true);return}
+ const op=e.target.closest('#stage .opt');if(op){if(op.dataset.opt==='m'){const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true)}else show('p',1,true);return}
+ const pr=e.target.closest('#prots .prot');if(pr){S.pc=+pr.dataset.k;show('l',1,true);return}
+ const ds=e.target.closest('#dishes .dish');if(ds){const m=S.menus[S.act];m.carb=m.prot=m.acomp='';m.sug=SUG[S.pc].l[+ds.dataset.j];m.pc=SUG[S.pc].k;calc();renderL();setTimeout(()=>{if(S.scr!=='l')return;const n=(history.state&&history.state.i||0)-(S.ci||0);if(S.ci&&n>0)history.go(-n);else show('c',-1,false)},350);return}
  if(e.target.closest('#exp')){S.ex=Math.min(5,S.ex+1);syncMenus();renderGrid();calc();return}
  if(e.target.closest('#exm')){S.ex=Math.max(0,S.ex-1);syncMenus();renderGrid();calc();return}
  const ct=e.target.closest('#cats button');if(ct){S.cat=ct.dataset.c;renderMont();return}
- const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act];m[S.cat]=tl.dataset.o;calc();
+ const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act];m.sug='';m.pc='';m[S.cat]=tl.dataset.o;calc();
   const nx=['carb','prot','acomp'].find(k=>!m[k]);renderMont();if(nx&&tl.dataset.o){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
 });
-$('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';history.replaceState({g:'w',s:'m',a:S.act},'');show('m',1,false)}else{show('e',1,true)}};
+$('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;show('o',1,true)}else{show('e',1,true)}};
 $('#buy').onclick=()=>{S.buy=!S.buy;calc()};
 $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#ferr');er.textContent='';
  const v=k=>$('#'+k).value.trim(),M=$('#fin').dataset.m;

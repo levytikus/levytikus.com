@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=Allura&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796762821">
+<link rel="stylesheet" href="style.css?v=1796770000">
 <style>
 body{padding-bottom:0}
 .pn-top{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -156,7 +156,7 @@ function render(){
   <div><dt>Pacote</dt><dd>${esc(p.pacote)} marmitas, ${esc(p.porcoes||'')}${p.cardapios_extras?`, +${esc(p.cardapios_extras)} cardápio(s) extra`:''}</dd></div>
   <div><dt>Compras pela chef</dt><dd>${p.servico_compras?'Sim':'Não'}</dd></div>
   <div><dt>Valores</dt><dd>Total ${brl(p.total)} · sinal ${brl(p.sinal)}</dd></div></dl>
-  <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
+  <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc(m.sug?'Sugestão da Chef ('+(m.pc||'')+'): '+m.sug:[m.carb,m.prot,m.acomp].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
   ${p.observacoes?`<div class="obs"><b>Observações:</b> ${esc(p.observacoes)}</div>`:''}
   ${p.data_preferida&&p.status!=='cancelado'?`<div class="ag"><span>${p.libera_agenda?'Data e turno liberados para outros clientes':'Data e turno bloqueados na agenda'}</span><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`:''}
   <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';
