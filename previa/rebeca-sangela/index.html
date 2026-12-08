@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebeca Sângela | Personal Chef</title>
+<meta name="claude:search" content="Site de uma personal chef de São Paulo que prepara marmitas congeladas e refeições planejadas na casa do cliente. Mostra como o serviço funciona, a tabela de pacotes por quantidade de marmitas, depoimentos e formas de pagamento, e tem um simulador para montar o pacote e os cardápios e enviar o pedido pelo WhatsApp. Visual quente em creme, verde oliva e coral, com fotos de ervas e marmitas.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Marmitas saudáveis feitas na sua cozinha, com cardápio sob medida. Monte seu pacote e peça pelo WhatsApp.">
+<meta name="theme-color" content="#DCC9B2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23371014'/%3E%3Cpath d='M20 40c8-2 16-10 22-22-10 4-18 10-22 22z' fill='%23CCA957'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, caseiro e organizado; uma cozinha de família que funciona como relógio
+   IDEA: a etiqueta escrita à mão colada no pote de freezer, e o caderno de receitas da casa
+   PICTURE: arco de janela com ervas frescas, retrato da Rebeca num círculo coral e etiquetas de pote
+   COLOUR and TYPE: creme da marca, oliva do logo, coral do "Sângela"; Fraunces + Figtree, Caveat só nas etiquetas
+   LAYOUT: faixas de largura total que alternam creme, oliva escuro e coral; tudo empilha abaixo de 760px */
+:root{color-scheme:light;--bg:#DCC9B2;--paper:#F1E7DA;--ink:#2B0B0F;--mut:#5C3A33;--ol:#54522F;--olD:#371014;--olL:#CDB79A;--co:#CCA957;--coD:#551C1D;--coL:#EADBB6;--line:#C4AE95;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:23px}
+p{margin:0}img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.btn.p{background:var(--olD);color:#F6ECDF;box-shadow:0 10px 24px -12px rgba(55,16,20,.7)}.btn.p:hover{background:#24090C}
+.btn.g{background:transparent;color:var(--olD);box-shadow:inset 0 0 0 1.5px var(--olD)}
+.btn svg{width:20px;height:20px;flex:none}
+.tag{font:600 26px/1.1 Caveat,cursive;color:var(--coD)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(241,231,218,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.s{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto;font-weight:500;font-size:15.5px}
+.nav a{text-decoration:none;color:var(--mut);padding:8px 0}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:46px;padding:0 20px;font-size:15px}
+.mb{display:none;margin-left:auto;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;align-items:center;justify-content:center}
+.mb span{display:block;width:18px;height:2px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+.drawer{display:none}
+@media(max-width:980px){.nav,.top .btn{display:none}.mb{display:flex}.logo img{height:clamp(26px,7.2vw,36px)}
+ .drawer{display:block;position:fixed;inset:76px 0 auto;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,18px) 24px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s;z-index:39}
+ .drawer.o{transform:none;opacity:1;pointer-events:auto}
+ .drawer a:not(.btn){display:block;padding:14px 0;font:500 22px Fraunces,serif;text-decoration:none;border-bottom:1px solid var(--line)}
+ .drawer .btn{width:100%;margin-top:18px}}
+</style>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Rebeca Sângela, início"><img src="img/logo.png" alt="Rebeca Sângela Personal Chef" width="722" height="99"></a>
+  <nav class="nav" aria-label="Seções">
+   <a href="#como">Como funciona</a><a href="#rebeca">A chef</a><a href="#pacotes">Pacotes</a><a href="#monte">Monte o seu</a><a href="#depoimentos">Depoimentos</a>
+  </nav>
+  <a class="btn p" href="#monte">Montar meu pacote</a>
+  <button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+ </div>
+ <div class="drawer" id="drawer">
+  <a href="#como">Como funciona</a><a href="#rebeca">A chef</a><a href="#pacotes">Pacotes</a><a href="#monte">Monte o seu</a><a href="#depoimentos">Depoimentos</a><a href="#pagamento">Pagamento</a>
+  <a class="btn p" href="#monte">Montar meu pacote</a>
+ </div>
+</header>
+
+<style>
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(64px,8vw,110px);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,70px);line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--ol)}
+.hero .lead{margin:24px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.facts div{font-size:15px;color:var(--mut);max-width:17ch;line-height:1.35}
+.facts b{display:block;font:500 30px/1.1 Fraunces,serif;color:var(--ink);margin-bottom:4px}
+.scene{position:relative;aspect-ratio:1/1.08;max-width:560px;width:100%;justify-self:center}
+.arch{position:absolute;inset:0 4% 6% 14%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(55,16,20,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.04)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(40,10,13,.35))}
+.blob{position:absolute;left:0;top:14%;width:38%;aspect-ratio:1;border-radius:50%;background:var(--coD)}
+.me{position:absolute;left:2%;bottom:3%;width:41%;aspect-ratio:1;border-radius:50%;padding:7px;background:var(--paper);box-shadow:0 24px 44px -22px rgba(55,16,20,.6)}
+.me img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.label{position:absolute;right:0;top:16%;width:min(54%,250px);background:var(--paper);padding:16px 18px 18px;border-radius:6px;transform:rotate(3deg);box-shadow:0 18px 40px -20px rgba(55,16,20,.55)}
+.label::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;margin-left:-39px;background:rgba(204,169,87,.65);transform:rotate(-4deg)}
+.label .tag{font-size:25px;color:var(--olD)}
+.label small{display:block;font:600 21px/1.15 Caveat,cursive;color:var(--coD);margin-top:8px}
+.label hr{border:0;border-top:1.5px dashed var(--line);margin:10px 0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:420px;order:-1;margin-top:6px}.facts b{font-size:26px}.label{width:50%;top:10%;padding:12px 13px 13px}.label .tag{font-size:19px!important}.label small{font-size:17px}.label hr{margin:7px 0}}
+</style>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div class="rv">
+   <h1>Marmitas feitas <em>na sua cozinha</em>, do jeito que a sua semana pede.</h1>
+   <p class="lead">Eu monto o cardápio com você, cozinho tudo na sua casa, porciono, congelo e deixo a cozinha limpa. Comida de verdade, bem temperada, pronta para a rotina.</p>
+   <div class="cta">
+    <a class="btn p" href="#monte">Montar meu pacote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn g" href="#pacotes">Ver preços</a>
+   </div>
+   <div class="facts">
+    <div><b>10 a 80</b>marmitas por produção</div>
+    <div><b>até 5</b>cardápios diferentes no pacote</div>
+    <div><b>até 6x</b>no cartão, sem juros</div>
+   </div>
+  </div>
+  <div class="scene rv" aria-hidden="true">
+   <div class="blob"></div>
+   <div class="arch"><img src="img/ervas.webp" alt="" width="1800" height="1200" fetchpriority="high"></div>
+   <div class="me"><img src="img/rebeca.webp" alt="" width="542" height="542"></div>
+   <div class="label"><span class="tag">Quarta, almoço</span><hr><span class="tag" style="font-size:22px;color:var(--ink)">Frango desfiado, arroz integral e brócolis no vapor</span><small>feito com carinho, Rebeca</small></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.how{background:var(--olD);color:#F1E5D6}
+.how .lead{color:#D8C2AC}
+.how h2{color:#F6ECDF}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:84px;right:calc(25% - 10px);top:41px;border-top:1.5px dashed rgba(220,201,178,.35)}
+.st{position:relative}
+.ic{width:84px;height:84px;border-radius:50%;background:#551C1D;display:grid;place-items:center;box-shadow:0 0 0 8px var(--olD);margin-bottom:24px}
+.st:nth-child(2) .ic,.st:nth-child(4) .ic{background:var(--co)}
+.ic svg{width:40px;height:40px}
+.st h3{color:#F6ECDF;font-size:22px;margin-bottom:10px}
+.st p{color:#D8C2AC;font-size:16px}
+.st p b{color:#F6ECDF;font-weight:600}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 18px}.ic{width:72px;height:72px;margin:0;grid-row:span 2}.ic svg{width:34px;height:34px}}
+</style>
+<section class="how band" id="como">
+ <div class="wrap">
+  <div class="rv"><span class="tag" style="color:#CCA957">praticidade com afeto</span><h2 style="margin-top:6px">Como funciona</h2><p class="lead" style="margin-top:18px">Um dia de produção na sua casa vira a semana (ou o mês) inteira resolvida. Você só esquenta e come.</p></div>
+  <div class="steps">
+   <div class="st rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F6ECDF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="7" width="26" height="34" rx="3"/><path d="M18 7v-2h12v2M17 18h14M17 25h14M17 32h8"/></svg></div><div><h3>O cardápio</h3><p>Definimos juntos o que entra em cada cardápio. Se você tem plano alimentar, sigo as quantidades de carboidrato e proteína à risca.</p></div></div>
+   <div class="st rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#2B0B0F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h6l4 22h22l4-15H14"/><circle cx="19" cy="38" r="2.6"/><circle cx="34" cy="38" r="2.6"/></svg></div><div><h3>As compras</h3><p>Envio a lista completa de ingredientes. Prefere não ir ao mercado? Eu vou por você, por <b>R$&nbsp;200</b> fixos.</p></div></div>
+   <div class="st rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F6ECDF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="17" width="34" height="22" rx="4"/><path d="M5 17h38M14 12h20M24 17v22"/></svg></div><div><h3>As embalagens</h3><p>Porção individual ou familiar, sem mudar o preço. Pode usar os potes que já tem ou comprar potes próprios para freezer e micro-ondas.</p></div></div>
+   <div class="st rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#2B0B0F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26c-5 0-8-3.4-8-7.5S9.4 11 13.5 11c1-4 5-6.5 10.5-6.5S33.5 7 34.5 11C38.6 11 42 14.4 42 18.5S39 26 34 26"/><path d="M14 26v14h20V26M14 33h20"/></svg></div><div><h3>O dia de preparo</h3><p>Vou até a sua casa na data combinada, cozinho, porciono tudo e deixo a cozinha limpa e organizada.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.chef .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.port{position:relative;max-width:470px;width:100%;justify-self:center}
+.port .c1{aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--paper);box-shadow:0 34px 60px -34px rgba(55,16,20,.6);position:relative;z-index:1}
+.port .c1 img{width:100%;height:100%;object-fit:cover}
+.port .c2{position:absolute;right:-6%;bottom:-8%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--paper);z-index:2;box-shadow:0 20px 40px -20px rgba(55,16,20,.6)}
+.port .c2 img{width:100%;height:100%;object-fit:cover}
+.port .ring{position:absolute;inset:-5% auto auto -6%;width:44%;aspect-ratio:1;border-radius:50%;background:var(--olL)}
+@media(max-width:760px){.chef .wrap{grid-template-columns:minmax(0,1fr)}.port{max-width:340px;margin-bottom:24px}}
+.chef blockquote{margin:28px 0 0;padding:24px 26px;background:var(--paper);border-radius:var(--r);font:italic 400 21px/1.45 Fraunces,serif;color:var(--olD)}
+.chef .lead{margin-top:20px}
+</style>
+<section class="chef band" id="rebeca">
+ <div class="wrap">
+  <div class="port rv"><div class="ring"></div><div class="c1"><img src="img/rebeca.webp" alt="Rebeca Sângela de dólmã vinho e touca rosa" loading="lazy" width="542" height="542"></div><div class="c2"><img src="img/marmitas.webp" alt="Marmitas de arroz, camarão e brócolis preparadas pela Rebeca" loading="lazy" width="554" height="562"></div></div>
+  <div class="rv">
+   <span class="tag">prazer, Rebeca</span>
+   <h2 style="margin-top:6px">A chef que cozinha a sua rotina</h2>
+   <p class="lead">Sou personal chef especializada em refeições planejadas para o dia a dia. Elaboro cardápios personalizados e preparo tudo na casa de cada cliente, com praticidade, organização e o sabor da comida feita com carinho.</p>
+   <p class="lead">Cada pote respeita os seus gostos, as suas restrições e as suas medidas. Nada de marmita sem graça: é feijão com gosto de feijão.</p>
+   <blockquote>Comida do dia a dia pode ser saudável, prazerosa e prática ao mesmo tempo.</blockquote>
+  </div>
+ </div>
+</section>
+
+<style>
+.pk{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.card{background:var(--bg);border-radius:var(--r);padding:30px 28px 28px;display:flex;flex-direction:column;position:relative;border:1.5px solid transparent}
+.card.hl{background:var(--olD);color:#F1E5D6}
+.card.hl h3,.card.hl .pr{color:#F6ECDF}.card.hl .ds,.card.hl .pu,.card.hl .inc{color:#D8C2AC}.card.hl .row{border-color:rgba(220,201,178,.2)}
+.badge{position:absolute;top:-14px;right:24px;background:var(--co);color:var(--ink);font:600 14px Figtree,sans-serif;padding:6px 14px;border-radius:999px}
+.card .ds{color:var(--mut);font-size:15.5px;margin:10px 0 18px;min-height:3.2em}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.row .u{font-weight:600;white-space:nowrap}
+.pr{font:500 24px Fraunces,serif;white-space:nowrap;text-align:right}
+.pu{display:block;font:500 13.5px Figtree,sans-serif;color:var(--mut);text-align:right}
+.inc{margin-top:auto;padding-top:16px;font-size:15px;color:var(--mut)}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.ex{border:1.5px dashed var(--line);border-radius:16px;padding:18px 20px;font-size:15.5px;color:var(--mut)}
+.ex b{display:block;color:var(--ink);font:500 21px Fraunces,serif;margin-bottom:2px;white-space:nowrap}
+@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}.card .ds{min-height:0}.extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.extras{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pk band" id="pacotes">
+ <div class="wrap">
+  <div class="ph rv"><div><span class="tag">tabela de quantidades</span><h2 style="margin-top:6px">Escolha o tamanho da sua semana</h2></div><p class="lead" style="max-width:44ch">O valor é pelo serviço da chef e muda conforme o total de marmitas. Quanto maior o pacote, menor o preço de cada uma.</p></div>
+  <div class="cards" id="cards"></div>
+  <div class="extras rv">
+   <div class="ex"><b>Ingredientes</b>Por sua conta, comprados pela lista que eu envio.</div>
+   <div class="ex"><b>+ R$ 200</b>Se quiser que eu faça as compras para você.</div>
+   <div class="ex"><b>+ R$ 50</b>Por cardápio extra, além dos inclusos no pacote.</div>
+   <div class="ex"><b>Mesmo preço</b>Em porção individual ou familiar.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mk .wrap>.rv:first-child{max-width:760px}
+.bld{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:44px;align-items:start}
+.panel{background:var(--paper);border-radius:var(--r);padding:clamp(22px,3vw,34px);border:1px solid var(--line)}
+.panel+.panel{margin-top:20px}
+.panel h3{font-size:24px;margin-bottom:4px}
+.hint{color:var(--mut);font-size:15px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font:500 15.5px Figtree,sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ol)}
+.chip[aria-pressed=true]{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+.qty .chip{min-width:62px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font:600 15px Figtree,sans-serif;cursor:pointer;color:var(--mut);display:inline-flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{background:var(--coL);border-color:var(--co);color:var(--ink)}
+.tab i{width:9px;height:9px;border-radius:50%;background:var(--line);font-style:normal}.tab i.ok{background:var(--ol)}
+.cat{margin-top:16px}.cat h4{margin:0 0 9px;font:600 15px Figtree,sans-serif;color:var(--mut)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw div{font-size:15.5px;color:var(--mut)}.sw b{display:block;color:var(--ink);font-size:16.5px}
+.tg{position:relative;width:56px;height:32px;flex:none;border-radius:999px;background:var(--line);border:0;cursor:pointer;transition:.2s}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.tg[aria-pressed=true]{background:var(--ol)}.tg[aria-pressed=true]::after{left:28px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;flex:none}
+.step button{width:44px;height:44px;border:0;background:none;font:600 22px Figtree;cursor:pointer;color:var(--olD)}
+.step button:disabled{opacity:.3;cursor:default}
+.step span{min-width:28px;text-align:center;font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fields .full{grid-column:1/-1}
+label.f{display:block;font-size:14.5px;font-weight:600;color:var(--mut)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:16px Figtree,sans-serif;color:var(--ink)}
+label.f textarea{min-height:84px;resize:vertical}
+.cepmsg{font-size:14px;margin-top:6px;min-height:1.3em}.cepmsg.ok{color:var(--ol)}.cepmsg.no{color:var(--coD)}
+.sum{position:sticky;top:96px;background:var(--olD);color:#F1E5D6;border-radius:var(--r);padding:clamp(24px,3vw,32px);box-shadow:0 30px 60px -36px rgba(55,16,20,.8)}
+.sum h3{color:#F6ECDF;font-size:22px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(220,201,178,.18);font-size:15.5px;color:#D8C2AC}
+.ln span:last-child{white-space:nowrap;color:#F6ECDF;font-weight:600}
+.tot{margin:20px 0 4px;font:500 clamp(40px,4.4vw,52px)/1 Fraunces,serif;color:#F6ECDF;white-space:nowrap}
+.per{font-size:15px;color:#D8C2AC}
+.sig{margin-top:18px;background:rgba(246,236,223,.08);border-radius:14px;padding:14px 16px;font-size:15px;color:#D8C2AC}
+.sig b{color:#F6ECDF;white-space:nowrap}
+.sum .btn{width:100%;margin-top:20px;background:var(--co);color:var(--ink)}.sum .btn:hover{background:#D9BA6E}
+.sum .cp{display:block;width:100%;margin-top:10px;background:none;border:0;color:#D8C2AC;font:500 15px Figtree;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.menus-list{font-size:14.5px;color:#D8C2AC;margin-top:10px}
+.menus-list div{padding:4px 0}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+@media(max-width:900px){.bld{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--olD);color:#F6ECDF;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 18px 40px -16px rgba(55,16,20,.7);transform:translateY(140%);transition:transform .3s}
+.bar.on{transform:none}.bar small{display:block;color:#D8C2AC;font-size:13px}.bar b{font:500 24px Fraunces,serif;white-space:nowrap}.bar .btn{min-height:46px;padding:0 18px;background:var(--co);color:var(--ink);font-size:15px}
+@media(max-width:900px){.bar{display:flex}}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="mk band" id="monte">
+ <div class="wrap">
+  <div class="rv"><span class="tag">simulador</span><h2 style="margin-top:6px">Monte o seu pacote e veja o valor na hora</h2><p class="lead" style="margin-top:18px">Escolha a quantidade, monte os cardápios e mande tudo prontinho no meu WhatsApp. Eu confirmo a data e os detalhes com você.</p></div>
+  <div class="bld">
+   <div>
+    <div class="panel">
+     <h3>Quantas marmitas?</h3><p class="hint">Cada pacote já inclui alguns cardápios diferentes.</p>
+     <div class="chips qty" id="qty" role="group" aria-label="Quantidade de marmitas"></div>
+    </div>
+    <div class="panel">
+     <h3>Seus cardápios</h3><p class="hint">Em cada um, escolha 1 carboidrato, 1 proteína e 1 acompanhamento. Pode deixar em branco que eu sugiro.</p>
+     <div class="tabs" id="tabs" role="tablist" aria-label="Cardápios"></div>
+     <div id="menu"></div>
+     <p class="note">Quer mais de uma opção da mesma categoria no mesmo cardápio, ou outro prato que não está aqui? Escreva nas observações. Opções a mais têm custo extra de ingredientes e preparo.</p>
+    </div>
+    <div class="panel">
+     <h3>Extras</h3>
+     <div class="sw"><div><b>Cardápios extras</b>R$ 50 cada, além dos inclusos</div><div class="step"><button id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">0</span><button id="exp" aria-label="Mais um cardápio extra">+</button></div></div>
+     <div class="sw"><div><b>Serviço de compras</b>Eu vou ao mercado por você, R$ 200</div><button class="tg" id="buy" aria-pressed="false" aria-label="Serviço de compras"></button></div>
+    </div>
+    <div class="panel">
+     <h3>Seus dados</h3><p class="hint">Só o necessário para eu te responder. Nada de cadastro.</p>
+     <div class="fields">
+      <label class="f full">Seu nome<input id="nm" autocomplete="name" placeholder="Como posso te chamar?"></label>
+      <label class="f">CEP do preparo<input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><div class="cepmsg" id="cepmsg" aria-live="polite"></div></label>
+      <label class="f">Data preferida<input id="dt" type="date"></label>
+      <label class="f">Turno<select id="tn"><option>Manhã</option><option>Tarde</option><option>Dia inteiro</option></select></label>
+      <label class="f">Porções<select id="po"><option>Individuais</option><option>Familiares</option></select></label>
+      <label class="f full">Alergias, restrições ou observações<textarea id="ob" placeholder="Ex.: sem lactose, não como coentro, sigo plano da nutricionista..."></textarea></label>
+     </div>
+    </div>
+   </div>
+   <aside class="sum" id="sum" aria-live="polite">
+    <h3>Seu pedido</h3>
+    <div id="lines" style="margin-top:12px"></div>
+    <div class="tot" id="tot">R$ 0</div>
+    <div class="per" id="per"></div>
+    <div class="sig">Para reservar a data: sinal de <b id="s1"></b> e o restante, <b id="s2"></b>, no dia do preparo.</div>
+    <div class="menus-list" id="ml"></div>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar pedido no WhatsApp</a>
+    <button class="cp" id="cp">Copiar a mensagem</button>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<div class="bar" id="bar" aria-hidden="true"><div><small id="barn"></small><b id="bart"></b></div><a class="btn" href="#sum" tabindex="-1">Ver pedido</a></div>
+
+<style>
+.dp{background:var(--ol);color:var(--ink)}
+.dp .tag{color:var(--co)}.dp h2{color:#F6ECDF}
+.qs{columns:3 300px;column-gap:22px;margin-top:48px}
+.q{break-inside:avoid;background:var(--paper);border-radius:var(--r);padding:28px 26px 24px;margin:0 0 22px;position:relative}
+.q::before{content:"\201C";position:absolute;top:2px;right:20px;font:500 84px/1 Fraunces,serif;color:var(--coL)}
+.q p{font-size:16.5px;position:relative}
+.q footer{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14.5px;color:var(--mut)}
+.q footer b{display:block;color:var(--ink);font-size:15.5px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--olL);color:var(--olD);display:grid;place-items:center;font:600 15px Figtree;flex:none}
+.q.big{background:var(--olD);color:#F1E5D6}.q.big p{font:italic 400 21px/1.45 Fraunces,serif}.q.big::before{color:#551C1D}.q.big footer,.q.big footer b{color:#E4D2BE}.q.big .av{background:var(--co);color:var(--ink)}
+</style>
+<section class="dp band" id="depoimentos">
+ <div class="wrap">
+  <div class="rv"><span class="tag">quem provou conta</span><h2 style="margin-top:6px">Comida com gosto de comida</h2></div>
+  <div class="qs" id="qs"></div>
+ </div>
+</section>
+
+<style>
+.pay .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px);align-items:start}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pi h3{font-size:21px;margin-bottom:6px}
+.pi p{font-size:15.5px;color:var(--mut)}
+.photo{border-radius:var(--r);overflow:hidden;margin-top:30px;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.pay .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pay band" id="pagamento">
+ <div class="wrap">
+  <div class="rv">
+   <span class="tag">sem complicação</span><h2 style="margin-top:6px">Formas de pagamento</h2>
+   <p class="lead" style="margin-top:18px">A data fica reservada com o sinal de 50%, que também garante as compras prévias. O restante é pago no dia do preparo.</p>
+   <div class="photo"><img src="img/potes.webp" alt="Potes de vidro com refeições saudáveis porcionadas" loading="lazy" width="1400" height="1120"></div>
+  </div>
+  <div class="pg rv">
+   <div class="pi"><h3>PIX</h3><p>Instantâneo e seguro, com confirmação imediata da reserva.</p></div>
+   <div class="pi"><h3>Cartão de crédito</h3><p>Em até 6 parcelas fixas sem juros, por link seguro.</p></div>
+   <div class="pi"><h3>Vale-refeição e alimentação</h3><p>Alelo, Ticket, Pluxee (Sodexo), VR, Swile, Caju e iFood Benefícios.</p></div>
+   <div class="pi"><h3>TED para empresas</h3><p>Faturamento direto para empresas ou residências, com nota fiscal de serviço.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--paper);border-top:1px solid var(--line)}
+.faq .wrap{max-width:900px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;font:500 21px/1.3 Fraunces,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 22px Figtree;color:var(--olD);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--coL)}
+details p{padding:0 0 22px;color:var(--mut);max-width:68ch}
+</style>
+<section class="faq band" id="duvidas">
+ <div class="wrap">
+  <div class="rv"><span class="tag">antes de pedir</span><h2 style="margin-top:6px;margin-bottom:28px">Dúvidas frequentes</h2></div>
+  <div class="rv">
+   <details><summary>Quem paga os ingredientes?</summary><p>Os ingredientes são por sua conta. Eu envio a lista detalhada de tudo o que o cardápio precisa. Se preferir, faço as compras por você por uma taxa fixa de R$ 200, e o valor dos ingredientes é acertado à parte.</p></details>
+   <details><summary>Em quais regiões vocês atendem?</summary><p>Atendo em São Paulo, num raio de cerca de 20 km do centro (Sé), cobrindo bairros como Bela Vista, Mooca, Pinheiros, Vila Mariana, Santana, Tatuapé e muitos outros. Fora dessa área, fale comigo no WhatsApp que a gente combina um atendimento sob medida.</p></details>
+   <details><summary>Vocês seguem o plano da minha nutricionista?</summary><p>Sim. Monto os cardápios dentro do seu plano alimentar e respeito as quantidades de carboidratos e proteínas definidas. É só mandar o plano junto com o pedido.</p></details>
+   <details><summary>E se eu tiver alergia ou restrição alimentar?</summary><p>Conte tudo no campo de observações do simulador ou na conversa pelo WhatsApp. Cada cardápio é feito pensando nas suas restrições e no que você não come.</p></details>
+   <details><summary>Preciso ter potes em casa?</summary><p>Pode usar os que já tem ou comprar potes descartáveis próprios para freezer e micro-ondas. A montagem pode ser em porções individuais ou familiares, sem alterar o valor.</p></details>
+   <details><summary>Como reservo a minha data?</summary><p>Monte o pacote no simulador e envie pelo WhatsApp. Eu confirmo a disponibilidade e a data fica garantida com o sinal de 50%. O restante é pago no dia do preparo.</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+.end{position:relative;overflow:hidden;background:var(--olD);color:#F1E5D6}
+.end .bg{position:absolute;inset:0}
+.end .bg img{width:100%;height:100%;object-fit:cover;opacity:.42}
+.end .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,10,13,.97) 0%,rgba(40,10,13,.82) 50%,rgba(40,10,13,.45) 100%)}
+.end .wrap{position:relative;padding-top:clamp(70px,10vw,130px);padding-bottom:clamp(70px,10vw,130px)}
+.end h2{color:#F6ECDF;font-size:clamp(36px,5vw,58px);max-width:15ch}
+.end .lead{color:#D8C2AC;margin:20px 0 32px}
+.end .btn.p{background:var(--co);color:var(--ink)}
+.end .btn.g{color:#F6ECDF;box-shadow:inset 0 0 0 1.5px rgba(246,236,223,.6)}
+</style>
+<section class="end">
+ <div class="bg"><img src="img/panela.webp" alt="" loading="lazy" width="1400" height="933"></div>
+ <div class="wrap rv">
+  <h2>Sua semana merece comida de verdade.</h2>
+  <p class="lead">Monte o pacote em dois minutos ou me chame direto para conversar.</p>
+  <div class="cta"><a class="btn p" href="#monte">Montar meu pacote</a><a class="btn g" href="https://wa.me/5511964477919?text=Ol%C3%A1%2C%20Rebeca!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20marmitas." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+ </div>
+</section>
+
+<style>
+.ft{background:var(--paper);padding:56px 0 34px;font-size:15.5px;color:var(--mut)}
+.ft .g{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:36px}
+.ft img{height:38px;width:auto;max-width:100%;margin-bottom:16px}
+.ft h4{margin:0 0 12px;font:600 15px Figtree;color:var(--ink)}
+.ft a{text-decoration:none;display:block;padding:5px 0}.ft a:hover{color:var(--ink)}
+.ft .bt{margin-top:42px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
+@media(max-width:760px){.ft .g{grid-template-columns:minmax(0,1fr)}.ft img{height:auto;width:min(300px,100%)}}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="g">
+   <div><img src="img/logo.png" alt="Rebeca Sângela Personal Chef" width="722" height="99" loading="lazy"><p style="max-width:42ch">Refeições planejadas e marmitas saudáveis preparadas na casa do cliente, em São Paulo.</p></div>
+   <div><h4>Contato</h4><a href="https://wa.me/5511964477919" target="_blank" rel="noopener">WhatsApp (11) 96447-7919</a><a href="mailto:personalchef@rebecasangela.com.br">personalchef@rebecasangela.com.br</a><a href="https://www.instagram.com/rebecasangela" target="_blank" rel="noopener">Instagram @rebecasangela</a></div>
+   <div><h4>Navegue</h4><a href="#como">Como funciona</a><a href="#pacotes">Pacotes e preços</a><a href="#monte">Monte o seu pacote</a><a href="#duvidas">Dúvidas</a></div>
+  </div>
+  <div class="bt"><span>© 2026 Rebeca Sângela, Personal Chef. São Paulo, SP.</span><span>Fotos de ambiente: Unsplash</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const WA='5511964477919';
+const P=[{u:10,v:220,m:2},{u:15,v:310,m:2},{u:20,v:375,m:3},{u:30,v:525,m:3},{u:40,v:675,m:4},{u:50,v:750,m:5},{u:60,v:900,m:5},{u:70,v:1050,m:5},{u:80,v:1200,m:5}];
+const G=[{n:'Para começar',d:'Para quem mora sozinho ou a dois e quer experimentar a rotina de marmitas.',u:[10,15,20,30],i:'De 2 a 3 cardápios diferentes inclusos'},
+{n:'Para a quinzena',d:'Abastecimento quinzenal com variedade e comodidade total.',u:[40,50],i:'40 un.: 4 cardápios. 50 un.: 5 cardápios',hl:'Até 5 cardápios'},
+{n:'Para a família',d:'A família toda organizada, ou o estoque do mês inteiro no freezer.',u:[60,70,80],i:'Até 5 cardápios diferentes inclusos'}];
+const M={carb:['Arroz branco','Arroz integral','Batata-doce assada','Batata inglesa','Aipim no azeite','Purê de abóbora cabotiá','Macarrão integral','Quinoa'],
+prot:['Frango grelhado','Frango desfiado','Patinho moído refogado','Iscas de filé mignon','Peixe assado','Omelete com ervas','Tofu temperado','Lombo suíno magro'],
+acomp:['Brócolis no vapor','Cenoura sauté','Abobrinha grelhada','Vagem no azeite','Mix de legumes assados','Couve refogada no alho','Salada verde','Abóbora assada']};
+const CL={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamento'};
+const B=["Sé", "Liberdade", "Bela Vista", "Cambuci", "Aclimação", "República", "Glicério", "Vila Deodoro", "Brás", "Consolação", "Luz", "Bom Retiro", "Pari", "Santa Cecília", "Campos Elíseos", "Higienópolis", "Vila Buarque", "Santa Efigênia", "Mooca", "Paraíso", "Morro dos Ingleses", "Canindé", "Belém", "Cerqueira César", "Jardim da Glória", "Ana Rosa", "Belenzinho", "Jardim Paulista", "Ipiranga", "Barra Funda", "Vila Mariana", "Jardim América", "Vila Monumento", "Vila Clementino", "Jardins", "Jardim Europa", "Chácara Klabin", "Ibirapuera", "Perdizes", "Pompéia", "Pompeia", "Vila Pompéia", "Vila Pompeia", "Casa Verde", "Bosque da Saúde", "Água Branca", "Parque da Mooca", "Pinheiros", "Santana", "Tatuapé", "Sumaré", "Mirandópolis", "Vila Gumercindo", "Moema", "Vila Madalena", "Ituverava", "Vila da Saúde", "Lapa", "Vila Guilherme", "Limão", "Alto da Lapa", "Vila Prudente", "Chácara Inglesa", "Itaim Bibi", "Vila Maria", "Vila Maria Baixa", "Saúde", "Planalto Paulista", "Vila Formosa", "Vila Ema", "Vila Zelina", "Vila Nova Conceição", "Parque Novo Mundo", "Mandaqui", "Alto de Pinheiros", "Vila Carrão", "Carrão", "Indianópolis", "Vila Congonhas", "Vila Olímpia", "Tucuruvi", "Jardim São Paulo", "Sacomã", "Brooklin Novo", "Vila Aricanduva", "Vila Maria Alta", "Chácara Santo Antônio", "Vila Romano", "Vila Medeiros", "Jardim da Saúde", "Brooklin", "Brooklin Paulista", "Freguesia do Ó", "Jardim Anália Franco", "Penha", "Vila Leopoldina", "Aricanduva", "Lauzane Paulista", "Vila Uberabinha", "Vila Matilde", "Butantã", "Jaçanã", "Campo Belo", "Vila Hamburguesa", "Jabaquara", "Piqueri", "Jardim Japão", "Água Funda", "Vila Nova Cachoeirinha", "Cachoeirinha", "Cidade Monções", "Cidade Jardim", "Jardim Aeroporto", "Itaberaba", "São Judas", "Vila Guarani", "Vila Antonieta", "Vila Sabrina", "Jardim Guedala", "São Lucas", "Vila Vermelha", "Casa Verde Alta", "Parque Bristol", "Artur Alvim", "Jardim Brasil", "Jaguaré", "Parque Jabaquara", "Americanópolis", "Vila Constança", "Jardim Bonfiglioli", "Morumbi", "Vila Bancária", "Cangaíba", "Pirituba", "Jardim Clímax", "Vila Ré", "Santo Amaro", "Parque Imperial", "Jardim Peri", "Vila Bonilha", "Vila Santa Catarina", "Cidade Patriarca", "Cidade São Francisco", "Cupecê", "Jardim Caboré", "Jardim Prudência", "São Domingos", "Parque São Domingos", "Jardim Rizzo", "Vila Sônia", "Jardim Monte Kemel", "Jardim Íris", "Jardim Leonor", "Jardim Nordeste", "Parque do Carmo", "Vila Andrade", "Jardim das Acácias", "Cidade Ademar", "Jardim Ester", "Jardim Peri-Peri", "Ponte Rasa", "Vila Cruzeiro", "Sapopemba", "Vila Morse", "Cidade Líder", "Itaquera", "Rio Pequeno", "Jardim Marajoara", "Jardim Campo Grande", "Vila São Francisco", "Jardim Jussara", "Jardim Miriam", "Tremembé", "Raposo Tavares", "Jardim São Luís", "São Mateus", "Capão Redondo", "Jaraguá", "Cidade Dutra", "Pedreira", "Vila das Belezas", "Interlagos", "Vila Prel"];
+const Q=[{t:'Essas marmitas foram feitas aqui em casa pela Rebeca, e são simplesmente um arraso! Feitas especialmente pro cliente, de acordo com os gostos, restrições e medidas de cada um. Rebeca consegue transformar a comida do dia a dia em algo saudável, prazeroso e super prático!',n:'ester.gmartins',s:'pelo Instagram',big:1},
+{t:'A Rebeca é uma excelente profissional, me ajudou a montar um cardápio semanal dentro do meu plano alimentar. A comida é bem temperada, diferente dessas marcas famosas de marmitas fitness.',n:'Camila Silva',s:'Plano alimentar semanal'},
+{t:'Não aguentava mais parecer que tava comendo comida de mentira KKKKKK Agora o almoço tem OUTRA energia. Feijão com gosto de feijão, tudo bem temperado com gosto de verdade.',n:'Matheus Lima',s:'Almoços práticos em casa'},
+{t:'Uma menção honrosa ao peixe com crosta de nozes, que eu quase chorei comendo de tão gostoso. É a minha favorita! Tu foi meu melhor achado de 2025!!',n:'Fernanda Fonseca',s:'Cliente regular',big:1},
+{t:'Deliciaaa, tu arrasou demais. Perfeitaaa. Já tô ansiosa pro jantar! E meu namo comeu ontem o pratinho e amoouu ❤️',n:'Juliana Souza',s:'Marmitas sob medida'},
+{t:'Honestamente, amando todas as marmitas. Muitas vezes esses congelados que a gente compra não têm gosto de nada, mas as suas são divinas. Tô muito feliz mesmo!',n:'Rodrigo Gomes',s:'Cliente mensal'}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const NB=B.map(norm);
+
+$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span><span class="pr">${brl(p.v)}</span><span class="pu">${brl(p.v/u)} cada</span></span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
+$('#qs').innerHTML=Q.map(q=>`<blockquote class="q${q.big?' big':''}"><p>${esc(q.t)}</p><footer><span class="av">${esc(q.n.replace(/[^A-Za-zÀ-ú ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span><b>${esc(q.n)}</b>${esc(q.s)}</span></footer></blockquote>`).join('');
+
+const S={u:20,ex:0,buy:false,act:0,menus:[]};
+const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
+const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
+const done=m=>m.carb&&m.prot&&m.acomp;
+
+function renderQty(){$('#qty').innerHTML=P.map(p=>`<button class="chip" data-u="${p.u}" aria-pressed="${p.u===S.u}">${p.u}</button>`).join('')}
+function renderMenus(){
+ $('#tabs').innerHTML=S.menus.map((m,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===S.act}"><i class="${done(m)?'ok':''}"></i>Cardápio ${i+1}</button>`).join('');
+ const m=S.menus[S.act];
+ $('#menu').innerHTML=Object.keys(M).map(k=>`<div class="cat"><h4>${CL[k]}</h4><div class="chips">${M[k].map(o=>`<button class="chip" data-k="${k}" data-o="${esc(o)}" aria-pressed="${m[k]===o}">${esc(o)}</button>`).join('')}</div></div>`).join('');
+}
+function calc(){
+ const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
+ $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'');
+ $('#tot').textContent=brl(t);$('#bart').textContent=brl(t);$('#barn').textContent=`${S.u} marmitas, ${S.menus.length} cardápios`;$('#per').textContent=`${brl(p.v/S.u)} por marmita, sem os ingredientes`;
+ $('#s1').textContent=brl(t/2);$('#s2').textContent=brl(t/2);
+ $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(m.carb||m.prot||m.acomp?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
+ $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;$('#exn').textContent=S.ex;
+ $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg(t,p))}`;
+}
+function msg(t,p){
+ const v=id=>$(id).value.trim();const dt=v('#dt');
+ const d=dt?dt.split('-').reverse().join('/'):'a combinar';
+ const L=[`Olá, Rebeca! Montei meu pacote pelo site:`,``,`*Pacote:* ${S.u} marmitas (${brl(p.v)})`];
+ S.menus.forEach((m,i)=>L.push(`*Cardápio ${i+1}:* ${m.carb||m.prot||m.acomp?[m.carb||'carboidrato a definir',m.prot||'proteína a definir',m.acomp||'acompanhamento a definir'].join(', '):'a definir com você'}`));
+ if(S.ex)L.push(`*Cardápios extras:* ${S.ex} (${brl(S.ex*50)})`);
+ L.push(`*Serviço de compras:* ${S.buy?'sim (R$ 200)':'não, eu compro pela lista'}`);
+ L.push(`*Porções:* ${v('#po')}`,`*Data preferida:* ${d}, ${v('#tn').toLowerCase()}`);
+ const c=v('#cep');if(c)L.push(`*CEP:* ${c}${S.bairro?' ('+S.bairro+')':''}`);
+ if(v('#ob'))L.push(`*Observações:* ${v('#ob')}`);
+ L.push(``,`*Total estimado:* ${brl(t)} (sinal de ${brl(t/2)})`);
+ if(v('#nm'))L.push(``,`Meu nome é ${v('#nm')}.`);
+ return L.join('\n');
+}
+
+document.addEventListener('click',e=>{
+ const q=e.target.closest('#qty .chip');if(q){S.u=+q.dataset.u;syncMenus();renderQty();renderMenus();calc();return}
+ const tb=e.target.closest('.tab');if(tb){S.act=+tb.dataset.i;renderMenus();return}
+ const o=e.target.closest('#menu .chip');if(o){const m=S.menus[S.act],k=o.dataset.k;m[k]=m[k]===o.dataset.o?'':o.dataset.o;renderMenus();calc();
+  if(done(m)&&S.act<S.menus.length-1&&!done(S.menus[S.act+1])&&k==='acomp'){S.act++;renderMenus()}return}
+});
+$('#exp').onclick=()=>{S.ex=Math.min(5,S.ex+1);syncMenus();renderMenus();calc()};
+$('#exm').onclick=()=>{S.ex=Math.max(0,S.ex-1);syncMenus();renderMenus();calc()};
+$('#buy').onclick=()=>{S.buy=!S.buy;$('#buy').setAttribute('aria-pressed',S.buy);calc()};
+['#nm','#dt','#tn','#po','#ob'].forEach(id=>$(id).addEventListener('input',calc));
+const td=new Date();td.setDate(td.getDate()+2);$('#dt').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+$('#cep').addEventListener('input',async e=>{
+ let r=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=r.length>5?r.slice(0,5)+'-'+r.slice(5):r;S.bairro='';const out=$('#cepmsg');out.className='cepmsg';out.textContent='';calc();
+ if(r.length!==8)return;out.textContent='Consultando...';
+ try{const j=await (await fetch(`https://viacep.com.br/ws/${r}/json/`)).json();if(j.erro)throw 0;
+  S.bairro=j.bairro||j.localidade||'';const nb=norm(j.bairro||'');
+  const ok=j.localidade==='São Paulo'&&NB.some(b=>nb===b||(b.length>4&&nb.includes(b)));
+  out.className='cepmsg '+(ok?'ok':'no');out.textContent=ok?`${j.bairro}: dentro da área de atendimento.`:`${j.bairro||j.localidade}: fora da área padrão, mas a gente combina no WhatsApp.`;
+ }catch(_){out.textContent='CEP anotado. Confirmo a região com você.'}
+ calc();
+});
+$('#cp').onclick=async()=>{const p=P.find(x=>x.u===S.u);try{await navigator.clipboard.writeText(msg(p.v+S.ex*50+(S.buy?200:0),p));$('#cp').textContent='Mensagem copiada'}catch(_){$('#cp').textContent='Não deu para copiar aqui'}setTimeout(()=>$('#cp').textContent='Copiar a mensagem',2200)};
+
+const mb=$('#mb'),dr=$('#drawer');
+mb.onclick=()=>{const o=dr.classList.toggle('o');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+dr.addEventListener('click',e=>{if(e.target.closest('a')){dr.classList.remove('o');mb.setAttribute('aria-expanded',false)}});
+const top=$('#top');const onS=()=>top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+syncMenus();renderQty();renderMenus();calc();
+const vis={mk:false,sum:false};const bar=$('#bar');
+const bo=new IntersectionObserver(es=>{es.forEach(x=>vis[x.target.id==='sum'?'sum':'mk']=x.isIntersecting);bar.classList.toggle('on',vis.mk&&!vis.sum)},{threshold:0});
+bo.observe($('#monte .bld'));bo.observe($('#sum'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
