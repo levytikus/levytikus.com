@@ -1,7 +1,7 @@
 {
 const WA='5511964477919';
-const P=[{u:10,v:220,m:2},{u:15,v:310,m:2},{u:20,v:375,m:3},{u:30,v:525,m:3},{u:40,v:675,m:4},{u:50,v:750,m:5},{u:60,v:900,m:5},{u:70,v:1050,m:5},{u:80,v:1200,m:5}];
-const G=[{n:'Para começar',d:'Para quem mora sozinho ou a dois e quer experimentar a rotina de marmitas.',u:[10,15,20,30],i:'De 2 a 3 cardápios diferentes inclusos'},
+const P=[{u:20,v:375,m:3},{u:30,v:525,m:3},{u:40,v:675,m:4},{u:50,v:750,m:5},{u:60,v:900,m:5},{u:70,v:1050,m:5},{u:80,v:1200,m:5}];
+const G=[{n:'Para começar',d:'Para quem mora sozinho ou a dois e quer experimentar a rotina de marmitas.',u:[20,30],i:'3 cardápios diferentes inclusos'},
 {n:'Para a quinzena',d:'Abastecimento quinzenal com variedade e comodidade total.',u:[40,50],i:'40 un.: 4 cardápios. 50 un.: 5 cardápios',hl:'Até 5 cardápios'},
 {n:'Para a família',d:'A família toda organizada, ou o estoque do mês inteiro no freezer.',u:[60,70,80],i:'Até 5 cardápios diferentes inclusos'}];
 const M={carb:['Arroz branco','Arroz integral','Batata-doce assada','Batata inglesa','Aipim no azeite','Purê de abóbora cabotiá','Macarrão integral','Quinoa'],
@@ -42,7 +42,7 @@ $('.ex-stay').onclick=hideExit;
 $('.ex-bg').onclick=hideExit;
 $('.ex-go').onclick=()=>{hideExit();history.go(-2);setTimeout(()=>{try{window.close()}catch(_){}},400)};
 
-if($('#cards'))$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span><span class="pr">${brl(p.v)}</span><span class="pu">${brl(p.v/u)} cada</span></span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
+if($('#cards'))$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span class="pr">${brl(p.v)}</span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
 if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big':''}${i>2?' hide':''}"><p>${esc(q.t)}</p><footer><span class="av">${esc(q.n.replace(/[^A-Za-zÀ-ú ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span><b>${esc(q.n)}</b>${esc(q.s)}</span></footer></blockquote>`).join('');$('#more').onclick=()=>{document.querySelectorAll('.q.hide').forEach(x=>x.classList.remove('hide'));$('#more').remove()}}
 
 if($('#qty')){
@@ -56,12 +56,13 @@ function renderQty(){$('#qty').innerHTML=P.map(p=>`<button class="chip" data-u="
 function renderMenus(){
  $('#tabs').innerHTML=S.menus.map((m,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===S.act}"><i class="${done(m)?'ok':''}"></i>Cardápio ${i+1}</button>`).join('');
  const m=S.menus[S.act];
+ window.drawPlate&&drawPlate($('#plate'),m,S.act);
  $('#menu').innerHTML=Object.keys(M).map(k=>`<div class="cat"><h4>${CL[k]}</h4><div class="chips dk">${M[k].map(o=>`<button class="chip" data-k="${k}" data-o="${esc(o)}" aria-pressed="${m[k]===o}">${esc(o)}</button>`).join('')}</div><button type="button" class="fbtn sel${m[k]?' has':''}" data-k="${k}"><span>${m[k]?esc(m[k]):'Escolher ou deixar que eu sugira'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg></button></div>`).join('');
 }
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
  $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'');
- $('#tot').textContent=brl(t);$('#bart').textContent=brl(t);$('#barn').textContent=`${S.u} marmitas, ${S.menus.length} cardápios`;$('#per').textContent=`${brl(p.v/S.u)} por marmita, sem os ingredientes`;
+ $('#tot').textContent=brl(t);$('#bart').textContent=brl(t);$('#barn').textContent=`${S.u} marmitas, ${S.menus.length} cardápios`;$('#per').textContent='Valor do serviço, sem os ingredientes';
  $('#s2').textContent=brl(t-200);
  $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(m.carb||m.prot||m.acomp?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;$('#exn').textContent=S.ex;

@@ -308,3 +308,14 @@ html.lock{overflow:hidden}
 .ex-b{display:grid;gap:10px}
 .ex-stay{background:var(--co);color:var(--ink)}
 .ex-go{background:transparent;color:#F6ECDF;box-shadow:inset 0 0 0 1.5px rgba(246,236,223,.5)}
+
+/* prato que se monta */
+.mwrap{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:start}
+.plate{margin:0;position:sticky;top:96px}
+.plate svg{display:block;width:100%;height:auto;overflow:visible}
+.plate figcaption{text-align:center;font:600 14px Figtree,sans-serif;color:var(--mut);margin-top:6px}
+.plate .ph text{font:600 11px Figtree,sans-serif;fill:#A88E72}
+.plate .food.new .pc{animation:drop .5s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;transform-box:fill-box;transform-origin:center;translate:0 -14px;scale:.5}to{opacity:1;translate:0 0;scale:1}}
+.plate .ph{animation:fade .4s both}@keyframes fade{from{opacity:0}}
+@media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}.plate{position:static;width:min(270px,78%);margin:0 auto 6px}}
