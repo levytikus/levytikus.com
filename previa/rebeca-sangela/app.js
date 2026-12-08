@@ -207,7 +207,7 @@ $('#cep').addEventListener('input',async e=>{
 
 syncMenus();renderQty();calc();show('q',1,false);
 }
-const top=$('#top');const onS=()=>top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+const top=$('#top');const onS=()=>top&&top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }document.querySelectorAll('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d=c.querySelector('.cdots');
