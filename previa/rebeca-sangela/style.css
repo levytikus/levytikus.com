@@ -629,3 +629,15 @@ html,html{scroll-padding-top:16px}.sum{top:24px}
 @media(max-width:600px){.gscore{border-radius:26px;padding:16px 20px}}
 @media(max-width:760px){.hc{height:max(300px,calc(100svh - 104px - env(safe-area-inset-bottom) - min(131px,33.4vw)))!important}
 .hc-p img{position:absolute;left:0;top:-43px;height:calc(100% + 43px)}}
+/* computador: as mesmas abas do celular num menu suspenso no topo */
+@media(min-width:761px){
+.tabbar{display:flex!important;position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;gap:2px;padding:6px;border-radius:999px;background:rgba(241,231,218,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(184,145,63,.35);box-shadow:0 14px 34px -22px rgba(55,16,20,.55)}
+.tabbar a{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:0;padding:9px 18px;border-radius:999px;font:600 13.5px Figtree,sans-serif;letter-spacing:.02em;color:var(--olD);text-decoration:none;transition:background .2s,color .2s}
+.tabbar a svg{width:16px;height:16px;opacity:.85}
+.tabbar a:hover{background:rgba(184,145,63,.16)}
+.tabbar a[aria-current=page]{background:var(--olD);color:#F6ECDF}
+.tabbar a[aria-current=page] svg{opacity:1}
+body{padding-bottom:0}
+.hero:has(.hc){padding-top:clamp(70px,7vw,96px)}
+}
+@media(min-width:761px){.sum{top:92px}html{scroll-padding-top:90px}}
