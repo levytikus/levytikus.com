@@ -567,3 +567,5 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .fql li{position:relative;padding-left:26px}
 .fql li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
 .fql b{color:var(--ink);font-weight:600}
+.hc-p img{object-position:50% 22%}@media(max-width:760px){.hc-p img{object-position:50% 18%}}
+@media(min-width:761px){.hc-p::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(220,201,178,.75) 12%,rgba(220,201,178,.3) 26%,rgba(220,201,178,0) 42%),linear-gradient(0deg,rgba(43,11,15,.25),rgba(43,11,15,0) 30%)}}
