@@ -5,7 +5,9 @@ window.ASP={"abobora":1.01,"abobrinha":1.0,"aipim":0.91,"arroz-branco":0.72,"arr
 const RF=109; // até onde a comida chega: a mesma distância da borda do prato em toda a volta
 const rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
 // a que região cada ponto da volta do prato pertence
-const regAt=(x,y)=>x<150-2?'carb':(y<150?'prot':'acomp');
+// se a proteína é peça única (omelete), o espaço em volta dela é coberto pelos vizinhos
+let SOLO=false;
+const regAt=(x,y)=>{if(x<148)return'carb';if(y>=150)return'acomp';if(!SOLO)return'prot';return Math.atan2(150-y,x-150)>Math.PI/4?'carb':'acomp'};
 const MAIN={carb:[96,150,118,204],acomp:[192,196,120,114],prot:[192,104,120,114]};
 const ORDER=['carb','acomp','prot'];
 const last={};let uid=0;
@@ -15,10 +17,11 @@ const shape=(sl,x,y,W,H,r)=>{const c=Math.cos(r*Math.PI/180),s=Math.sin(r*Math.P
 const reach=P=>Math.max(...P.map(([x,y])=>Math.hypot(x-150,y-150)));
 const piece=(img,x,y,W,H,r)=>`<image href="${img}" x="${(-W/2).toFixed(1)}" y="${(-H/2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="none" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"/>`;
 window.drawPlate=(fig,m,idx,mini)=>{
- const id='pl'+(uid++);let layers='';
+ const id='pl'+(uid++);let layers='';SOLO=/Omelete/.test(m.prot||'');
  ORDER.forEach((k,n)=>{
   const v=m[k],key=(mini?'m':'b')+idx+k,fresh=!mini&&last[key]!==v;last[key]=v;if(!v)return;
-  const img=FOODCUT(v),sl=img.split('/').pop().slice(0,-5),as=ASP[sl]||1;let g='';
+  const img=FOODCUT(v),sl=img.split('/').pop().slice(0,-5),as=ASP[sl]||1,solo=/omelete/.test(sl);let g='';
+  if(!solo){
   // 1) coroa: pedaços na volta do prato, cada um empurrado até tocar exatamente o limite RF
   const [zw,zh]=fit(90,90,as),N=20;
   for(let i=0;i<N;i++){
@@ -32,13 +35,14 @@ window.drawPlate=(fig,m,idx,mini)=>{
   for(let y=56;y<=244;y+=26)for(let x=56;x<=244;x+=26){
    const jx=x+(rnd(x+idx*7,y+n*13)-.5)*12,jy=y+(rnd(y,x+n)-.5)*12,r=rnd(jx,jy)*360;
    if(regAt(jx,jy)!==k)continue;
-   if(k!=='carb'&&(jx<150+fw*.35||Math.abs(jy-150)<fh*.3))continue;
-   if(k==='carb'&&jx>150-fw*.1)continue;
+   if(!SOLO&&k!=='carb'&&(jx<150+fw*.35||Math.abs(jy-150)<fh*.3))continue;
+   if(!SOLO&&k==='carb'&&jx>150-fw*.1)continue;
    if(reach(shape(sl,jx,jy,fw,fh,r))>RF)continue;
    g+=piece(img,jx,jy,fw,fh,r);
   }
-  // 3) porção principal por cima, encolhida se for preciso para caber
-  let [cx,cy,w,h]=MAIN[k],[W,H]=fit(w,h,as);const r=(rnd(idx,n)-.5)*14;
+  }
+  // 3) porção principal por cima, encolhida se for preciso para caber (peça única, como a omelete, vem uma só e maior)
+  let [cx,cy,w,h]=MAIN[k];if(solo){w=h=150;cx=180;cy=116}let [W,H]=fit(w,h,as);const r=(rnd(idx,n)-.5)*14;
   while(reach(shape(sl,cx,cy,W,H,r))>RF){W*=.97;H*=.97}
   g+=piece(img,cx,cy,W,H,r);
   layers+=`<g class="food${fresh?' new':''}"><g filter="url(#${id}ds)">${g}</g></g>`;
