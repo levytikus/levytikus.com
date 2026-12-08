@@ -572,3 +572,5 @@ h1 em,h2 em{font-style:italic;font-weight:500}
 .ft .g:not(:has(.ctc)){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 @media(max-width:760px){.ft .g>div:not(.ctc){display:none!important}.ft .g:not(:has(.ctc))+.bt{margin-top:0;border-top:0;padding-top:0}}
 .hero:has(.hc){min-height:min(820px,100vh)}
+.hcta{display:flex;flex-wrap:nowrap;gap:12px}
+@media(max-width:560px){.hcta .btn{flex:1 1 auto;min-width:0;padding-left:16px;padding-right:16px;font-size:15px;white-space:nowrap;justify-content:center}.hcta .btn.g{flex:0 0 auto}.hcta .btn svg{width:16px;height:16px}}
