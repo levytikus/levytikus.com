@@ -142,7 +142,11 @@ $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#fe
   S.sent=j.numero;try{localStorage.removeItem('rs_pedido');}catch(_){}
   $('#okt').textContent=`Pedido nº ${j.numero} recebido!`;
   if(j.link_pagamento){$('#okd').textContent='Estamos te levando para a página segura do PagBank para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';$('#okpay').href=j.link_pagamento;$('#okpay').style.display='';show('ok',1,true);setTimeout(()=>{location.href=j.link_pagamento},1800)}
-  else{$('#okd').textContent='Seu pedido já chegou para a Rebeca, e ela vai te enviar o link para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';show('ok',1,true)}
+  else{$('#okd').textContent='Seu pedido já chegou para a Rebeca. Para reservar a data, pague o sinal pelo PIX abaixo.';
+   const code=pixCode('PEDIDO'+j.numero);pixQR($('#pixqr'),code);$('#pix').hidden=false;$('#okwa').style.display='none';
+   $('#pixcp').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(_){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('#pixcp').textContent='Código copiado!';setTimeout(()=>$('#pixcp').textContent='Copiar código PIX',2200)};
+   $('#pixwa').href='https://wa.me/5511964477919?text='+encodeURIComponent(`Olá, Rebeca! Segue o comprovante do sinal do pedido nº ${j.numero}.`);
+   show('ok',1,true)}
  }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}
  finally{b.disabled=false;b.textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}
 });
