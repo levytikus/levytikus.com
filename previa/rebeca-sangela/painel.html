@@ -156,7 +156,7 @@ function render(){
   <div><dt>Pacote</dt><dd>${esc(p.pacote)} marmitas, ${esc(p.porcoes||'')}${p.cardapios_extras?`, +${esc(p.cardapios_extras)} cardápio(s) extra`:''}</dd></div>
   <div><dt>Compras pela chef</dt><dd>${p.servico_compras?'Sim':'Não'}</dd></div>
   <div><dt>Valores</dt><dd>Total ${brl(p.total)} · sinal ${brl(p.sinal)}</dd></div></dl>
-  <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc(m.sug?'Sugestão da Chef ('+(m.pc||'')+'): '+m.sug:[m.carb,m.prot,m.acomp].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
+  <ul>${(p.cardapios||[]).map((m,i)=>`<li>Cardápio ${i+1}: ${esc(m.sug?'Sugestão da Chef ('+(m.pc||'')+'): '+m.sug:[m.carb,m.carb2,m.prot,m.acomp,m.acomp2].filter(Boolean).join(', ')||'a definir')}</li>`).join('')}</ul>
   ${p.observacoes?`<div class="obs"><b>Observações:</b> ${esc(p.observacoes)}</div>`:''}
   ${p.data_preferida&&p.status!=='cancelado'?`<div class="ag"><span>${p.libera_agenda?'Data e turno liberados para outros clientes':'Data e turno bloqueados na agenda'}</span><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`:''}
   <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';

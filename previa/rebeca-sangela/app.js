@@ -72,10 +72,13 @@ try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)O
 S.scr='q';delete S.sent;
 try{const qu=+new URLSearchParams(location.search).get('u');if(P.some(p=>p.u===qu))S.u=qu}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
-const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:'',sug:'',pc:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
-const done=m=>!!m.sug||!!(m.carb&&m.prot&&m.acomp);
-const mtxt=m=>m.sug||[m.carb,m.prot,m.acomp].filter(Boolean).join(', ');
-const cnt=m=>m.sug?3:['carb','prot','acomp'].filter(k=>m[k]).length;
+const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',carb2:'',prot:'',acomp:'',acomp2:'',sug:'',pc:''});S.menus.length=n;S.menus.forEach(m=>{m.carb2=m.carb2||'';m.acomp2=m.acomp2||''});if(S.act>=n)S.act=n-1};
+const KEYS5=['carb','carb2','prot','acomp','acomp2'];
+const sel=(m,c)=>c==='prot'?[m.prot].filter(Boolean):c==='carb'?[m.carb,m.carb2].filter(Boolean):[m.acomp,m.acomp2].filter(Boolean);
+const setSel=(m,c,a)=>{if(c==='prot')m.prot=a[0]||'';else if(c==='carb'){m.carb=a[0]||'';m.carb2=a[1]||''}else{m.acomp=a[0]||'';m.acomp2=a[1]||''}};
+const done=m=>!!m.sug||!!m.prot;
+const mtxt=m=>m.sug||[m.carb,m.carb2,m.prot,m.acomp,m.acomp2].filter(Boolean).join(', ');
+const cnt=m=>m.sug?3:KEYS5.filter(k=>m[k]).length;
 const TIT={q:'Quantas marmitas?',c:'Seus cardápios',o:'Escolha como montar',p:'Sugestões da Chef',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
 const ORD=['q','c','o','m','p','l','e','d','ok'];
 const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
@@ -98,19 +101,21 @@ function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>
 const CHEFIC='<svg viewBox="0 0 300 220" role="img" aria-label="Sugestão da Chef"><rect x="10" y="12" width="266" height="195" rx="22" fill="#371014"/><g fill="none" stroke="#CCA957" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M62 150h152M76 150a62 62 0 0 1 124 0M138 88V68M122 68h32"/></g></svg>';
 function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
- $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
+ $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):cnt(m)?'Falta escolher a proteína':'Toque para montar'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
  document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];const sx=m.sug&&findSug(m.sug);if(sx)drawMarmita(f,sugItems(sx.i),+f.dataset.i,true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
+const MH='Escolha 1 proteína e até 2 itens entre carboidratos e acompanhamentos.';let mht;
+function mhint(t){const p=$('#mhint');if(!p)return;p.textContent=t;p.classList.add('w');clearTimeout(mht);mht=setTimeout(()=>{p.textContent=MH;p.classList.remove('w')},4000)}
 function renderMont(){
  const m=S.menus[S.act];
  $('#wzt').textContent=`Cardápio ${S.act+1}`;
  drawMarmita($('#plate'),m,S.act);
- const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamentos'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${m[k]?'ok':''}"></i>${CT[k]}</button>`).join('');
- const ORDG=['Frango','Peixe','Carne','Suínos','Outras','Arroz','Batata e raízes','Massas','Outros'],gs=[...new Set(M[S.cat].map(o=>GR[o]).filter(Boolean))].sort((x,y)=>ORDG.indexOf(x)-ORDG.indexOf(y)),sv=S.sub[S.cat],cg=sv==='*'?'':(sv&&gs.includes(sv)?sv:(m[S.cat]&&GR[m[S.cat]])||gs[0]||'');
+ const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamentos'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${sel(m,k).length?'ok':''}"></i>${CT[k]}</button>`).join('');
+ const ORDG=['Frango','Peixe','Carne','Suínos','Outras','Arroz','Batata e raízes','Massas','Outros'],gs=[...new Set(M[S.cat].map(o=>GR[o]).filter(Boolean))].sort((x,y)=>ORDG.indexOf(x)-ORDG.indexOf(y)),sv=S.sub[S.cat],cg=sv==='*'?'':(sv&&gs.includes(sv)?sv:(sel(m,S.cat)[0]&&GR[sel(m,S.cat)[0]])||gs[0]||'');
  $('#subs').innerHTML=gs.length>1?[...gs,'Todos'].map(g=>`<button type="button" data-g="${g==='Todos'?'*':esc(g)}" aria-pressed="${(g==='Todos'?'':g)===cg}">${g}</button>`).join(''):'';$('#subs').hidden=gs.length<2;
- $('#tiles').innerHTML=M[S.cat].filter(o=>!cg||GR[o]===cg).map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
+ $('#tiles').innerHTML=M[S.cat].filter(o=>!cg||GR[o]===cg).map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${sel(m,S.cat).includes(o)}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!sel(m,S.cat).length}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
 }
 function renderP(){$('#prots').innerHTML=SUG.map((g,i)=>`<button type="button" class="prot" data-k="${i}"><img src="img/pratos/p/${g.img}.webp" alt="" loading="lazy" width="200" height="200"><b>${g.k}</b><small>${g.l.length} combinações</small></button>`).join('')}
@@ -129,10 +134,10 @@ function askEdit(j){
 function closeEdit(){const q=document.getElementById('edq');if(q)q.remove()}
 function useSug(j,edit){
  const m=S.menus[S.act],g=SUG[S.pc],x=g.l[j];closeEdit();
- if(edit){m.sug='';m.pc='';m.carb=m.prot=m.acomp='';
-  x.i.forEach(n=>{const c=['carb','prot','acomp'].find(k=>M[k].includes(n)&&!m[k]);if(c)m[c]=n});
-  calc();S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true);return}
- m.carb=m.prot=m.acomp='';m.sug=x.t;m.pc=g.k;calc();renderL();
+ if(edit){m.sug='';m.pc='';m.carb=m.carb2=m.prot=m.acomp=m.acomp2='';
+  x.i.forEach(n=>{const c=['carb','prot','acomp'].find(k=>M[k].includes(n));if(!c)return;const a=sel(m,c);if(c==='prot'){if(!a.length)m.prot=n}else if(sel(m,'carb').length+sel(m,'acomp').length<2)setSel(m,c,[...a,n])});
+  calc();S.cat=['prot','carb','acomp'].find(k=>!sel(m,k).length)||'prot';show('m',1,true);return}
+ m.carb=m.carb2=m.prot=m.acomp=m.acomp2='';m.sug=x.t;m.pc=g.k;calc();renderL();
  setTimeout(()=>{if(S.scr!=='l')return;const n=(history.state&&history.state.i||0)-(S.ci||0);if(S.ci&&n>0)history.go(-n);else show('c',-1,false)},350)}
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
@@ -170,7 +175,7 @@ document.addEventListener('click',e=>{
  const go=e.target.closest('#stage .go');if(go){show(go.dataset.go,1,true);return}
  const bk=e.target.closest('#stage .back');if(bk){history.back();return}
  const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;show('o',1,true);return}
- const op=e.target.closest('#stage .opt');if(op){if(op.dataset.opt==='m'){const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true)}else show('p',1,true);return}
+ const op=e.target.closest('#stage .opt');if(op){if(op.dataset.opt==='m'){const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!sel(m,k).length)||'carb';show('m',1,true)}else show('p',1,true);return}
  const pr=e.target.closest('#prots .prot');if(pr){S.pc=+pr.dataset.k;show('l',1,true);return}
  const ds=e.target.closest('#dishes .dish');if(ds){askEdit(+ds.dataset.j);return}
  const eq=e.target.closest('#edq');if(eq){const bt=e.target.closest('[data-a]');if(bt){const j=+eq.dataset.j,ac=bt.dataset.a;if(ac==='sim')useSug(j,true);else if(ac==='nao')useSug(j,false);else closeEdit()}else if(e.target===eq)closeEdit();return}
@@ -178,8 +183,16 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#exm')){S.ex=Math.max(0,S.ex-1);syncMenus();renderGrid();calc();return}
  const sb=e.target.closest('#subs button');if(sb){S.sub[S.cat]=sb.dataset.g;renderMont();return}
  const ct=e.target.closest('#cats button');if(ct){S.cat=ct.dataset.c;renderMont();return}
- const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act];m.sug='';m.pc='';m[S.cat]=tl.dataset.o;calc();
-  const nx=['carb','prot','acomp'].find(k=>!m[k]);renderMont();if(nx&&tl.dataset.o){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
+ const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act],o=tl.dataset.o,c=S.cat;m.sug='';m.pc='';let a=sel(m,c);
+  if(!o)a=[];
+  else if(c==='prot')a=a[0]===o?[]:[o];
+  else if(a.includes(o))a=a.filter(x=>x!==o);
+  else{const out=sel(m,c==='carb'?'acomp':'carb');
+   if(a.length+out.length<2)a=[...a,o];
+   else if(a.length)a=a.length===2?[a[1],o]:[o];
+   else{mhint('A marmita leva até 2 itens entre carboidrato e acompanhamento. Toque em um já escolhido para trocar.');return}}
+  setSel(m,c,a);calc();
+  const nx=['carb','prot','acomp'].find(k=>!sel(m,k).length);renderMont();if(nx&&o&&a.includes(o)&&c!=='prot'||nx&&o&&c==='prot'&&a.length){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
 });
 $('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;show('o',1,true)}else{show('e',1,true)}};
 $('#buy').onclick=()=>{S.buy=!S.buy;calc()};

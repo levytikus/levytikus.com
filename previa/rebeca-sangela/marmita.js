@@ -5,11 +5,11 @@ const OX=X+FL,OY=Y+FL,OW=W-2*FL,OH=H-2*FL; // abertura
 const rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
 const fit=(w,h,as)=>{let A=w,B=h;if(A/B>as)A=Math.min(w,h*as*1.22);else B=Math.min(h,w/as*1.22);return[A,B]};
 const piece=(img,x,y,w,h,r)=>`<image href="${img}" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"/>`;
-const COL={carb:0,prot:1,acomp:2},DRAW=['prot','carb','acomp'];let uid=0;const last={};
+const ALL=['carb','carb2','prot','acomp','acomp2'],DRAW=['prot','carb','carb2','acomp','acomp2'];let uid=0;const last={};
 window.drawMarmita=(fig,m,idx,mini,compact)=>{
- const id='mm'+(uid++);let food='';const keys=['carb','prot','acomp'].filter(k=>m[k]),N=compact&&keys.length?keys.length:3,CW=OW/N;
+ const id='mm'+(uid++);let food='';const keys=ALL.filter(k=>m[k]),N=keys.length||3,CW=OW/N;
  DRAW.forEach(k=>{
-  const v=m[k],key=(mini?'m':'b')+idx+k,fresh=!mini&&last[key]!==v;last[key]=v;if(!v)return;const n=compact?keys.indexOf(k):COL[k],c0=OX+n*CW,mx=c0+CW/2,my=OY+OH/2;
+  const v=m[k],key=(mini?'m':'b')+idx+k,fresh=!mini&&last[key]!==v;last[key]=v;if(!v)return;const n=keys.indexOf(k),c0=OX+n*CW,mx=c0+CW/2,my=OY+OH/2;
   const img=FOODCUT(v),sl=img.split('/').pop().slice(0,-5),as=ASP[sl]||1;let g='';
   // cada terço: pedaços espalhados até a parede e um pouco além da linha do vizinho, para encostarem sem divisória
   const L=n===0?OX-10:c0+(n===N-1?8:-2),R=n===N-1?OX+OW+10:c0+CW-(n===0?8:-2);
@@ -34,7 +34,7 @@ window.drawMarmita=(fig,m,idx,mini,compact)=>{
  let ribs='';const ri=(x1,y1,x2,y2)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
  for(let x=OX+RO;x<=OX+OW-RO;x+=9){ribs+=ri(x,OY,x,OY+WB)+ri(x,OY+OH,x,OY+OH-WB)}
  for(let y=OY+RO;y<=OY+OH-RO;y+=9){ribs+=ri(OX,y,OX+WB,y)+ri(OX+OW,y,OX+OW-WB,y)}
- const names=['carb','prot','acomp'].map(k=>m[k]).filter(Boolean);
+ const names=ALL.map(k=>m[k]).filter(Boolean);
  fig.innerHTML=`<svg viewBox="0 0 300 220" role="img" aria-label="Marmita do cardápio ${idx+1}${names.length?': '+names.join(', '):''}"><defs>${Array.from({length:N},(_,i)=>band(i)).join('')}
 <clipPath id="${id}op"><rect x="${OX}" y="${OY}" width="${OW}" height="${OH}" rx="${RO-6}"/></clipPath>
 <filter id="${id}ds" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx=".6" dy="1.6" stdDeviation="1.6" flood-color="#2b1406" flood-opacity=".4"/></filter>
@@ -52,6 +52,6 @@ window.drawMarmita=(fig,m,idx,mini,compact)=>{
 <rect x="${X+.5}" y="${Y+.5}" width="${W-1}" height="${H-1}" rx="${RO-.5}" fill="none" stroke="url(#${id}rim)" stroke-width="${FL-1}"/>
 <rect x="${OX-.5}" y="${OY-.5}" width="${OW+1}" height="${OH+1}" rx="${RO-5.5}" fill="none" stroke="rgba(110,86,70,.4)" stroke-width="1"/>
 <path d="M${X+28} ${Y+3}H${X+W-80}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
-</svg>${mini?'':`<figcaption>${names.length===3?'Cardápio '+(idx+1)+' completo':(3-names.length)+(3-names.length===1?' item':' itens')+' a escolher'}</figcaption>`}`;
+</svg>${mini?'':`<figcaption>${!m.prot?'Escolha a proteína':names.length===3?'Cardápio '+(idx+1)+' completo':'Cardápio '+(idx+1)+' pronto, cabe mais '+(3-names.length)+(3-names.length===1?' item':' itens')}</figcaption>`}`;
 };
 })();
