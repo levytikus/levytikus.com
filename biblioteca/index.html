@@ -317,7 +317,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{
   const it=ITEMS[b.dataset.i];
   const art=it.img?'<div class="art ph"><img src="../assets/'+it.img+'.webp" alt=""></div>':'<div class="art tile t-'+it.tone+'"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>'+esc(it.title)+'</b></div>';
-  const act=it.link?'<div class="links"><a class="btn" href="'+it.link+'" target="_blank" rel="noopener">'+esc(it.cta)+'</a></div>':'<p class="soon">Acesso interno da equipe por enquanto.</p>';
+  const act=it.link?'<div class="links"><a class="btn" href="'+it.link+'" target="_blank" rel="noopener">'+esc(it.cta)+'</a></div>':'';
   dc.innerHTML=art+'<div class="in"><h3 id="dt">'+esc(it.title)+'</h3>'+it.long.map(p=>'<p>'+esc(p)+'</p>').join('')+act+'</div>';
   dlg.showModal();
 }));
