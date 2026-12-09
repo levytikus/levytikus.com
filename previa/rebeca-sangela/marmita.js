@@ -7,7 +7,7 @@ const fit=(w,h,as)=>{let A=w,B=h;if(A/B>as)A=Math.min(w,h*as*1.22);else B=Math.m
 const piece=(img,x,y,w,h,r)=>`<image href="${img}" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"/>`;
 const ALL=['carb','carb2','prot','acomp','acomp2'],DRAW=['prot','carb','carb2','acomp','acomp2'];let uid=0;const last={};
 window.drawMarmita=(fig,m,idx,mini,compact)=>{
- const id='mm'+(uid++);let food='';const keys=ALL.filter(k=>m[k]),N=keys.length||3,CW=OW/N;
+ const id='mm'+(uid++);let food='';const oth=['carb','carb2','acomp','acomp2'].filter(k=>m[k]),keys=m.prot?(oth.length>=2?[oth[0],'prot',oth[1]]:oth.length===1?[oth[0],'prot']:['prot']):oth,N=keys.length||3,CW=OW/N;
  DRAW.forEach(k=>{
   const v=m[k],key=(mini?'m':'b')+idx+k,fresh=!mini&&last[key]!==v;last[key]=v;if(!v)return;const n=keys.indexOf(k),c0=OX+n*CW,mx=c0+CW/2,my=OY+OH/2;
   const img=FOODCUT(v),sl=img.split('/').pop().slice(0,-5),as=ASP[sl]||1;let g='';
@@ -52,6 +52,6 @@ window.drawMarmita=(fig,m,idx,mini,compact)=>{
 <rect x="${X+.5}" y="${Y+.5}" width="${W-1}" height="${H-1}" rx="${RO-.5}" fill="none" stroke="url(#${id}rim)" stroke-width="${FL-1}"/>
 <rect x="${OX-.5}" y="${OY-.5}" width="${OW+1}" height="${OH+1}" rx="${RO-5.5}" fill="none" stroke="rgba(110,86,70,.4)" stroke-width="1"/>
 <path d="M${X+28} ${Y+3}H${X+W-80}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
-</svg>${mini?'':`<figcaption>${!m.prot?'Escolha a proteína':names.length===3?'Cardápio '+(idx+1)+' completo':'Cardápio '+(idx+1)+' pronto, cabe mais '+(3-names.length)+(3-names.length===1?' item':' itens')}</figcaption>`}`;
+</svg>${mini?'':`<figcaption>${!m.prot?'Escolha a proteína':oth.length===1?'Escolha mais 1 item ou retire o escolhido':oth.length===2?'Cardápio '+(idx+1)+' completo':'Cardápio '+(idx+1)+' pronto, só com a proteína'}</figcaption>`}`;
 };
 })();
