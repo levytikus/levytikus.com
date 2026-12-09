@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criações para a Biblioteca Integrada</title>
+<meta name="description" content="Sites, ferramentas e vídeos criados para a Biblioteca Integrada da UFRJ.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1726">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0F1726;--night2:#16213A;--paper:#F1F2EC;--sheet:#FBFBF7;--ink:#172338;--graphite:#5B6573;
+  --hl:#D4F55A;--rule:rgba(23,35,56,.13);
+  --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+img,video{max-width:100%;display:block}
+
+/* ---------- topo escuro ---------- */
+.top{background:linear-gradient(180deg,#141F35 0%,var(--night) 100%);color:#EEF0E8;position:relative;isolation:isolate;overflow:hidden}
+.top::before{content:none;display:none;position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(80% 80% at 70% 30%,#000 30%,transparent 80%);mask-image:radial-gradient(80% 80% at 70% 30%,#000 30%,transparent 80%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.mk{width:38px;height:38px;flex:none;overflow:visible}
+.mk-c,.mk-l{transform-origin:20px 20px;transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){.mk-c{animation:mkF 1s cubic-bezier(.3,1.4,.5,1) .2s both}.mk-l{animation:mkL .5s ease-out .9s both}}
+@keyframes mkF{0%{transform:scale(1.3);opacity:.2}60%{transform:scale(.96);opacity:1}100%{transform:scale(1)}}
+@keyframes mkL{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.who b{font:600 23px/1 var(--sans);letter-spacing:-.035em;color:#FBFBF7}
+.who b em{font-style:normal;color:inherit}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font:500 13px var(--sans);padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#DCE0D6;transition:background .2s,border-color .2s}
+.nav a:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3)}
+
+.hero{padding:70px 0 90px;max-width:1040px}.hero .lede{max-width:600px}
+h1{font:400 clamp(44px,7.4vw,96px)/.98 var(--serif);letter-spacing:-.025em;margin:0 0 24px}
+h1 em{font-style:italic;color:var(--hl)}
+@media (max-width:560px){br.dsk{display:none}}
+.lede{font-size:clamp(17px,1.6vw,19px);color:#C6CDD9;max-width:560px}
+.lede strong{color:#fff;font-weight:600}
+
+/* ---------- projetos ---------- */
+main.wrap{padding-top:84px;padding-bottom:40px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font:400 clamp(30px,4vw,46px)/1.05 var(--serif);letter-spacing:-.02em}
+.sec-h h2 em{font-style:italic}
+.sec-h p{color:var(--graphite);max-width:430px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 3;position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--sheet);box-shadow:0 1px 0 rgba(23,35,56,.06),0 0 0 1px var(--rule);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(15,23,38,.35),0 0 0 1px rgba(23,35,56,.2)}
+.card.wide{grid-column:span 6;flex-direction:row}
+.card.third{grid-column:span 2}
+.art{position:relative;aspect-ratio:16/10;overflow:hidden;isolation:isolate}
+.wide .art{aspect-ratio:auto;flex:1.15;min-height:400px}
+.body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.wide .body{flex:1;padding:40px 42px;justify-content:center}
+.path{font:500 14px var(--sans);color:var(--graphite);display:flex;align-items:center;gap:0}.path .tag{margin-left:auto}
+.path{flex-wrap:wrap}.path b{white-space:nowrap;color:var(--ink);font-weight:700}
+.tag{font:600 12.5px var(--sans);padding:4px 10px;border-radius:999px;background:#E8EBDF;color:#45503E;margin-left:auto}
+.tag.live{background:#E3F6B2;color:#3C5410}
+.card h3{font:500 clamp(25px,2.6vw,32px)/1.1 var(--serif);letter-spacing:-.015em}
+.wide h3{font-size:clamp(30px,3.6vw,46px)}
+.card p.d{color:var(--graphite);font-size:15.5px}
+.go{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:10px;font:600 14.5px var(--sans)}
+.go i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--sheet);transition:transform .3s,background .3s}
+.go i svg{width:14px;height:14px}
+.card:hover .go i{transform:translateX(4px) rotate(-45deg);background:#000}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.facts span{font:500 13px var(--sans);padding:6px 11px;border-radius:999px;border:1px solid var(--rule);color:#33405A}
+
+.art.rb{background:#DCC9B2}.art.rb::after{background:linear-gradient(90deg,#DCC9B2 0%,#DCC9B2 38%,rgba(220,201,178,0) 62%)}
+.art.rb>.bg{left:auto;right:0;width:68%;object-position:center top}
+.art.rb .logo{left:7%;top:50%;bottom:auto;transform:translateY(-50%);width:44%}
+.wide .art.rb{min-height:360px}
+@media (max-width:960px){.wide .art.rb{aspect-ratio:16/10;min-height:0}}
+/* arte: video abstracts */
+.a-va{background:#E7E8DE;display:flex;align-items:center;gap:5%;padding:5% 6% 5% 6%}
+.a-va .cel{position:relative;flex:none;width:34%;aspect-ratio:9/16;border-radius:24px;padding:6px;background:#121212;z-index:2;box-shadow:0 40px 60px -28px rgba(15,23,38,.7);transform:rotate(-4deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.a-va .cel video{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.card:hover .a-va .cel{transform:rotate(-1deg) translateY(-8px)}
+.a-va .board{position:relative;flex:1;min-width:0}
+.a-va .ref{font:400 17px/1.3 var(--serif);color:var(--ink);margin-bottom:12px}
+.a-va .ref i{font-style:italic}
+.a-va .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.a-va .frames img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;box-shadow:0 8px 18px -10px rgba(15,23,38,.45),0 0 0 1px rgba(23,35,56,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .a-va .frames img:nth-child(odd){transform:translateY(-4px)}
+.a-va .cap{font:500 12.5px/1.4 var(--sans);color:var(--graphite);margin-top:12px}
+
+
+
+
+
+/* artes com telas reais */
+.shot{background:#0B0C0B}
+.shot>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot>.bg{transform:scale(1.04)}
+.shot::after{content:"";position:absolute;inset:0;z-index:1}
+.shot .logo{position:absolute;left:7%;bottom:9%;z-index:3;height:auto}
+.shot .cel{position:absolute;right:7%;top:9%;width:40%;aspect-ratio:600/1298;z-index:2;border-radius:30px;padding:7px;background:#0E0E0E;
+  box-shadow:0 40px 70px -25px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06);transform:rotate(5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot .cel{transform:rotate(2deg) translateY(-8px)}
+.shot .cel img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
+.pz::after{background:linear-gradient(100deg,rgba(11,12,11,.92) 0%,rgba(11,12,11,.55) 45%,rgba(11,12,11,.15) 100%)}
+.pz .logo{width:42%}
+.ct::after{background:linear-gradient(100deg,rgba(250,240,242,.97) 0%,rgba(250,240,242,.8) 40%,rgba(250,240,242,0) 75%)}
+.ct>.bg{object-position:70% 40%}
+.ct .logo{width:27%}
+.fr{background:radial-gradient(60% 70% at 25% 55%,rgba(255,92,170,.35),transparent 70%),radial-gradient(50% 60% at 80% 20%,rgba(64,200,255,.25),transparent 70%),#0A0A0F}
+.fr .logo{mix-blend-mode:screen;width:44%;left:4%;bottom:auto;top:50%;transform:translateY(-50%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.rl{background:#15130F}
+.rl::after{background:radial-gradient(70% 80% at 50% 110%,rgba(245,182,66,.28),transparent 70%)}
+.rl .fan{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.rl .fan img{width:30%;aspect-ratio:420/657;object-fit:cover;border-radius:16px;box-shadow:0 30px 50px -20px rgba(0,0,0,.8),0 0 0 4px rgba(255,255,255,.92);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rl .fan img:nth-child(1){transform:rotate(-9deg) translate(18%,6%)}
+.rl .fan img:nth-child(2){z-index:2;width:33%}
+.rl .fan img:nth-child(3){transform:rotate(9deg) translate(-18%,6%)}
+.card:hover .rl .fan img:nth-child(1){transform:rotate(-12deg) translate(8%,4%)}
+.card:hover .rl .fan img:nth-child(3){transform:rotate(12deg) translate(-8%,4%)}
+.card .art.shot{aspect-ratio:5/4}
+@media (max-width:560px){.a-va{padding:6%}.a-va .cel{width:32%}.a-va .cel{border-radius:16px;padding:4px}.a-va .cel video{border-radius:12px}.a-va .frames img:nth-child(n+5){display:none}.a-va .ref{font-size:13.5px;margin-bottom:8px}.a-va .cap{display:none}.a-va .frames{gap:5px}.shot .cel{border-radius:20px;padding:4px}.shot .cel img{border-radius:16px}.rl .fan img{border-radius:10px;box-shadow:0 20px 30px -14px rgba(0,0,0,.8),0 0 0 3px #fff}}
+
+/* ---------- sobre ---------- */
+.about{margin:70px 0 0;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;padding:34px;border-radius:26px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+.about .av{width:76px;height:76px}
+.about .av img{width:100%;height:100%;display:block}
+.about h4{font:500 24px/1.2 var(--serif)}
+.about p{color:var(--graphite);font-size:15.5px;margin-top:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--sans);padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:#000;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:16px;height:16px}
+footer{padding:44px 0 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:500 13.5px var(--sans);color:var(--graphite)}
+
+/* reveal */
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .hero{padding:44px 0 64px}
+  .card,.card.third{grid-column:span 6}
+  .card.wide{flex-direction:column}
+  .wide .art{min-height:0;aspect-ratio:16/11}
+  .wide .body{padding:26px}
+  .about{grid-template-columns:1fr;gap:18px;padding:26px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .nav{display:none}
+  main.wrap{padding-top:56px;padding-bottom:20px}
+  .grid{gap:16px}
+  .card{border-radius:22px}
+  .body{padding:20px 20px 22px}
+  }
+
+.card{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;grid-column:span 2}
+.art.ph{aspect-ratio:16/10;background:#E7E8DE}
+.art.ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art.ph img{transform:scale(1.04)}
+.tile{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:7% 8%}
+.tile .lg{width:52%;opacity:1}
+dialog .tile b{display:none}
+dialog .tile{justify-content:flex-start}
+.tile b{font:400 clamp(28px,3vw,38px)/1.05 var(--serif);letter-spacing:-.02em}
+.t-a{background:#123261;color:#fff}.t-a .lg{filter:invert(1)}
+.t-b{background:#D4F55A;color:#172338}
+.t-c{background:#E7E8DE;color:#172338}
+.t-d{background:#F5B642;color:#172338}
+.t-e{background:#16213A;color:#fff}.t-e .lg{filter:invert(1)}
+.t-f{background:#DCC9B2;color:#172338}
+.back{display:inline-flex;margin-top:22px}
+dialog{border:0;border-radius:26px;padding:0;max-width:640px;width:calc(100% - 36px);background:var(--sheet);color:var(--ink);box-shadow:0 40px 90px -30px rgba(15,23,38,.6);overflow:hidden}
+dialog::backdrop{background:rgba(15,23,38,.62)}
+dialog .art{aspect-ratio:16/8}
+dialog .in{padding:26px 30px 30px;display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow:auto}
+dialog h3{font:500 clamp(28px,3.4vw,38px)/1.1 var(--serif);letter-spacing:-.015em}
+dialog p{color:var(--graphite);font-size:16px}
+dialog .links{margin-top:6px}
+.x{position:absolute;right:14px;top:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,23,38,.78);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.soon{font:500 13.5px var(--sans);color:var(--graphite)}
+@media (max-width:960px){.card{grid-column:span 6}}
+@media (max-width:560px){dialog .in{padding:20px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<header>
+  <a class="who" href="/" aria-label="levytikus, início"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13V7a2 2 0 0 1 2-2h6M27 5h6a2 2 0 0 1 2 2v6M35 27v6a2 2 0 0 1-2 2h-6M13 35H7a2 2 0 0 1-2-2v-6" fill="none" stroke="#FBFBF7" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="7.4" fill="#D4F55A"/><circle cx="20" cy="20" r="4.4" fill="#172338"/><circle cx="18.3" cy="18.3" r="1.3" fill="#FBFBF7"/></svg><b>levytikus</b></a>
+</header>
+<section class="hero"><div class="rv">
+<h1>Criações para a <em>Biblioteca Integrada.</em></h1>
+<p class="lede">Sites, ferramentas e vídeos feitos para o dia a dia da biblioteca da UFRJ. Clique em cada um para ver como funciona.</p>
+</div></section>
+</div></div>
+<main class="wrap">
+<div class="sec-h rv"><h2>O que já <em>saiu do papel</em></h2><p>Dez iniciativas, de ferramentas prontas a ideias em andamento.</p></div>
+<div class="grid">
+    <button class="card third rv" type="button" data-i="0" aria-haspopup="dialog">
+      <div class="art ph" aria-hidden="true"><img src="../assets/bib-site.webp" alt="" loading="lazy"></div>
+      <div class="body">
+        <div class="path"><b>Site da Biblioteca Integrada</b><span class="tag">Site</span></div>
+        <p class="d">A casa digital da biblioteca: acervo, serviços, história, localização e perguntas frequentes em um só lugar.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="1" aria-haspopup="dialog">
+      <div class="art ph" aria-hidden="true"><img src="../assets/bib-analisador.webp" alt="" loading="lazy"></div>
+      <div class="body">
+        <div class="path"><b>SIBI Analisador</b><span class="tag">Ferramenta</span></div>
+        <p class="d">Envie o trabalho e veja quanto ele está dentro do manual do SiBI, com o que ajustar.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="2" aria-haspopup="dialog">
+      <div class="art ph" aria-hidden="true"><img src="../assets/bib-pegadas.webp" alt="" loading="lazy"></div>
+      <div class="body">
+        <div class="path"><b>Pegadas Acadêmicas</b><span class="tag">App</span></div>
+        <p class="d">Escreva TCC, dissertação ou tese já dentro da norma, com a diagramação feita pelo sistema.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="3" aria-haspopup="dialog">
+      <div class="art ph" aria-hidden="true"><img src="../assets/bib-raga.webp" alt="" loading="lazy"></div>
+      <div class="body">
+        <div class="path"><b>Raga</b><span class="tag">Gestão</span></div>
+        <p class="d">Quem está na biblioteca hoje, em PGD ou ausente, e a escala do mês, em uma tela.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="4" aria-haspopup="dialog">
+      <div class="art tile t-a" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Bastião</b></div>
+      <div class="body">
+        <div class="path"><b>Bastião</b><span class="tag">Sistema</span></div>
+        <p class="d">Controle de chaves por QR Code: leu, retirou. Leu de novo, devolveu.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="5" aria-haspopup="dialog">
+      <div class="art tile t-b" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Contador de Fluxo</b></div>
+      <div class="body">
+        <div class="path"><b>Contador de Fluxo</b><span class="tag">App</span></div>
+        <p class="d">Conta quantas pessoas entram e saem da biblioteca e exporta os números.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="6" aria-haspopup="dialog">
+      <div class="art tile t-c" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Busca Minerva</b></div>
+      <div class="body">
+        <div class="path"><b>Busca Minerva</b><span class="tag">Protótipo</span></div>
+        <p class="d">O acervo de todas as bibliotecas da UFRJ em uma só busca, com filtros que ajudam.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="7" aria-haspopup="dialog">
+      <div class="art tile t-d" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Minerva Descomplicada</b></div>
+      <div class="body">
+        <div class="path"><b>Minerva Descomplicada</b><span class="tag">Vídeos</span></div>
+        <p class="d">Série de vídeos curtos que ensina a usar a Base Minerva, do básico ao avançado.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="8" aria-haspopup="dialog">
+      <div class="art tile t-e" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Visibilidade no Google</b></div>
+      <div class="body">
+        <div class="path"><b>Visibilidade no Google</b><span class="tag">Ideia</span></div>
+        <p class="d">Um QR Code na biblioteca para o usuário avaliar o espaço no Google Maps.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+    <button class="card third rv" type="button" data-i="9" aria-haspopup="dialog">
+      <div class="art tile t-f" aria-hidden="true"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>Diário de uso de IA</b></div>
+      <div class="body">
+        <div class="path"><b>Diário de uso de IA</b><span class="tag">Registro</span></div>
+        <p class="d">Registro do que a inteligência artificial já fez de útil no dia a dia da biblioteca.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
+      </div>
+    </button>
+</div>
+</main>
+<div class="wrap"><footer><span>levytikus.com</span><span>© 2026 Levytikus</span></footer></div>
+<dialog id="dlg" aria-labelledby="dt"><button class="x" type="button" aria-label="Fechar">×</button><div id="dc"></div></dialog>
+<script>
+const ITEMS=[{"id": "site", "tag": "Site", "title": "Site da Biblioteca Integrada", "img": "bib-site", "short": "A casa digital da biblioteca: acervo, serviços, história, localização e perguntas frequentes em um só lugar.", "long": ["Prévia de um novo site para a Biblioteca Integrada (EBA, FAU e IPPUR), no visual dos sites da UFRJ. Reúne acervo, serviços, pesquisa, normalização de trabalhos, oficina, história, localização e perguntas frequentes.", "Foi pensado para o celular primeiro, com navegação simples e acessibilidade (Libras via VLibras). É uma prévia para apreciação da equipe, antes do caminho oficial da instituição."], "link": "https://levytikus.github.io/biblioteca-integrada/", "cta": "Abrir a prévia"}, {"id": "analisador", "tag": "Ferramenta", "title": "SIBI Analisador", "img": "bib-analisador", "short": "Envie o trabalho e veja quanto ele está dentro do manual do SiBI, com o que ajustar.", "long": ["O aluno envia o arquivo (Word ou PDF) e recebe o percentual de conformidade com o Manual de normalização do SiBI/UFRJ, com cada ponto a corrigir apontado.", "O arquivo é lido no próprio navegador e não sai do computador de quem envia. Serve ao aluno que quer chegar à entrega sem retrabalho e à equipe que confere trabalhos."], "link": "https://levytikus.github.io/biblioteca-integrada/analisador/", "cta": "Abrir o Analisador"}, {"id": "pegadas", "tag": "App", "title": "Pegadas Acadêmicas", "img": "bib-pegadas", "short": "Escreva TCC, dissertação ou tese já dentro da norma, com a diagramação feita pelo sistema.", "long": ["Plataforma para montar o trabalho acadêmico por partes. Diagrama cada página como o manual do SiBI pede, monta as referências pela NBR 6023 e aponta, com a seção do manual, tudo o que ainda falta.", "Gera PDF pesquisável para o repositório e arquivo Word editável. Os trabalhos ficam salvos no navegador, com cópia de segurança e opção de salvar no Google Drive."], "link": "", "cta": ""}, {"id": "raga", "tag": "Gestão", "title": "Raga", "img": "bib-raga", "short": "Quem está na biblioteca hoje, em PGD ou ausente, e a escala do mês, em uma tela.", "long": ["Plataforma de gestão interna da equipe. A tela inicial mostra quem está presencial, em PGD ou ausente no dia, e os próximos afastamentos.", "Tem cadastro da equipe, escalas por setor, em formato de tabela no computador e de cartões no celular, e permissões por papel: chefia, referência do setor e leitura."], "link": "", "cta": ""}, {"id": "bastiao", "tag": "Sistema", "title": "Bastião", "tone": "a", "short": "Controle de chaves por QR Code: leu, retirou. Leu de novo, devolveu.", "long": ["Cada chave tem um QR Code. A pessoa lê, faz um cadastro rápido só na primeira vez e depois apenas retira ou devolve.", "A equipe tem painel em tempo real com chaves em uso, livres e com defeito ou perdidas, além de histórico completo e gestão de usuários. Depois da retirada, um mapa dos armários mostra a posição da chave."], "link": "", "cta": ""}, {"id": "contador", "tag": "App", "title": "Contador de Fluxo", "tone": "b", "short": "Conta quantas pessoas entram e saem da biblioteca e exporta os números.", "long": ["Aplicativo de contagem de pessoas na entrada e na saída, com área de passagem marcada na tela e ajuste de profundidade na detecção.", "Exporta o fluxo em planilha CSV por dia, para a biblioteca acompanhar movimento e planejar horários e equipe com dados."], "link": "", "cta": ""}, {"id": "minerva", "tag": "Protótipo", "title": "Busca Minerva", "tone": "c", "short": "O acervo de todas as bibliotecas da UFRJ em uma só busca, com filtros que ajudam.", "long": ["Protótipo independente que reúne o acervo das bibliotecas da UFRJ em uma única busca, com dados em tempo real da Base Minerva.", "Filtra por biblioteca, tipo de material, idioma e ano, inclusive por intervalo. Login, renovação e reserva continuam no site oficial da Minerva."], "link": "https://busca-minerva.vercel.app", "cta": "Abrir a busca"}, {"id": "descomplicada", "tag": "Vídeos", "title": "Minerva Descomplicada", "tone": "d", "short": "Série de vídeos curtos que ensina a usar a Base Minerva, do básico ao avançado.", "long": ["Série em formato vertical, para Instagram, com gravação de tela, zoom e efeitos de edição. Os episódios são divididos em básico, intermediário e avançado.", "Cada vídeo termina com a assinatura “Uma iniciativa Biblioteca Integrada UFRJ”."], "link": "", "cta": ""}, {"id": "google", "tag": "Ideia", "title": "Visibilidade no Google", "tone": "e", "short": "Um QR Code na biblioteca para o usuário avaliar o espaço no Google Maps.", "long": ["Com fluxo diário de cerca de 100 pessoas ou mais, a biblioteca aparece no Google com poucas avaliações antigas. A ideia é um QR Code visível no espaço, que leva direto à avaliação.", "Mais avaliações recentes trazem relevância na busca e mostram o retrato real do atendimento."], "link": "", "cta": ""}, {"id": "diario", "tag": "Registro", "title": "Diário de uso de IA", "tone": "f", "short": "Registro do que a inteligência artificial já fez de útil no dia a dia da biblioteca.", "long": ["Diário dos usos de IA no trabalho da biblioteca, mantido para servir de base a um relato de experiência em evento da área.", "Mostra, em linguagem simples, o que foi feito, quanto tempo poupou e o que ainda exige o olhar humano."], "link": "", "cta": ""}];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{
+  const it=ITEMS[b.dataset.i];
+  const art=it.img?'<div class="art ph"><img src="../assets/'+it.img+'.webp" alt=""></div>':'<div class="art tile t-'+it.tone+'"><img class="lg" src="../assets/bib-logo.svg" alt=""><b>'+esc(it.title)+'</b></div>';
+  const act=it.link?'<div class="links"><a class="btn" href="'+it.link+'" target="_blank" rel="noopener">'+esc(it.cta)+'</a></div>':'<p class="soon">Acesso interno da equipe por enquanto.</p>';
+  dc.innerHTML=art+'<div class="in"><h3 id="dt">'+esc(it.title)+'</h3>'+it.long.map(p=>'<p>'+esc(p)+'</p>').join('')+act+'</div>';
+  dlg.showModal();
+}));
+dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
