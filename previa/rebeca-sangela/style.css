@@ -701,3 +701,6 @@ body{padding-bottom:0}
 @media(max-width:700px){.opt .oi{width:80px;height:80px;border-radius:20px}}
 .opt .oi.om{display:flex;align-items:center;justify-content:center;padding:0}.opt .oi.om .plate{width:112%;flex:none;margin:0 -6%}
 .opt .oi.om svg{width:100%;height:auto;display:block}
+@media(max-width:480px){.cats button{font-size:13.5px;padding:0 3px;gap:4px}.cats button i{width:7px;height:7px}}
+@media(max-width:480px){.cats{grid-auto-flow:row;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.45fr)}.cats button{font-size:13px;gap:3px;padding:0 2px;white-space:nowrap}.cats button i{width:6px;height:6px}}
+@media(max-width:480px){.cats button{font-size:min(13px,3.4vw);letter-spacing:-.1px}.cats button i{display:none}.cats button[aria-checked=true] i,.cats button i.ok{display:none}.cats button:has(i.ok)::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--co);flex:none}}
