@@ -100,7 +100,7 @@ function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
  $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
- document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
+ document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];const sx=m.sug&&findSug(m.sug);if(sx)drawMarmita(f,sugItems(sx.i),+f.dataset.i,true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
 function renderMont(){
@@ -114,7 +114,26 @@ function renderMont(){
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
 }
 function renderP(){$('#prots').innerHTML=SUG.map((g,i)=>`<button type="button" class="prot" data-k="${i}"><img src="img/pratos/p/${g.img}.webp" alt="" loading="lazy" width="200" height="200"><b>${g.k}</b><small>${g.l.length} combinações</small></button>`).join('')}
-function renderL(){const m=S.menus[S.act];$('#dishes').innerHTML=SUG[S.pc].l.map((t,j)=>{const p=t.split(' + ');return `<button type="button" class="dish" data-j="${j}" aria-pressed="${m.sug===t}"><b>${esc(p[0])}</b>${p.length>1?`<span>${esc(p.slice(1).join(' + '))}</span>`:''}</button>`}).join('')}
+function sugItems(it){return{carb:it[0]||'',prot:it[1]||'',acomp:it[2]||''}}
+function findSug(t){for(const g of SUG){const x=g.l.find(l=>l.t===t);if(x)return x}return null}
+function renderL(){const m=S.menus[S.act];$('#dishes').innerHTML=SUG[S.pc].l.map((x,j)=>{const p=x.t.split(' + ');return `<button type="button" class="dish" data-j="${j}" aria-pressed="${m.sug===x.t}"><figure class="plate dpl" data-j="${j}"></figure><b>${esc(p[0])}</b>${p.length>1?`<span>${esc(p.slice(1).join(' + '))}</span>`:''}</button>`}).join('');
+ const dr=f=>{if(f.dataset.on)return;f.dataset.on=1;drawMarmita(f,sugItems(SUG[S.pc].l[+f.dataset.j].i),100+(+f.dataset.j),true,true)};
+ const fs=document.querySelectorAll('#dishes .dpl');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dr(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});fs.forEach(f=>io.observe(f))}else fs.forEach(dr)}
+function askEdit(j){
+ const g=SUG[S.pc],x=g.l[j];let q=document.getElementById('edq');if(q)q.remove();
+ q=document.createElement('div');q.id='edq';q.className='edq';q.setAttribute('role','dialog');q.setAttribute('aria-modal','true');q.setAttribute('aria-labelledby','edqt');
+ q.innerHTML=`<div class="edb"><figure class="plate"></figure><h3 id="edqt">Deseja editar essa sugestão?</h3><p>${esc(x.t)}</p><div class="eda"><button type="button" class="btn p" data-a="sim">Sim, quero editar</button><button type="button" class="btn g" data-a="nao">Não, ficar com ela assim</button></div><button type="button" class="edx" data-a="x" aria-label="Fechar">Voltar às sugestões</button></div>`;
+ document.body.appendChild(q);drawMarmita(q.querySelector('figure'),sugItems(x.i),200,true,true);
+ q.querySelector('[data-a=sim]').focus();q.dataset.j=j}
+function closeEdit(){const q=document.getElementById('edq');if(q)q.remove()}
+function useSug(j,edit){
+ const m=S.menus[S.act],g=SUG[S.pc],x=g.l[j];closeEdit();
+ if(edit){m.sug='';m.pc='';m.carb=m.prot=m.acomp='';
+  x.i.forEach(n=>{const c=['carb','prot','acomp'].find(k=>M[k].includes(n)&&!m[k]);if(c)m[c]=n});
+  calc();S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true);return}
+ m.carb=m.prot=m.acomp='';m.sug=x.t;m.pc=g.k;calc();renderL();
+ setTimeout(()=>{if(S.scr!=='l')return;const n=(history.state&&history.state.i||0)-(S.ci||0);if(S.ci&&n>0)history.go(-n);else show('c',-1,false)},350)}
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
  $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'')+`<div class="ln"><span>Data preferida</span><span>${S.dt?fmtD(S.dt)+', '+S.tn.toLowerCase():'a combinar'}</span></div><div class="ln"><span>Porções</span><span>${S.po}</span></div>`;
@@ -153,7 +172,8 @@ document.addEventListener('click',e=>{
  const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;show('o',1,true);return}
  const op=e.target.closest('#stage .opt');if(op){if(op.dataset.opt==='m'){const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true)}else show('p',1,true);return}
  const pr=e.target.closest('#prots .prot');if(pr){S.pc=+pr.dataset.k;show('l',1,true);return}
- const ds=e.target.closest('#dishes .dish');if(ds){const m=S.menus[S.act];m.carb=m.prot=m.acomp='';m.sug=SUG[S.pc].l[+ds.dataset.j];m.pc=SUG[S.pc].k;calc();renderL();setTimeout(()=>{if(S.scr!=='l')return;const n=(history.state&&history.state.i||0)-(S.ci||0);if(S.ci&&n>0)history.go(-n);else show('c',-1,false)},350);return}
+ const ds=e.target.closest('#dishes .dish');if(ds){askEdit(+ds.dataset.j);return}
+ const eq=e.target.closest('#edq');if(eq){const bt=e.target.closest('[data-a]');if(bt){const j=+eq.dataset.j,ac=bt.dataset.a;if(ac==='sim')useSug(j,true);else if(ac==='nao')useSug(j,false);else closeEdit()}else if(e.target===eq)closeEdit();return}
  if(e.target.closest('#exp')){S.ex=Math.min(5,S.ex+1);syncMenus();renderGrid();calc();return}
  if(e.target.closest('#exm')){S.ex=Math.max(0,S.ex-1);syncMenus();renderGrid();calc();return}
  const sb=e.target.closest('#subs button');if(sb){S.sub[S.cat]=sb.dataset.g;renderMont();return}
