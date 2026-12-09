@@ -706,3 +706,12 @@ body{padding-bottom:0}
 @media(max-width:480px){.cats button{font-size:min(13px,3.4vw);letter-spacing:-.1px}.cats button i{display:none}.cats button[aria-checked=true] i,.cats button i.ok{display:none}.cats button:has(i.ok)::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--co);flex:none}}
 
 .mrule{margin:0 0 10px;font-size:.84rem;line-height:1.35;color:#5a3a35;text-align:center}.mrule.w{color:#7a1a2a;font-weight:600}
+
+/* resumo do pedido: cada cardápio com a marmita escolhida logo abaixo da descrição */
+.menus-list{margin-top:18px;display:grid;gap:14px;font-size:15px;color:#E2D0BC}
+.menus-list .mi{padding:16px 16px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(204,169,87,.22);text-align:left}
+.menus-list .mi b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;line-height:1.15;color:#F6ECDF;margin-bottom:4px}
+.menus-list .mi span{display:block;line-height:1.45;color:#D8C2AC}
+.menus-list .plate.mn{display:block;width:100%;max-width:320px;margin:12px auto 0;min-height:0}
+.menus-list .plate.mn svg{display:block;width:100%;height:auto}
+.menus-list .plate.mn.chef{max-width:200px}

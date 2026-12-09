@@ -144,7 +144,9 @@ function calc(){
  $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'')+`<div class="ln"><span>Data preferida</span><span>${S.dt?fmtD(S.dt)+', '+S.tn.toLowerCase():'a combinar'}</span></div><div class="ln"><span>Porções</span><span>${S.po}</span></div>`;
  $('#tot').textContent=brl(t);$('#tot2').textContent=brl(t);$('#per').textContent='Valor do serviço, sem os ingredientes';
  $('#s2').textContent=brl(t-200);
- $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc(mtxt(m)):(cnt(m)?esc(mtxt(m))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
+ const msig=JSON.stringify(S.menus);if(msig!==calc.ms){calc.ms=msig;
+  $('#ml').innerHTML=S.menus.map((m,i)=>`<div class="mi"><b>Cardápio ${i+1}</b><span>${done(m)?esc(mtxt(m)):(cnt(m)?esc(mtxt(m))+', o resto a definir':'a definir com a Rebeca')}</span>${m.sug||cnt(m)?`<figure class="plate mn" data-i="${i}"></figure>`:''}</div>`).join('');
+  document.querySelectorAll('#ml .plate.mn').forEach(f=>{const m=S.menus[+f.dataset.i],sx=m.sug&&findSug(m.sug);try{if(sx)drawMarmita(f,sugItems(sx.i),300+(+f.dataset.i),true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,300+(+f.dataset.i),true,true)}catch(_){}})}
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
  // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
