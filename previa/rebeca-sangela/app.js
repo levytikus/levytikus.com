@@ -76,7 +76,7 @@ const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:
 const KEYS5=['carb','carb2','prot','acomp','acomp2'];
 const sel=(m,c)=>c==='prot'?[m.prot].filter(Boolean):c==='carb'?[m.carb,m.carb2].filter(Boolean):[m.acomp,m.acomp2].filter(Boolean);
 const setSel=(m,c,a)=>{if(c==='prot')m.prot=a[0]||'';else if(c==='carb'){m.carb=a[0]||'';m.carb2=a[1]||''}else{m.acomp=a[0]||'';m.acomp2=a[1]||''}};
-const done=m=>!!m.sug||(!!m.prot&&cnt(m)!==2);
+const done=m=>!!m.sug||!!m.prot;
 const mtxt=m=>m.sug||[m.carb,m.carb2,m.prot,m.acomp,m.acomp2].filter(Boolean).join(', ');
 const cnt=m=>m.sug?3:KEYS5.filter(k=>m[k]).length;
 const TIT={q:'Quantas marmitas?',c:'Seus cardápios',o:'Escolha como montar',p:'Sugestões da Chef',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
@@ -101,12 +101,12 @@ function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>
 const CHEFIC='<svg viewBox="0 0 300 220" role="img" aria-label="Sugestão da Chef"><rect x="10" y="12" width="266" height="195" rx="22" fill="#371014"/><g fill="none" stroke="#CCA957" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M62 150h152M76 150a62 62 0 0 1 124 0M138 88V68M122 68h32"/></g></svg>';
 function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
- $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):!cnt(m)?'Toque para montar':!m.prot?'Falta escolher a proteína':'Falta mais 1 item ou tirar o escolhido'}</small></span></button>`).join('')+
+ $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):!cnt(m)?'Toque para montar':'Falta escolher a proteína'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
  document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];const sx=m.sug&&findSug(m.sug);if(sx)drawMarmita(f,sugItems(sx.i),+f.dataset.i,true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
-const MH='Escolha a proteína e mais 2 itens entre carboidratos e acompanhamentos (ou só a proteína).';let mht;
+const MH='Escolha a proteína e até 2 itens entre carboidratos e acompanhamentos.';let mht;
 function mhint(t){const p=$('#mhint');if(!p)return;p.textContent=t;p.classList.add('w');clearTimeout(mht);mht=setTimeout(()=>{p.textContent=MH;p.classList.remove('w')},4000)}
 function renderMont(){
  const m=S.menus[S.act];

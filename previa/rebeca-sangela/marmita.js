@@ -52,6 +52,6 @@ window.drawMarmita=(fig,m,idx,mini,compact)=>{
 <rect x="${X+.5}" y="${Y+.5}" width="${W-1}" height="${H-1}" rx="${RO-.5}" fill="none" stroke="url(#${id}rim)" stroke-width="${FL-1}"/>
 <rect x="${OX-.5}" y="${OY-.5}" width="${OW+1}" height="${OH+1}" rx="${RO-5.5}" fill="none" stroke="rgba(110,86,70,.4)" stroke-width="1"/>
 <path d="M${X+28} ${Y+3}H${X+W-80}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
-</svg>${mini?'':`<figcaption>${!m.prot?'Escolha a proteína':oth.length===1?'Escolha mais 1 item ou retire o escolhido':oth.length===2?'Cardápio '+(idx+1)+' completo':'Cardápio '+(idx+1)+' pronto, só com a proteína'}</figcaption>`}`;
+</svg>${mini?'':`<figcaption>${!m.prot?'Escolha a proteína':oth.length===2?'Cardápio '+(idx+1)+' completo':'Cardápio '+(idx+1)+' pronto, cabe mais '+(2-oth.length)+(oth.length===1?' item':' itens')}</figcaption>`}`;
 };
 })();
