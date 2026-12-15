@@ -367,8 +367,8 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
   <button class="nx" id="lbn" aria-label="Próxima">→</button>
 </div>
 <script>
-/* só celular: a primeira foto do topo vai para o fim da fila (desktop não muda) */
-(function(){if(!(window.matchMedia&&matchMedia('(max-width:768px)').matches))return;var h=document.getElementById('show'),f=h&&h.querySelectorAll('.sl');if(!f||f.length<2)return;f[0].classList.remove('on');h.appendChild(f[0]);var n=h.querySelector('.sl');n.classList.add('on');var i=n.querySelector('img');i.loading='eager';i.setAttribute('fetchpriority','high')})();
+/* só celular: ordem das fotos do topo (desktop não muda) */
+(function(){if(!(window.matchMedia&&matchMedia('(max-width:768px)').matches))return;var h=document.getElementById('show');if(!h)return;var o=['jessica','matheus','wallace','joao','lenita'],f=[].slice.call(h.querySelectorAll('.sl'));f.forEach(function(x){x.classList.remove('on')});o.forEach(function(k){f.forEach(function(x){if(x.querySelector('img').getAttribute('src').indexOf('hero_'+k)>-1)h.appendChild(x)})});var n=h.querySelector('.sl');n.classList.add('on');var i=n.querySelector('img');i.loading='eager';i.setAttribute('fetchpriority','high')})();
 </script>
 <script>
 (function(){
