@@ -107,4 +107,14 @@ body{font-size:14.5px;line-height:1.5}
 /* WhatsApp: compacto, não cobre o conteúdo */
 .wa{right:14px;bottom:14px;height:38px;padding:0 14px;font-size:12.5px;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .wa svg{width:16px;height:16px}
+
+/* nota do Google: seta na mesma linha */
+.hs .gg>span{white-space:nowrap;font-size:min(10.5px,2.75vw)}
+.hs{column-gap:14px!important}
+
+/* marca-texto laranja fluorescente claro ao rolar */
+.mk{background:linear-gradient(transparent 10%,#ffa63d 10%,#ffa63d 94%,transparent 94%) no-repeat left center;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .14em;margin:0 -.14em;transition:background-size .95s cubic-bezier(.6,.1,.2,1),color .35s ease .25s}
+.mk.on{background-size:100% 100%;color:#141414!important}
+.mk.on svg{color:#141414}
+@media(prefers-reduced-motion:reduce){.mk{transition:none}}
 }
