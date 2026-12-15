@@ -122,4 +122,33 @@ body{font-size:14.5px;line-height:1.5}
 .fim h2{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:11px 0 8px}
 .fim p.rs{font-size:15px;line-height:1.6;margin-bottom:20px}
 .fim .fl{gap:11px}
+
+/* sessoes: abas retrateis, uma aberta por vez */
+.sess{gap:10px}
+.acc{display:block!important;padding:0!important;border:1px solid var(--line);background:var(--sf);border-radius:4px;transition:border-color .3s ease,box-shadow .3s ease}
+.acc.open{border-color:#3d3d3d;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+.xh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xh:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.xh .th{width:46px!important;height:auto!important;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;border-radius:2px;flex:none}
+.xt{flex:1;font-family:var(--head);font-weight:500;font-size:16px;line-height:1.25;letter-spacing:-.01em;color:#fff}
+.xc{position:relative;width:12px;height:12px;flex:none;opacity:.8}
+.xc::before,.xc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:#d6d6d6;transition:transform .3s ease}
+.xc::after{transform:rotate(90deg)}
+.acc.open .xc::after{transform:rotate(0)}
+.xb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc.open .xb{grid-template-rows:1fr}
+.xi{overflow:hidden;min-height:0}
+.xp{padding:2px 14px 16px;border-top:1px solid var(--line);margin:0 14px;padding-left:0;padding-right:0;padding-top:14px}
+.acc .xp p{font-size:14px;line-height:1.6;color:var(--mute);margin:0}
+.acc .xp ul{margin-top:10px;list-style:none}
+.acc .xp li{font-size:13px;color:#cfcfcf;padding:7px 0;border-top:1px solid var(--line)}
+.acc .xp li.vc{color:var(--mute);font-size:12px}
+.how{padding:22px 0}
+.how ol{display:flex!important;flex-direction:column;gap:8px!important}
+.how li.acc .xp span{display:block;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.how li.acc .xt,.prep li.acc .xt{font-size:15px;color:#fff;display:block}
+.prep ul{display:flex!important;flex-direction:column;gap:8px!important}
+.prep li.acc{border-top:1px solid var(--line)}
+.prep li.acc .xp{color:var(--mute);font-size:13.5px;line-height:1.6}
+.xh .nm{font-size:12px;color:var(--mute);letter-spacing:.08em;width:22px;flex:none}
 }

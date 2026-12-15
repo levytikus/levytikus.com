@@ -319,7 +319,7 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Edu Neves Fotografia, o texto Retratos profissionais e eventos de negócios, nota 5,0 no Google e o retrato do Edu de blazer bege">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="mobile.css?v=13">
+<link rel="stylesheet" href="mobile.css?v=15">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -365,6 +365,31 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
 (function(){document.documentElement.classList.add('js');var els=document.querySelectorAll('.rv');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}})();
 </script>
 <script>(function(){var b=document.getElementById('mt'),n=document.getElementById('mnav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+<script>
+(function(){if(!window.matchMedia||!matchMedia('(max-width:768px)').matches)return;
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function build(item,head,body,thumb){
+  var b=el('button','xh');b.type='button';b.setAttribute('aria-expanded','false');
+  if(thumb){thumb.classList.add('th');b.appendChild(thumb)}
+  var t=el('span','xt');t.textContent=head;b.appendChild(t);b.appendChild(el('i','xc'));
+  var xb=el('div','xb'),xi=el('div','xi'),xp=el('div','xp');
+  body.forEach(function(n){xp.appendChild(n)});xi.appendChild(xp);xb.appendChild(xi);
+  item.textContent='';item.classList.add('acc');item.appendChild(b);item.appendChild(xb);return b}
+function group(items,first){
+  items.forEach(function(it,i){var b=it.querySelector('.xh');
+    b.addEventListener('click',function(){var o=it.classList.contains('open');
+      items.forEach(function(x){x.classList.remove('open');x.querySelector('.xh').setAttribute('aria-expanded','false')});
+      if(!o){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
+    if(first&&i===0){it.classList.add('open');b.setAttribute('aria-expanded','true')}})}
+var ss=[].slice.call(document.querySelectorAll('.ss'));
+ss.forEach(function(s){var img=s.querySelector('img'),d=s.querySelector(':scope>div'),h=d.querySelector('h3'),title=h.textContent;h.remove();
+  build(s,title,[].slice.call(d.children),img)});group(ss,true);
+var hw=[].slice.call(document.querySelectorAll('.how li'));
+hw.forEach(function(li){var b=li.querySelector('b').textContent,sp=li.querySelector('span');build(li,b,[sp])});group(hw,false);
+var pp=[].slice.call(document.querySelectorAll('.prep li'));
+pp.forEach(function(li){var b=li.querySelector('b'),title=b.textContent;b.remove();var p=el('p');p.textContent=li.textContent.trim();build(li,title,[p])});group(pp,false);
+})();
+</script>
 <script src="nav-back.js?v=1"></script>
 <script src="swipe.js?v=1"></script>
 </body>
