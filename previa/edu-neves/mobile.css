@@ -26,11 +26,13 @@ body{font-size:14.5px;line-height:1.5}
 .hero{min-height:0;align-items:flex-end}
 .hero .bg{inset:0 0 auto 0;height:470px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 92%);mask-image:linear-gradient(180deg,#000 70%,transparent 92%)}
 .hero .bg img{object-position:52% 0}
-.hero .bg img[src*="hero_listrado"]{object-position:47% 0}
+.hero .bg img[src*="hero_listrado"]{object-position:66% 0}
 .hero .bg img[src*="hero_rosa"]{object-position:60% 0}
 .hero .bg img[src*="hero_relogio"]{object-position:50% 0}
 .hero .bg img[src*="hero_caneta"]{object-position:50% 0}
 .hero .bg img[src*="hero_celular"]{object-position:50% 0}
+.hero .bg img[src*="hero_barba"]{object-position:53% 0}
+.hero .bg img[src*="hero_matheus"]{object-position:52% 0}
 .hero::before{display:none}
 .hero .box{max-width:100%;padding:408px 0 40px}
 .hero h1{font-size:min(26px,6.4vw);line-height:1.14;margin-bottom:14px;text-align:left}
