@@ -29,7 +29,7 @@ body{font-size:14.5px;line-height:1.5}
 .hero .bg img[src*="hero_lenita"]{object-position:59% 0}
 .hero::before{display:none}
 .hero .box{max-width:100%;padding:408px 0 40px}
-.hero h1{font-size:27px;line-height:1.12;margin-bottom:14px}
+.hero h1{font-size:min(26px,6.4vw);line-height:1.14;margin-bottom:14px;text-align:left}
 .hero .lead{font-size:14px;line-height:1.55;margin-bottom:22px}
 .hs{display:grid;grid-template-columns:repeat(3,auto)!important;column-gap:18px!important;row-gap:0;justify-content:start;margin-top:30px;gap:0}
 .hs .gg{grid-column:auto}
