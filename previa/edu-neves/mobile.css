@@ -117,4 +117,18 @@ body{font-size:14.5px;line-height:1.5}
 .mk.on{background-size:100% 100%;color:#141414!important}
 .mk.on svg{color:#141414}
 @media(prefers-reduced-motion:reduce){.mk{transition:none}}
+
+/* respiro de 10px+ acima das cabecas: faixa da cor do fundo da propria foto */
+.hero .bg img{box-sizing:border-box;padding-top:18px}
+.hero .bg img[src*="hero_jessica"]{background:#272a3c}
+.hero .bg img[src*="hero_matheus"]{background:#f7f7f7}
+.hero .bg img[src*="hero_wallace"]{background:#fff}
+.hero .bg img[src*="hero_joao"]{background:#f0f0f0}
+.hero .bg img[src*="hero_lenita"]{background:#07060a}
+.port .tiles .tile img{box-sizing:border-box;padding-top:16px}
+.port .tiles .tile img[src*="3_10"]{background:#301f13}
+.port .tiles .tile img[src*="6_5"]{background:#cecfdc}
+.port .tiles .tile img[src*="5_4"]{background:#83869b}
+.port .tiles .tile img[src*="2_12"]{background:#5f3d25}
+.port .tiles .tile img[src*="4_4"]{background:#455f78}
 }
