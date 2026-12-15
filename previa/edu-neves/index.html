@@ -259,7 +259,9 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
 <meta property="og:image:alt" content="Logo Edu Neves Fotografia, o texto Retratos profissionais e eventos de negócios, nota 5,0 no Google e o retrato do Edu de blazer bege">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="mobile.css?v=6">
-<script>try{if(!sessionStorage.getItem('en_open')){document.documentElement.classList.add('sp');sessionStorage.setItem('en_open','1');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}}catch(e){}</script>
+<script>(function(){try{var n=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate',int=false;try{int=!!document.referrer&&new URL(document.referrer).origin===location.origin&&/\/previa\/edu-neves\//.test(document.referrer)}catch(e){}
+/* abre a cada carregamento e a cada atualização; só não repete ao vir de outra página do próprio site ou ao voltar */
+if(n==='reload'||(n==='navigate'&&!int)){document.documentElement.classList.add('sp');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}}catch(e){document.documentElement.classList.add('sp');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}})();</script>
 <style>
 /* abertura: tela branca, logo preto (arquivo oficial invertido para preto), revelação e cortina */
 #abre{position:fixed;inset:0;z-index:300;background:#fff;display:none;align-items:center;justify-content:center;pointer-events:none}
