@@ -259,8 +259,21 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
 <meta property="og:image:alt" content="Logo Edu Neves Fotografia, o texto Retratos profissionais e eventos de negócios, nota 5,0 no Google e o retrato do Edu de blazer bege">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="mobile.css?v=6">
+<script>try{if(!sessionStorage.getItem('en_open')){document.documentElement.classList.add('sp');sessionStorage.setItem('en_open','1');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}}catch(e){}</script>
+<style>
+/* abertura: tela branca, logo preto (arquivo oficial invertido para preto), revelação e cortina */
+#abre{position:fixed;inset:0;z-index:300;background:#fff;display:none;align-items:center;justify-content:center;pointer-events:none}
+.sp #abre{display:flex;animation:ab-lift .8s cubic-bezier(.76,0,.24,1) 1.75s forwards}
+.sp{overflow:hidden}
+#abre img{width:230px;height:auto;filter:brightness(0);clip-path:inset(0 100% 0 0);animation:ab-rev 1s cubic-bezier(.65,0,.35,1) .25s forwards}
+@keyframes ab-rev{to{clip-path:inset(0 0 0 0)}}
+@keyframes ab-lift{to{transform:translateY(-100%);visibility:hidden}}
+@media(max-width:768px){#abre img{width:176px}}
+@media(prefers-reduced-motion:reduce){#abre img{clip-path:none;animation:none}.sp #abre{animation:ab-fade .5s ease 1s forwards}@keyframes ab-fade{to{opacity:0;visibility:hidden}}}
+</style>
 </head>
 <body>
+<div id="abre" aria-hidden="true"><img src="img/logo-branco.png" alt="" width="346" height="74"></div>
 <header class="top"><div class="wrap">
   <a class="lg" href="index.html" aria-label="Edu Neves Fotografia, início"><img src="img/logo-branco.png" alt="Edu Neves Fotografia" width="346" height="74"></a>
   <button class="mt" id="mt" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span><span></span></button><nav aria-label="Principal" id="mnav"><a href="index.html" aria-current="page">Início</a><a href="sessoes.html">Sessões</a><a href="trabalhos.html">Trabalhos</a><a href="blog.html">Blog</a><a href="contato.html">Contato</a><a class="btn sm" href="contato.html#agendar">Agendar</a></nav>
@@ -380,7 +393,7 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(){clearInterval(tm);if(!rm)tm=setInterval(function(){go(si+1)},2750)}
   dts.forEach(function(d,i){d.addEventListener('click',function(){go(i);play()})});
-  sls[1].querySelector('img').loading='eager';play();
+  sls[1].querySelector('img').loading='eager';if(document.documentElement.classList.contains('sp'))setTimeout(play,2500);else play();
   document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(tm):play()});
   var G=[{"s": "img/3_0.jpg", "c": "Alexandre Souto, Identidade Estratégica", "a": "Retrato em preto e branco, close, de um homem de barba"}, {"s": "img/8_10.jpg", "c": "Jéssica Guimarães, Identidade Estratégica", "a": "Retrato em preto e branco de uma mulher de perfil"}, {"s": "img/2_12.jpg", "c": "Dani Ribeiro, Retratos de negócios", "a": "Mulher de blazer rosa em ambiente com luz quente"}, {"s": "img/5_4.jpg", "c": "Cathi Julian, Sessão Start", "a": "Mulher de óculos e braços cruzados sobre fundo cinza"}, {"s": "img/6_1.jpg", "c": "Noèlle de Melo, Sessão Start", "a": "Retrato de corpo inteiro em preto e branco sobre fundo branco"}, {"s": "img/7_3.jpg", "c": "Lenita Novelli, Identidade Estratégica", "a": "Executiva de verde, sentada, com a mão no rosto"}, {"s": "img/4_17.jpg", "c": "Ricardo Pereira, Identidade Estratégica", "a": "Empresário em preto e branco com a mão no queixo"}, {"s": "img/5_12.jpg", "c": "Cathi Julian, Sessão Start", "a": "Mulher sorrindo ao lado de uma janela em ambiente corporativo"}, {"s": "img/1_10.jpg", "c": "Matheus Vaccari, Sessão Start", "a": "Homem sentado em preto e branco, braços apoiados nos joelhos"}, {"s": "img/8_15.jpg", "c": "Jéssica Guimarães, Identidade Estratégica", "a": "Retrato escuro de uma mulher de gola alta com a mão no cabelo"}, {"s": "img/2_14.jpg", "c": "Dani Ribeiro, Retratos de negócios", "a": "Mulher de blazer claro diante de uma parede de tijolos"}, {"s": "img/6_5.jpg", "c": "Noèlle de Melo, Sessão Start", "a": "Mulher de blazer vermelho sobre fundo claro"}, {"s": "img/3_5.jpg", "c": "Alexandre Souto, Identidade Estratégica", "a": "Homem de terno escuro sentado, fundo em tom bronze"}, {"s": "img/7_22.jpg", "c": "Lenita Novelli, Identidade Estratégica", "a": "Mulher de blazer e cinto marcante em preto e branco"}, {"s": "img/8_1.jpg", "c": "Jéssica Guimarães, Identidade Estratégica", "a": "Mulher de blusa clara sobre fundo azul acinzentado"}, {"s": "img/1_8.jpg", "c": "Matheus Vaccari, Sessão Start", "a": "Homem de casaco bege com a mão no queixo"}, {"s": "img/8_14.jpg", "c": "Jéssica Guimarães, Identidade Estratégica", "a": "Profissional de blazer escuro com luz controlada"}, {"s": "img/4_4.jpg", "c": "Ricardo Pereira, Identidade Estratégica", "a": "Profissional de camisa azul sobre fundo azul"}, {"s": "img/3_10.jpg", "c": "Alexandre Souto", "a": ""}];
   var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),cur=0,last=null;
