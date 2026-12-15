@@ -61,6 +61,8 @@ h1,h2,h3{font-family:var(--head);font-weight:600}
 .sl.on{opacity:1}
 .sl img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04);transition:transform 3.5s ease-out}
 .sl.on img{transform:scale(1)}
+.sl img[src*="hero_celular"],.sl img[src*="hero_relogio"],.sl img[src*="hero_caneta"]{object-position:50% 0}
+.sl img[src*="hero_listrado"]{object-position:50% 0}
 .sl figcaption{display:none}
 
 .hero h1{font-size:48px;line-height:1.1;letter-spacing:-.02em;margin-bottom:24px}
@@ -258,7 +260,7 @@ footer{background:var(--sf);border-top:1px solid var(--line)}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Edu Neves Fotografia, o texto Retratos profissionais e eventos de negócios, nota 5,0 no Google e o retrato do Edu de blazer bege">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="mobile.css?v=15">
+<link rel="stylesheet" href="mobile.css?v=16">
 <script>(function(){try{var n=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate',int=false;try{int=!!document.referrer&&new URL(document.referrer).origin===location.origin&&/\/previa\/edu-neves\//.test(document.referrer)}catch(e){}
 /* abre a cada carregamento e a cada atualização; só não repete ao vir de outra página do próprio site ou ao voltar */
 if(n==='reload'||(n==='navigate'&&!int)){document.documentElement.classList.add('sp');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}}catch(e){document.documentElement.classList.add('sp');setTimeout(function(){document.documentElement.classList.remove('sp')},2700)}})();</script>
@@ -283,7 +285,7 @@ if(n==='reload'||(n==='navigate'&&!int)){document.documentElement.classList.add(
 
 <main id="topo">
 <section class="hero">
-  <div class="bg" id="show" aria-hidden="true"><figure class="sl on" ><img src="img/hero_lenita.jpg" alt="Retrato de Lenita Novelli, Sessão Identidade Estratégica" fetchpriority="high"><figcaption><small>Retratos estratégicos</small><b>Lenita Novelli</b><span>Sessão Identidade Estratégica</span></figcaption></figure><figure class="sl" ><img src="img/hero_matheus.jpg" alt="Retrato de Matheus Vaccari, Sessão Start" loading="lazy"><figcaption><small>Retratos de negócios</small><b>Matheus Vaccari</b><span>Sessão Start</span></figcaption></figure><figure class="sl" ><img src="img/hero_wallace.jpg" alt="Retrato de Wallace Silva, Sessão Start" loading="lazy"><figcaption><small>Retratos de negócios</small><b>Wallace Silva</b><span>Sessão Start</span></figcaption></figure><figure class="sl" ><img src="img/hero_joao.jpg" alt="Retrato de João Abreu, Sessão Start" loading="lazy"><figcaption><small>Retratos de negócios</small><b>João Abreu</b><span>Sessão Start</span></figcaption></figure><figure class="sl" ><img src="img/hero_jessica.jpg" alt="Retrato de Jéssica Guimarães, Sessão Identidade Estratégica" loading="lazy"><figcaption><small>Retratos de negócios</small><b>Jéssica Guimarães</b><span>Sessão Identidade Estratégica</span></figcaption></figure></div>
+  <div class="bg" id="show" aria-hidden="true"><figure class="sl on" ><img src="img/hero_listrado.jpg" alt="Retrato corporativo de mulher de blazer listrado" fetchpriority="high"></figure><figure class="sl" ><img src="img/hero_celular.jpg" alt="Retrato corporativo de mulher sentada com celular" loading="lazy"></figure><figure class="sl" ><img src="img/hero_relogio.jpg" alt="Retrato corporativo de homem de terno com relógio" loading="lazy"></figure><figure class="sl" ><img src="img/hero_rosa.jpg" alt="Retrato corporativo de mulher de blazer rosa" loading="lazy"></figure><figure class="sl" ><img src="img/hero_caneta.jpg" alt="Retrato corporativo de mulher com caneta" loading="lazy"></figure></div>
   <div class="wrap"><div class="box">
     <h1 class="rv">Fotógrafo profissional e corporativo no Rio de Janeiro</h1>
     <p class="lead rv">Retratos profissionais e documentação fotográfica de eventos de negócios. Imagens pensadas para empresários, palestrantes e profissionais que querem uma imagem à altura do nível que já alcançaram.</p>
@@ -381,10 +383,6 @@ if(n==='reload'||(n==='navigate'&&!int)){document.documentElement.classList.add(
   <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
   <button class="nx" id="lbn" aria-label="Próxima">→</button>
 </div>
-<script>
-/* só celular: ordem das fotos do topo (desktop não muda) */
-(function(){if(!(window.matchMedia&&matchMedia('(max-width:768px)').matches))return;var h=document.getElementById('show');if(!h)return;var o=['jessica','matheus','wallace','joao','lenita'],f=[].slice.call(h.querySelectorAll('.sl'));f.forEach(function(x){x.classList.remove('on')});o.forEach(function(k){f.forEach(function(x){if(x.querySelector('img').getAttribute('src').indexOf('hero_'+k)>-1)h.appendChild(x)})});var n=h.querySelector('.sl');n.classList.add('on');var i=n.querySelector('img');i.loading='eager';i.setAttribute('fetchpriority','high')})();
-</script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
