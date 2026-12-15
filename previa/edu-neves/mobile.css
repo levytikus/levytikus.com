@@ -117,4 +117,9 @@ body{font-size:14.5px;line-height:1.5}
 .mk.on{background-size:100% 100%;color:#141414!important}
 .mk.on svg,.mk.on a{color:#141414!important}
 @media(prefers-reduced-motion:reduce){.mk{transition:none}}
+
+/* blog: post em destaque com o mesmo padrao dos demais */
+.fim h2{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:11px 0 8px}
+.fim p.rs{font-size:15px;line-height:1.6;margin-bottom:20px}
+.fim .fl{gap:11px}
 }
