@@ -52,8 +52,15 @@ body{font-size:14.5px;line-height:1.5}
 .port{margin-top:36px}
 .port .hd{gap:10px}
 .port .hd p{font-size:13px}
-.port .tiles{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:5px;margin-top:16px}
-.port .tiles .tile{flex:none}
+.port .tiles{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0!important;margin-top:22px;padding-bottom:10px}
+.port .tiles .tile{flex:none!important;width:40%;aspect-ratio:3/4;margin-left:-10%;border-radius:4px;box-shadow:0 18px 30px -8px rgba(0,0,0,.75),0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transition:opacity .7s ease,transform .7s ease,box-shadow .3s ease}
+.port .tiles .tile:nth-child(1),.port .tiles .tile:nth-child(4){margin-left:0}
+.port .tiles .tile:nth-child(1){rotate:-2deg;z-index:2}
+.port .tiles .tile:nth-child(2){rotate:1.2deg;z-index:3;margin-top:16px}
+.port .tiles .tile:nth-child(3){rotate:-1.2deg;z-index:2}
+.port .tiles .tile:nth-child(4){rotate:1.6deg;z-index:4;margin-top:-18px}
+.port .tiles .tile:nth-child(5){rotate:-1.4deg;z-index:5;margin-top:-4px}
+.port .tiles .tile:active{box-shadow:0 8px 16px -6px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
 .tile span{left:8px;bottom:7px;font-size:11px}
 
 /* eventos */
