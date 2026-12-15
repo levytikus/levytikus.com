@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Edu Neves Fotografia</title>
+<meta name="claude:search" content="Landing page do fotógrafo Edu Neves (Barra da Tijuca, Rio de Janeiro) no modelo de site comercial de fotógrafo corporativo: hero com foto em tela cheia, números reais (5,0 no Google, 102 avaliações), serviços, eventos, depoimentos, trabalhos, sobre o Edu, perguntas frequentes e orçamento por WhatsApp.">
+<meta name="description" content="Artigos do fotógrafo Edu Neves sobre imagem profissional, autoimagem, posicionamento e fotografia de eventos empresariais no Rio de Janeiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161616;--sf:#131313;--sf2:#1a1a1a;--ink:#ffffff;--mute:#a2a2a2;--line:#2b2b2b;--line2:#4a4a4a;--acc:#ffffff;--acc2:#e6e6e6;--head:"Space Grotesk",system-ui,sans-serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:32px}
+h1,h2,h3{font-family:var(--head);font-weight:600}
+.h2{font-size:32px;line-height:1.2;letter-spacing:-.02em}
+.h2l{font-size:36px;line-height:1.11;letter-spacing:-.02em}
+.h2xl{font-size:48px;line-height:1;letter-spacing:-.02em}
+.ey{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#a2a2a2;margin-bottom:12px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;font-size:14px;font-weight:500;line-height:20px;background:var(--acc);color:#0b0b0b;border:0;transition:background .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--acc2)}
+.btn.gh{background:#2b2b2b;color:var(--ink);border:1px solid #2b2b2b}
+.btn.gh:hover{background:#3a3a3a;border-color:#3a3a3a}
+.btn.sm{height:36px;padding:0 16px}
+.ar{width:14px;height:14px;flex:none}
+.tl{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line2);padding-bottom:2px;transition:color .2s}
+.tl:hover{color:var(--ink)}
+.sec{padding:96px 0}
+.bt{border-top:1px solid var(--line)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:768px){.wrap{padding-inline:20px}.sec{padding:56px 0}.h2{font-size:26px}.h2l{font-size:28px}.h2xl{font-size:34px;line-height:1.05}}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
+.top .lg img{height:34px;width:auto}
+.top nav{display:flex;align-items:center;gap:4px}
+.top nav a:not(.btn){font-size:14px;color:var(--mute);padding:8px 12px;transition:color .2s}
+.top nav a:not(.btn):hover{color:var(--ink)}
+.top nav .btn{margin-left:16px}
+@media(max-width:900px){.top .wrap{height:64px}.top .lg img{height:26px}.top nav a:not(.btn){display:none}.top nav .btn{margin-left:0}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;border-bottom:1px solid var(--line);overflow:hidden;min-height:calc(100svh - 80px);display:flex;align-items:center}.hero>.wrap{flex:1}
+.hero .bg{position:absolute;inset:0 0 0 30%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}@media(max-width:768px){.hero .bg{inset:0;-webkit-mask-image:none;mask-image:none}}
+
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,22,22,.9) 0%,rgba(22,22,22,.72) 38%,rgba(22,22,22,.15) 72%,rgba(22,22,22,0) 100%),linear-gradient(0deg,rgba(22,22,22,.7) 0%,rgba(22,22,22,0) 30%)}
+.hero .box{max-width:660px;padding:120px 0 140px}
+.sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04);transition:transform 7s ease-out}
+.sl.on img{transform:scale(1)}
+.sl figcaption{display:none}
+
+.hero h1{font-size:48px;line-height:1.1;letter-spacing:-.02em;margin-bottom:24px}
+.hero .lead{font-size:17px;line-height:1.6;color:#c8c8c8;margin-bottom:40px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.hs{display:grid;grid-template-columns:repeat(3,max-content);column-gap:72px;gap:16px;margin-top:56px}
+.hs b{display:block;font-family:var(--head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.hs span{font-size:12px;color:var(--mute)}
+@media(max-width:768px){.hero .box{padding:64px 0 72px}.hero h1{font-size:32px}.hero .lead{font-size:16px}.hero .bg img{object-position:78% 30%}.hero::before{background:linear-gradient(0deg,rgba(22,22,22,.95) 0%,rgba(22,22,22,.82) 60%,rgba(22,22,22,.6) 100%)}.hs b{font-size:24px}.hs{grid-template-columns:repeat(2,max-content)!important;column-gap:40px!important;row-gap:22px}.hs .gg{grid-column:1 / -1}.hs{margin-top:44px}.acts .btn{flex:1 1 auto}}
+
+.gg{display:block;transition:opacity .2s}
+.gg b{display:inline-flex!important;align-items:center;gap:10px}
+.gg .st{display:inline-flex!important;color:#d6b36a!important;margin:0!important;font-size:0}
+.gg .st svg{width:15px;height:15px}
+.gg>span{display:block}
+.nums .gg>span{margin-top:10px}
+.nums .gg .st svg{width:20px;height:20px}
+.gg span{transition:color .2s}
+.gg:hover span{color:var(--acc)}
+.tile .ti{position:absolute;z-index:3;left:0;bottom:0;max-width:92%;background:#1a1a1a;padding:14px 18px 15px;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;text-align:left}
+.ti small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d0d0d0}
+.ti b{display:block;font-family:var(--head);font-weight:500;font-size:16px;line-height:1.25;color:#fff;margin-top:5px}
+.ti em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
+@media(hover:hover){.tile:hover .ti,.tile:focus-visible .ti{opacity:1;transform:none}.tile:hover img{filter:brightness(.92)}}
+.tile::after{display:none}
+.inc{margin-top:12px}
+.inc summary{list-style:none;cursor:pointer;font-size:13px;color:#fff;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.inc summary::-webkit-details-marker{display:none}
+.inc summary::after{content:"+";font-size:15px;line-height:1;transition:transform .2s}
+.inc[open] summary::after{transform:rotate(45deg)}
+.inc ul{list-style:none;margin-top:10px}
+.inc li{font-size:13.5px;color:#cfcfcf;padding:5px 0;border-top:1px solid var(--line)}
+.inc li.vc{color:var(--mute);font-size:12.5px}
+.how{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;margin-top:40px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how .ey{margin:3px 0 0}
+.how ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.how b{display:block;font-family:var(--head);font-weight:500;font-size:15px;margin-bottom:4px}
+.how li span{font-size:13.5px;color:var(--mute);line-height:1.55;display:block}
+.ag{align-items:flex-start}
+.agf{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:620px;flex:1 1 520px}
+.fld{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center}
+.fld>span{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:transparent;border:1px solid var(--line2);color:#d6d6d6;font-size:13px;height:32px;padding:0 12px;cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:#8a8a8a;color:#fff}
+.chips button.on{background:#fff;border-color:#fff;color:#111}
+.chips button:disabled{opacity:.3;cursor:not-allowed}
+.agf .btn{align-self:flex-start;margin-left:82px;height:44px}
+@media(max-width:900px){.how{grid-template-columns:1fr;gap:12px}.how ol{grid-template-columns:1fr 1fr;gap:18px 20px}.fld{grid-template-columns:1fr;gap:6px}.agf .btn{margin-left:0}}
+/* serviços */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.sv{padding:28px 28px 8px 0}
+.sv+.sv{padding-left:28px;border-left:1px solid var(--line)}
+.sv i{display:block;font-style:normal;font-family:var(--head);font-size:13px;color:var(--mute);margin-bottom:18px}
+.sv h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.sv p{color:var(--mute);font-size:15px;line-height:1.6}
+.port{margin-top:64px}
+.port .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.port .hd p{color:var(--mute);font-size:15px}
+.port .tiles{grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.sep{color:var(--line2)}
+.ctaf{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:64px 0;border-bottom:1px solid var(--line)}
+.ctaf p{color:var(--mute);margin-top:8px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}.sv,.sv+.sv{padding:22px 16px 18px 0;border-left:0}.sv:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}.sv:nth-child(n+3){border-top:1px solid var(--line)}.port .tiles{grid-template-columns:repeat(3,1fr);gap:8px}.port .tiles .tile:nth-child(n+4){display:none}.port{margin-top:48px}.ctaf{padding:48px 0}}
+@media(max-width:480px){.svc{grid-template-columns:1fr}.sv,.sv+.sv,.sv:nth-child(even){padding:20px 0;border-left:0;border-top:1px solid var(--line)}.sv:first-child{border-top:0}}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);transition:border-color .25s}
+.card:hover{border-color:#5a5a5a}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--sf2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0 !important;transition:transform .7s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.card .tx{padding:24px 24px 28px}
+.card h3{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--mute);line-height:1.6}
+@media(max-width:768px){.cards{grid-template-columns:1fr;gap:16px;margin-top:28px}.card .tx{padding:20px}}
+
+/* bloco centralizado */
+.cen{text-align:center}
+.cen .box{max-width:700px;margin-inline:auto}
+.cen p{color:var(--mute);font-size:17px;line-height:1.6;margin-top:20px}
+.cen .acts{justify-content:center;margin-top:36px}
+.cen .tl{margin-top:20px}
+
+/* eventos */
+.evb{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;background:var(--sf);border:1px solid var(--line);padding:48px}
+.evb .lead{color:var(--mute);line-height:1.65;margin:0 0 24px;max-width:560px}
+.evb dl div{margin-bottom:18px}
+.evb dt{font-weight:600;margin-bottom:4px}
+.evb dd{color:var(--mute);font-size:15px;line-height:1.55}
+.evb .btn{margin-top:12px}
+.evb figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:900px){.evb{grid-template-columns:1fr;padding:24px;gap:28px}.evb figure{order:-1}}
+
+/* experiência */
+.exp p.sub{color:var(--mute);font-size:17px;line-height:1.6;max-width:640px;margin:20px auto 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.nums b{display:block;font-family:var(--head);font-weight:500;font-size:48px;line-height:1;letter-spacing:-.02em}
+.nums span{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+@media(max-width:768px){.nums{grid-template-columns:1fr;gap:32px 16px;margin-top:40px}.nums b{font-size:38px}}
+
+/* depoimentos */
+.dep{background:var(--sf);border-top:1px solid var(--line)}
+.dep .wrap{padding-top:80px;padding-bottom:80px}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
+.rate a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.rate a:hover{text-decoration:underline}
+.st{display:inline-flex;gap:2px;color:#d6b36a}
+.st svg{width:14px;height:14px;fill:currentColor}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.q{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);padding:24px}
+.q blockquote{margin:0 0 28px;color:#dcdcdc;line-height:1.6;font-size:15.5px}
+.q .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.q .av{width:36px;height:36px;border-radius:50%;background:#2b2b2b;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.q .who b{display:block;font-size:14px;font-weight:600}
+.q .who small{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:900px){.qs{grid-template-columns:1fr}.dep .wrap{padding-top:56px;padding-bottom:56px}}
+
+/* retratos linha */
+.rl{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
+.rl img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.rl h3{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
+.rl p{color:var(--mute);line-height:1.6;max-width:640px}
+.loc{display:flex;gap:12px;background:var(--sf);border:1px solid var(--line);padding:16px 18px;margin:24px 0;max-width:640px}
+.loc svg{width:18px;height:18px;flex:none;color:var(--acc);margin-top:2px}
+.loc b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.loc span{font-size:14px;color:var(--mute);line-height:1.55}
+@media(max-width:768px){.rl{grid-template-columns:1fr;gap:24px}.rl img{max-width:260px}}
+
+/* trabalhos */
+.wk .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.wk .hd p{color:var(--mute);margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.tile{all:unset;position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:var(--sf);cursor:zoom-in}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0 !important;transition:transform .7s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 22%)}
+.tile span{position:absolute;z-index:2;left:20px;bottom:18px;font-size:15px;font-weight:500;color:#fff}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.tile span{left:12px;bottom:10px;font-size:13.5px}}
+
+/* quem */
+.who2{}
+.who2 .g{display:grid;grid-template-columns:340px 1fr;gap:72px;align-items:center}
+.who2 figure{position:relative}
+.who2 figure img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.who2 figure::after{content:"";position:absolute;right:-1px;bottom:-1px;width:56px;height:56px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc)}
+.who2 h2{margin-bottom:24px}
+.who2 p{color:var(--mute);line-height:1.7;margin-bottom:16px;max-width:600px}
+.who2 p strong{color:var(--ink);font-weight:500}
+.who2 .acts{align-items:center;margin-top:28px;gap:22px}
+.who2 .lk{font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.who2 .lk:hover{text-decoration:underline}
+@media(max-width:900px){.who2 .g{grid-template-columns:1fr;gap:32px}.who2 figure{max-width:420px}}
+
+/* faq */
+.faq .box{max-width:832px;margin-inline:auto}
+.faq h2{margin-bottom:32px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1;flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);line-height:1.65;padding:0 32px 22px 0}
+
+/* cta */
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding-top:72px;padding-bottom:72px}
+.cta p{color:var(--mute);margin-top:10px}
+
+/* footer */
+footer{background:var(--sf);border-top:1px solid var(--line)}
+.igs{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.igs .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.igs .hd p{color:var(--mute);font-size:14px;margin-top:8px}
+.igs .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px}
+.igs .grid a{aspect-ratio:4/5;overflow:hidden;background:var(--sf2)}
+.igs .grid img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s,opacity .3s}
+.igs .grid a:hover img{transform:scale(1.05);opacity:.85}
+.fcol{display:grid;grid-template-columns:1.6fr 1.2fr 1fr 1.3fr;gap:40px;padding:56px 0}
+.fcol .lg img{height:34px;width:auto;margin-bottom:18px}
+.fcol p{color:var(--mute);font-size:14px;line-height:1.65}
+.fcol h4{font-size:14px;font-weight:600;margin-bottom:14px}
+.fcol ul{list-style:none}
+.fcol li{margin-bottom:9px;font-size:14px;color:var(--mute)}
+.fcol li a:hover{color:var(--ink)}
+.fcol .btn{margin-top:14px;height:44px;font-size:13.5px}
+.fb{border-top:1px solid var(--line);padding:22px 0 96px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.igs .grid{grid-template-columns:repeat(3,1fr);gap:8px}.fcol{grid-template-columns:1fr 1fr;gap:32px}.fcol>div:first-child,.fcol>div:last-child{grid-column:1 / -1}}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#25d366;color:#0b0b0b;font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:background .2s}
+.wa:hover{background:#1fbf5b}
+.wa svg{width:20px;height:20px;fill:#0b0b0b}
+
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(10,10,10,.96);padding:5vh 4vw}
+.lb.open{display:flex}
+.lb figure{display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.lb img{max-width:min(92vw,1100px);max-height:80svh;width:auto;height:auto;object-fit:contain}
+.lb figcaption{font-size:13px;color:var(--mute);text-align:center}
+.lb button{position:absolute;background:var(--sf);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer}
+.lb button:hover{border-color:var(--acc);color:var(--acc)}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.lb .pv,.lb .nx{top:auto;bottom:18px;transform:none}.lb .pv{left:calc(50% - 52px)}.lb .nx{right:calc(50% - 52px)}.lb img{max-height:70svh}}
+.mt{display:none;background:none;border:1px solid var(--line2);width:40px;height:36px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px;margin-left:auto}
+.mt span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .25s}
+.mt[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.mt[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+@media(max-width:900px){.mt{display:flex}.top nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;display:none}.top nav.open{display:flex}.top nav a:not(.btn){display:block!important;padding:13px 0;font-size:15px;color:#d6d6d6;border-top:1px solid var(--line)}.top nav a:not(.btn):first-child{border-top:0}.top nav .btn{margin:12px 0 0!important;height:40px;align-self:flex-start}.top .wrap{position:relative}}
+.vw[hidden]{display:none}
+.pg{padding-block:72px 96px}
+.pg h1.bh{font-size:48px;line-height:1;letter-spacing:-.02em}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.cab p{color:var(--mute);font-size:14px;max-width:360px}
+.dt{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#a2a2a2}
+.fim{margin-bottom:0}
+.fim a{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.mold{aspect-ratio:16/9;background:var(--sf2);overflow:hidden}
+.mold img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s}
+a:hover>.mold img,a:hover .mold img{transform:scale(1.03)}
+.fim h2{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 16px}
+.fim p.rs{color:var(--mute);font-size:16px;line-height:1.6;margin-bottom:28px}
+.lst{list-style:none}
+.lst li{border-bottom:1px solid var(--line)}
+.lst a{display:grid;grid-template-columns:190px 1fr 232px;gap:40px;align-items:center;padding:32px 0}
+.lst h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;margin-bottom:8px}
+.lst .rs{color:var(--mute);font-size:15px;line-height:1.6}
+.lst a:hover h2{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:6px;text-decoration-thickness:1px}
+.pst{max-width:760px;margin-inline:auto}
+.vol{display:inline-flex;margin-bottom:40px}
+.pst h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:14px 0 36px;overflow-wrap:break-word;hyphens:none}
+.pst .cv{aspect-ratio:16/9;background:var(--sf2);margin:0 0 48px;overflow:hidden}
+.pst .cv img{width:100%;height:100%;object-fit:cover}
+.corpo p{font-size:18px;line-height:1.75;color:#e6e6e6;margin-bottom:1.4em;overflow-wrap:break-word}
+.corpo p.dialogo{border-left:1px solid var(--line2);padding-left:20px;color:#fff}
+.pcta{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pcta a{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-family:var(--head);font-weight:500;font-size:22px;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.pcta a:hover{color:var(--acc2)}
+.pcta .ar{width:22px;height:22px;transition:transform .25s}
+.pcta a:hover .ar{transform:translateX(4px)}
+.viz{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.viz a{display:block;padding-top:16px;border-top:1px solid var(--line2)}
+.viz a.d{text-align:right}
+.viz .t{display:block;margin-top:8px;font-family:var(--head);font-weight:500;font-size:17px;line-height:1.3;color:#fff}
+.viz a:hover .t{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .pg{padding-block:48px 64px}.pg h1.bh{font-size:34px}
+ .cab{margin-bottom:32px;flex-direction:column;align-items:flex-start;gap:12px}
+ .fim a{grid-template-columns:1fr;gap:24px;padding-bottom:40px}
+ .fim h2{font-size:28px}
+ .lst a{grid-template-columns:1fr;gap:14px;padding:28px 0}
+ .lst .mold{order:-1}
+ .lst h2{font-size:22px}
+ .pst h1{font-size:30px;margin-bottom:28px}
+ .corpo p{font-size:17px}
+ .pcta a{font-size:19px;padding:24px 0}
+ .viz{grid-template-columns:1fr;gap:24px}.viz a.d{text-align:left}
+ .fb span{max-width:100%}
+}
+</style>
+<style>
+.top nav a[aria-current]{color:#fff}
+.ph1{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.ph1 h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;max-width:760px}
+.ph1 p{color:var(--mute);font-size:17px;max-width:640px;margin-top:16px;line-height:1.6}
+.sess{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ss{display:grid;grid-template-columns:150px 1fr;gap:22px;background:var(--sf);border:1px solid var(--line);padding:18px}
+.ss img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0}
+.ss h3{font-size:20px;letter-spacing:-.02em;margin:2px 0 8px}
+.ss p{color:var(--mute);font-size:15px;line-height:1.6}
+.ss ul{list-style:none;margin-top:12px}
+.ss li{font-size:13.5px;color:#cfcfcf;padding:6px 0;border-top:1px solid var(--line)}
+.ss .vc{color:var(--mute);font-size:12.5px}
+.prep{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.prep ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.prep li{padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:#d6d6d6;line-height:1.55}
+.prep li b{display:block;color:#fff;font-weight:500;margin-bottom:2px}
+.clients{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.clients .tile em{font-style:normal}
+.tile .cnt{position:absolute;z-index:3;right:10px;top:10px;left:auto;bottom:auto;font-size:11.5px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px}
+.ab{display:grid;grid-template-columns:380px 1fr;gap:72px;align-items:start}
+.ab img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.ab p{color:#cfcfcf;font-size:17px;line-height:1.75;margin-bottom:18px;max-width:640px}
+.ab p strong{color:#fff;font-weight:500}
+.nums2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.nums2 b{display:block;font-family:var(--head);font-weight:500;font-size:34px;line-height:1}
+.nums2 span{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.ct{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}
+.ct .ag{display:block;padding:0;border:0}
+.ct .agf{max-width:none}
+.ct dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.ct dt{font-size:12.5px;color:var(--mute);padding-top:2px}
+.ct dd{overflow-wrap:anywhere}
+.ct dd a:hover{text-decoration:underline}
+.lead2{color:var(--mute);margin:8px 0 24px}
+@media(max-width:900px){.ph1{padding:44px 0 28px}.ph1 h1{font-size:32px}.sess{grid-template-columns:1fr}.ss{grid-template-columns:110px 1fr;gap:16px;padding:14px}.prep{grid-template-columns:1fr;gap:20px}.prep ul{grid-template-columns:1fr}.clients{grid-template-columns:repeat(2,1fr);gap:8px}.ab{grid-template-columns:1fr;gap:28px}.ab img{max-width:360px}.nums2{grid-template-columns:1fr 1fr;gap:24px 16px}.ct{grid-template-columns:1fr;gap:40px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Edu Neves Fotografia">
+<meta property="og:title" content="Blog | Edu Neves Fotografia">
+<meta property="og:description" content="Artigos do fotógrafo Edu Neves sobre imagem profissional, autoimagem, posicionamento e fotografia de eventos empresariais no Rio de Janeiro.">
+<meta property="og:url" content="https://levytikus.com/previa/edu-neves/blog.html">
+<meta property="og:image" content="https://levytikus.com/previa/edu-neves/img/compartilhar.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Edu Neves Fotografia, o texto Retratos profissionais e eventos de negócios, nota 5,0 no Google e a foto do Edu">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="lg" href="index.html" aria-label="Edu Neves Fotografia, início"><img src="img/logo-branco.png" alt="Edu Neves Fotografia" width="346" height="74"></a>
+  <button class="mt" id="mt" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span><span></span></button><nav aria-label="Principal" id="mnav"><a href="index.html">Início</a><a href="sessoes.html">Sessões</a><a href="trabalhos.html">Trabalhos</a><a href="blog.html" aria-current="page">Blog</a><a href="contato.html">Contato</a><a class="btn sm" href="contato.html#agendar">Agendar</a></nav>
+</div></header>
+<main id="topo"><section class="vw" data-v="blog" data-title="Blog | Edu Neves Fotografia" data-meta="Artigos do fotógrafo Edu Neves sobre imagem profissional, autoimagem, posicionamento e fotografia de eventos empresariais no Rio de Janeiro."><div class="wrap pg"><div class="cab"><div><h1 class="bh">Blog</h1></div></div><article class="fim"><a href="#fotografia-eventos-empresariais-bastidores"><div class="mold"><img src="img/capa-eventos.jpg" alt="Plateia assistindo a uma palestra em um evento corporativo" width="1600" height="900" decoding="async"></div><div><time class="dt" datetime="2026-11-17">17 de novembro de 2026</time><h2>Por trás da câmera: o que acontece antes do clique em um evento empresarial</h2><p class="rs">Quem vê a foto pronta não imagina quantas decisões acontecem antes do clique. Veja como funciona a documentação fotográfica de um evento empresarial por dentro.</p><span class="btn gh">Ler post <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div></a></article><ol class="lst"><li><a href="#dizer-nao-posicionamento-profissional"><time class="dt" datetime="2026-10-08">8 de outubro de 2026</time><div><h2>Eu disse não: por que recusar um trabalho também é posicionamento</h2><p class="rs">Recusar uma proposta que não combina com o seu propósito não é falta de consideração. É posicionamento. Entenda por que dizer não protege a sua imagem profissional.</p></div><div class="mold"><img src="img/capa-dizer-nao.jpg" alt="Pessoa estendendo a mão aberta em sinal de recusa" width="1600" height="900" decoding="async"></div></a></li><li><a href="#constancia-habitos-autoimagem"><time class="dt" datetime="2026-08-01">1º de agosto de 2026</time><div><h2>Só mais um dia: constância, hábitos e a construção da autoimagem</h2><p class="rs">A vida não melhora por acaso. Ela melhora quando você muda, um dia de cada vez. Entenda como constância e hábitos constroem também a sua autoimagem.</p></div><div class="mold"><img src="img/capa-constancia.jpg" alt="Silhueta de uma mulher correndo em uma trilha ao pôr do sol" width="1600" height="900" decoding="async"></div></a></li><li><a href="#autoimagem-duas-formas-de-se-ver"><time class="dt" datetime="2026-07-25">25 de julho de 2026</time><div><h2>As duas formas de te ver: o olhar dos outros e o seu olhar sobre você</h2><p class="rs">Você é visto de dois ângulos: pelo olhar dos outros e pela forma como se enxerga. Descubra qual dos dois está travando a sua imagem e os seus resultados.</p></div><div class="mold"><img src="img/capa-duas-formas.jpg" alt="Mulher observando o próprio rosto em um espelho redondo" width="1600" height="900" decoding="async"></div></a></li><li><a href="#dois-angulos-autoimagem-resultados"><time class="dt" datetime="2026-07-11">11 de julho de 2026</time><div><h2>Só dois ângulos: o que está travando os seus resultados pode ser a sua autoimagem</h2><p class="rs">Você está sendo visto por dois ângulos. Se você se enxerga pequeno, seus resultados serão pequenos. Entenda como a autoimagem define até onde você avança.</p></div><div class="mold"><img src="img/capa-dois-angulos.jpg" alt="Homem de óculos olhando pela janela, com o próprio reflexo no vidro" width="1600" height="900" decoding="async"></div></a></li><li><a href="#novos-habitos-nova-autoimagem"><time class="dt" datetime="2026-07-04">4 de julho de 2026</time><div><h2>Tá esperando o quê? Planos, hábitos novos e uma nova autoimagem</h2><p class="rs">Todo grande resultado exige novos hábitos, e novos hábitos exigem uma nova autoimagem. Você não sustenta uma vida maior se enxergando do mesmo jeito.</p></div><div class="mold"><img src="img/capa-novos-habitos.jpg" alt="Mão escrevendo uma lista de metas em um caderno" width="1600" height="900" decoding="async"></div></a></li><li><a href="#como-receber-feedback-crescimento"><time class="dt" datetime="2026-02-09">9 de fevereiro de 2026</time><div><h2>Feedback recebido, crescimento acelerado: como ouvir crítica sem se fechar</h2><p class="rs">Saber receber feedback é um superpoder escondido. Veja o que aconteceu quando uma fotógrafa de alto nível apontou pontos de melhoria no meu trabalho.</p></div><div class="mold"><img src="img/capa-feedback.jpg" alt="Fotógrafa e cliente revisando fotos juntos em um notebook no estúdio" width="1600" height="900" decoding="async"></div></a></li><li><a href="#problemas-ajustar-foco-fotografia-vida"><time class="dt" datetime="2026-02-05">5 de fevereiro de 2026</time><div><h2>O lado oculto do seu problema: ajustar o foco, limpar a lente, trocar o olhar</h2><p class="rs">Problemas não são inimigos, são mestres disfarçados. Na fotografia e na vida, às vezes basta limpar a lente, ajustar o foco ou trocar o olhar.</p></div><div class="mold"><img src="img/capa-foco.jpg" alt="Close de uma lente de câmera antiga" width="1600" height="900" decoding="async"></div></a></li></ol></div></section><article class="vw" data-v="fotografia-eventos-empresariais-bastidores" data-title="Por trás da câmera: o que acontece antes do clique em um evento empresarial | Edu Neves Fotografia" data-meta="Quem vê a foto pronta não imagina quantas decisões acontecem antes do clique. Veja como funciona a documentação fotográfica de um evento empresarial por dentro." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-11-17">17 de novembro de 2026</time></div><h1>Por trás da câmera: o que acontece antes do clique em um evento empresarial</h1><figure class="cv"><img src="img/capa-eventos.jpg" alt="Plateia assistindo a uma palestra em um evento corporativo" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Quem vê a fotografia pronta nem sempre percebe quantas decisões aconteceram antes do clique.</p>
+<p>Na documentação fotográfica de um evento empresarial, não basta registrar quem estava presente. É preciso acompanhar o que acontece, antecipar momentos e construir imagens que ajudem a contar aquela experiência: as falas, as conexões, as reações e a atmosfera do encontro.</p>
+<p>É esse trabalho invisível que separa um registro comum de uma cobertura que valoriza o seu evento. Enquanto a reunião acontece, eu estou lendo a sala: quem está prestes a falar, onde a conversa está ganhando energia, qual gesto vai resumir o clima daquele momento. O clique é só a última parte.</p>
+<p>As fotos de um evento não servem apenas para guardar lembrança. Elas viram prova da autoridade de quem organizou, material para divulgar a próxima edição e conteúdo que continua trabalhando pela sua marca muito depois que as cadeiras foram empilhadas.</p>
+<p>Por isso, quando for contratar a fotografia do seu evento, não pergunte só pelo preço da diária. Pergunte como o fotógrafo enxerga o encontro. A resposta diz muito sobre o que você vai receber.</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Vai realizar um evento empresarial no Rio de Janeiro? Peça um orçamento de documentação fotográfica e garanta imagens à altura do seu encontro.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><span></span><a class="d" href="#dizer-nao-posicionamento-profissional"><span class="dt">Mais antigo</span><span class="t">Eu disse não: por que recusar um trabalho também é posicionamento</span></a></nav></div></div></article><article class="vw" data-v="dizer-nao-posicionamento-profissional" data-title="Eu disse não: por que recusar um trabalho também é posicionamento | Edu Neves Fotografia" data-meta="Recusar uma proposta que não combina com o seu propósito não é falta de consideração. É posicionamento. Entenda por que dizer não protege a sua imagem profissional." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-10-08">8 de outubro de 2026</time></div><h1>Eu disse não: por que recusar um trabalho também é posicionamento</h1><figure class="cv"><img src="img/capa-dizer-nao.jpg" alt="Pessoa estendendo a mão aberta em sinal de recusa" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Eu não quero. Eu não vou.</p>
+<p>Antes que você pense que é birra de criança, deixa eu te explicar.</p>
+<p>Outro dia eu recebi uma proposta de trabalho bem interessante. Era algo de encher os olhos, daqueles trabalhos que muitos fotógrafos teriam topado fazer. A conversa foi mais ou menos assim:</p>
+<p class="dialogo">"Edu, você está livre no sábado?"<br>
+"Estou."<br>
+"Então pode fazer esse trabalho assim, assim, assado?"<br>
+"Posso. Mas não vou."<br>
+"Como assim, não vai?"<br>
+"Não me leve a mal, mas isso não me representa. Não tem nada a ver com o meu propósito, com aquilo em que eu acredito. Respeito a sua opinião, e está tudo certo se outra pessoa quiser fazer no meu lugar. Pode chamar outra pessoa, fique à vontade. Mas a minha resposta é não."</p>
+<p>Isso não foi falta de consideração. Foi alinhamento de propósito.</p>
+<p>Nem toda oportunidade aparentemente boa deve ser abraçada. Você não precisa aproveitar todas as oportunidades que aparecem. O que você precisa é de clareza sobre aquilo que te aproxima e aquilo que te distancia dos seus objetivos.</p>
+<p>Posicionamento, muitas vezes, não é dizer sim para tudo o que você gostaria de dizer sim, nem para todas as oportunidades legais que surgem. Se posicionar, muitas vezes, é dizer não para aquilo que te afasta do seu propósito.</p>
+<p>A sua imagem profissional também se constrói nas escolhas que você recusa. Quem aceita tudo comunica que não tem direção. Quem sabe dizer não comunica que sabe onde quer chegar.</p>
+<p>E você, o que acha sobre esse assunto? Já precisou recusar uma oportunidade boa porque ela não combinava com você?</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Quer uma imagem à altura do profissional que você se tornou? Conheça meu trabalho com retratos estratégicos no Rio de Janeiro e peça seu orçamento.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#fotografia-eventos-empresariais-bastidores"><span class="dt">Mais recente</span><span class="t">Por trás da câmera: o que acontece antes do clique em um evento empresarial</span></a><a class="d" href="#constancia-habitos-autoimagem"><span class="dt">Mais antigo</span><span class="t">Só mais um dia: constância, hábitos e a construção da autoimagem</span></a></nav></div></div></article><article class="vw" data-v="constancia-habitos-autoimagem" data-title="Só mais um dia: constância, hábitos e a construção da autoimagem | Edu Neves Fotografia" data-meta="A vida não melhora por acaso. Ela melhora quando você muda, um dia de cada vez. Entenda como constância e hábitos constroem também a sua autoimagem." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-08-01">1º de agosto de 2026</time></div><h1>Só mais um dia: constância, hábitos e a construção da autoimagem</h1><figure class="cv"><img src="img/capa-constancia.jpg" alt="Silhueta de uma mulher correndo em uma trilha ao pôr do sol" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Só mais um dia?</p>
+<p>A vida não melhora por acaso. Ela melhora quando você muda. E isso vale para os hábitos, para a saúde e para a forma como você se enxerga.</p>
+<p>Constância é isso: repetir escolhas melhores até elas virarem quem você é. Não é um esforço gigante uma vez por mês. É a decisão pequena, repetida, nos dias em que ninguém está olhando e em que seria mais fácil deixar para amanhã.</p>
+<p>A sua autoimagem também se constrói assim: um dia de cada vez, um treino de cada vez. Cada vez que você cumpre o que prometeu para si mesmo, a imagem que você tem de você muda um pouco. E é essa imagem interna que sustenta os próximos passos.</p>
+<p>Que tipo de mudança você tem tentado fazer na sua vida ultimamente?</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Sua imagem externa pode acompanhar a mudança que já começou por dentro. Conheça o retrato estratégico e peça seu orçamento.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#dizer-nao-posicionamento-profissional"><span class="dt">Mais recente</span><span class="t">Eu disse não: por que recusar um trabalho também é posicionamento</span></a><a class="d" href="#autoimagem-duas-formas-de-se-ver"><span class="dt">Mais antigo</span><span class="t">As duas formas de te ver: o olhar dos outros e o seu olhar sobre você</span></a></nav></div></div></article><article class="vw" data-v="autoimagem-duas-formas-de-se-ver" data-title="As duas formas de te ver: o olhar dos outros e o seu olhar sobre você | Edu Neves Fotografia" data-meta="Você é visto de dois ângulos: pelo olhar dos outros e pela forma como se enxerga. Descubra qual dos dois está travando a sua imagem e os seus resultados." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-07-25">25 de julho de 2026</time></div><h1>As duas formas de te ver: o olhar dos outros e o seu olhar sobre você</h1><figure class="cv"><img src="img/capa-duas-formas.jpg" alt="Mulher observando o próprio rosto em um espelho redondo" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Autoimagem é a maneira como você se enxerga. E existem duas formas de você ser visto.</p>
+<p>A primeira é a maneira como os outros te veem. Quando os outros te veem, eles podem tirar conclusões sobre você. Podem te elogiar, podem te julgar, podem falar bem ou mal. Não importa: isso fala mais sobre eles do que sobre você.</p>
+<p>Mas existe uma outra forma, e essa é a que mais importa: a forma como você se enxerga.</p>
+<p>É esse olhar interno que trava mais gente do que se imagina. Muitas vezes, o que está segurando a sua imagem, a sua autoimagem e os seus resultados não é a opinião de fora, mas a forma como você tem se enxergado por dentro.</p>
+<p>Quando você se vê melhor, isso aparece em tudo: na sua postura, na sua confiança para negociar e até na forma como você se posiciona para vender. O olhar dos outros importa, mas é o seu olhar sobre você que define o que você acredita ser possível e a direção que os seus resultados tomam.</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Quer resolver esse problema com a minha ajuda? Um retrato estratégico é um passo concreto para se enxergar do tamanho que você já é. Peça seu orçamento.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#constancia-habitos-autoimagem"><span class="dt">Mais recente</span><span class="t">Só mais um dia: constância, hábitos e a construção da autoimagem</span></a><a class="d" href="#dois-angulos-autoimagem-resultados"><span class="dt">Mais antigo</span><span class="t">Só dois ângulos: o que está travando os seus resultados pode ser a sua autoimagem</span></a></nav></div></div></article><article class="vw" data-v="dois-angulos-autoimagem-resultados" data-title="Só dois ângulos: o que está travando os seus resultados pode ser a sua autoimagem | Edu Neves Fotografia" data-meta="Você está sendo visto por dois ângulos. Se você se enxerga pequeno, seus resultados serão pequenos. Entenda como a autoimagem define até onde você avança." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-07-11">11 de julho de 2026</time></div><h1>Só dois ângulos: o que está travando os seus resultados pode ser a sua autoimagem</h1><figure class="cv"><img src="img/capa-dois-angulos.jpg" alt="Homem de óculos olhando pela janela, com o próprio reflexo no vidro" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Você está sendo visto por dois ângulos.</p>
+<p>O primeiro é o ângulo pelo qual os outros te enxergam. Por esse ângulo, as pessoas vão olhar para você, ter as opiniões delas e até te julgar. Porém, esse não é o ângulo mais importante.</p>
+<p>O ângulo mais importante é aquele pelo qual você se vê.</p>
+<p>Porque muitas vezes você pensa que é o mundo que está te segurando. Que o problema são os seus clientes, o seu marido, a sua esposa, os outros. Mas o grande problema, na verdade, pode ser a forma como você se enxerga.</p>
+<p>A forma como você se vê pode estar travando os seus resultados. Se você se enxerga de uma maneira pequena, os seus resultados serão pequenos. Mas o inverso também é verdade: se você se enxerga de uma forma grande, como alguém capaz, acredite, você pode alcançar aquilo que quiser.</p>
+<p>O olhar dos outros importa, sim. Mas é o seu olhar sobre você que define muito do que você acredita ser possível, do quanto você se permite avançar e da direção que a sua vida toma.</p>
+<p>Se essa reflexão fez sentido para você, compartilhe com aquela pessoa que precisa se enxergar de uma forma diferente.</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Pronto para se ver do seu tamanho real? Agende seu retrato estratégico no Rio de Janeiro.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#autoimagem-duas-formas-de-se-ver"><span class="dt">Mais recente</span><span class="t">As duas formas de te ver: o olhar dos outros e o seu olhar sobre você</span></a><a class="d" href="#novos-habitos-nova-autoimagem"><span class="dt">Mais antigo</span><span class="t">Tá esperando o quê? Planos, hábitos novos e uma nova autoimagem</span></a></nav></div></div></article><article class="vw" data-v="novos-habitos-nova-autoimagem" data-title="Tá esperando o quê? Planos, hábitos novos e uma nova autoimagem | Edu Neves Fotografia" data-meta="Todo grande resultado exige novos hábitos, e novos hábitos exigem uma nova autoimagem. Você não sustenta uma vida maior se enxergando do mesmo jeito." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-07-04">4 de julho de 2026</time></div><h1>Tá esperando o quê? Planos, hábitos novos e uma nova autoimagem</h1><figure class="cv"><img src="img/capa-novos-habitos.jpg" alt="Mão escrevendo uma lista de metas em um caderno" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Olha só: eu sei que você tem planos, que você tem sonhos e que quer realizar muita coisa na sua vida, na sua família e nos seus negócios. Mas deixa eu te contar uma coisa.</p>
+<p>Toda grande realização passa pela etapa dos desafios. E para passar pelos desafios e vencer, você precisa construir hábitos. Novos hábitos. E novos hábitos dependem de uma autoimagem.</p>
+<p>Como está a sua autoimagem hoje? Como está o seu retrato interno?</p>
+<p>Quando você tem uma autoimagem forte, os desafios param de te amedrontar e passam a construir uma nova pessoa: um homem, uma mulher mais forte. Porque você não sustenta uma vida maior se continuar se enxergando do mesmo jeito.</p>
+<p>Você tem muitos planos e muita coisa para conquistar. Mas todo grande resultado exige uma coisa: novos hábitos. E novos hábitos exigem uma nova autoimagem. Quando a imagem interna muda, os desafios deixam de te parar e passam a te construir.</p>
+<p>Se essa reflexão fez sentido para você, compartilhe com quem precisa se enxergar de uma forma diferente para ter melhores resultados.</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Quer marcar essa nova fase com uma imagem à altura? Agende seu retrato estratégico.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#dois-angulos-autoimagem-resultados"><span class="dt">Mais recente</span><span class="t">Só dois ângulos: o que está travando os seus resultados pode ser a sua autoimagem</span></a><a class="d" href="#como-receber-feedback-crescimento"><span class="dt">Mais antigo</span><span class="t">Feedback recebido, crescimento acelerado: como ouvir crítica sem se fechar</span></a></nav></div></div></article><article class="vw" data-v="como-receber-feedback-crescimento" data-title="Feedback recebido, crescimento acelerado: como ouvir crítica sem se fechar | Edu Neves Fotografia" data-meta="Saber receber feedback é um superpoder escondido. Veja o que aconteceu quando uma fotógrafa de alto nível apontou pontos de melhoria no meu trabalho." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-02-09">9 de fevereiro de 2026</time></div><h1>Feedback recebido, crescimento acelerado: como ouvir crítica sem se fechar</h1><figure class="cv"><img src="img/capa-feedback.jpg" alt="Fotógrafa e cliente revisando fotos juntos em um notebook no estúdio" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Você sabe receber um feedback quando alguém aponta algum erro no seu trabalho ou em alguma ação sua? Ou você é daquelas pessoas que se fecham e ficam de bico?</p>
+<p>Tem muita gente assim. Mas essa não é a única forma de agir.</p>
+<p>Na semana passada, eu recebi o feedback de uma cliente. Uma cliente que, por acaso, é fotógrafa. E uma fotógrafa de mão cheia, muito talentosa. Ela me procurou para um serviço e, ao final, falou que ficou tudo muito bom. Porém, apontou alguns pontos de melhoria.</p>
+<p>Eu analisei o que ela me disse e pensei: faz sentido, isso aqui pode melhorar. Na próxima vez, vai ser melhor. Agradeci a ela, porque ela me proporcionou a chance de aprender um pouco mais. A gente pode aprender sempre.</p>
+<p>Saber receber feedback é um superpoder escondido. Quando você entende que feedback não é ataque, é atalho, tudo muda: ou você protege o ego, ou acelera o seu crescimento.</p>
+<p>Então fica o conselho: quando você receber um feedback, seja ele positivo ou não tão positivo assim, tire uma lição do que pode melhorar, agradeça e siga em frente, fazendo sempre o melhor.</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>É com esse cuidado que eu fotografo cada cliente: ouvindo, ajustando e buscando o melhor resultado. Peça seu orçamento de retrato estratégico ou evento empresarial.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#novos-habitos-nova-autoimagem"><span class="dt">Mais recente</span><span class="t">Tá esperando o quê? Planos, hábitos novos e uma nova autoimagem</span></a><a class="d" href="#problemas-ajustar-foco-fotografia-vida"><span class="dt">Mais antigo</span><span class="t">O lado oculto do seu problema: ajustar o foco, limpar a lente, trocar o olhar</span></a></nav></div></div></article><article class="vw" data-v="problemas-ajustar-foco-fotografia-vida" data-title="O lado oculto do seu problema: ajustar o foco, limpar a lente, trocar o olhar | Edu Neves Fotografia" data-meta="Problemas não são inimigos, são mestres disfarçados. Na fotografia e na vida, às vezes basta limpar a lente, ajustar o foco ou trocar o olhar." hidden><div class="wrap pg"><div class="pst"><a class="tl vol" href="#blog">Voltar ao blog</a><div><time class="dt" datetime="2026-02-05">5 de fevereiro de 2026</time></div><h1>O lado oculto do seu problema: ajustar o foco, limpar a lente, trocar o olhar</h1><figure class="cv"><img src="img/capa-foco.jpg" alt="Close de uma lente de câmera antiga" width="1600" height="900" decoding="async"></figure><div class="corpo"><p>Tem problemas na vida que aparecem do nada. Só que, às vezes, eles são verdadeiros professores disfarçados.</p>
+<p>Muitas vezes a gente vê um problema, não sabe o que fazer, e aí reclama, se desespera. Mas na fotografia, por exemplo, muitas vezes a gente quer tirar uma foto e a imagem sai um pouco embaçada. Então temos algumas opções: podemos limpar a nossa lente, podemos ajustar o foco ou, dependendo do resultado que a gente quer, podemos simplesmente trocar a lente e enxergar as coisas de um modo diferente.</p>
+<p>Na vida é igual. O problema nem sempre está na cena. Às vezes está na lente pela qual você está olhando para ela.</p>
+<p>Então, na próxima vez que um problema aparecer na sua vida, não reclame. Respire fundo, agradeça e tire uma lição dele. Problemas não são inimigos: são mestres disfarçados. Na fotografia e na vida, é nos desafios que a gente aprende a ajustar o foco, encontrar a luz e crescer.</p>
+<p>Cada erro ensina. Cada queda fortalece. E cada dificuldade pode revelar uma nova versão de você.</p>
+<p>Qual foi o maior ensinamento que um problema já te trouxe?</p></div><p class="pcta"><a href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Se o seu foco agora é a sua imagem profissional, eu posso te ajudar a enxergar isso com clareza. Peça seu orçamento.</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p><nav class="viz" aria-label="Outros posts"><a href="#como-receber-feedback-crescimento"><span class="dt">Mais recente</span><span class="t">Feedback recebido, crescimento acelerado: como ouvir crítica sem se fechar</span></a><span></span></nav></div></div></article></main>
+<footer id="contato">
+  <div class="wrap">
+    <div class="fcol">
+      <div><a class="lg" href="#topo"><img src="img/logo-branco.png" alt="Edu Neves Fotografia" width="346" height="74"></a><p>Retratos profissionais e documentação fotográfica de eventos de negócios. Fotógrafo profissional desde 2018.</p></div>
+      <div><h4>Estúdio</h4><ul><li>Centro Metropolitano<br>R. Sérgio Buarque de Holanda, 605<br>Barra Olímpica, Rio de Janeiro, RJ</li></ul></div>
+      <div><h4>Horário</h4><ul><li>Segunda a sexta, 9h às 19h</li><li>Sábado, 9h às 13h</li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://api.whatsapp.com/send?phone=5521981646336" target="_blank" rel="noopener">(21) 98164-6336</a></li><li><a href="mailto:eduardonevesfotografia@gmail.com" style="overflow-wrap:anywhere">eduardonevesfotografia@gmail.com</a></li><li><a href="https://www.instagram.com/edunevesfotografia" target="_blank" rel="noopener">@edunevesfotografia</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Edu Neves Fotografia. Barra da Tijuca, Rio de Janeiro.</span><span>Prévia de site por Business 2 Brothers</span></div>
+  </div>
+</footer>
+<a class="wa" href="https://api.whatsapp.com/send?phone=5521981646336&text=Ol%C3%A1%2C%20Edu!%20Vi%20sua%20p%C3%A1gina%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="x" id="lbx" aria-label="Fechar">×</button>
+  <button class="pv" id="lbp" aria-label="Anterior">←</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <button class="nx" id="lbn" aria-label="Próxima">→</button>
+</div>
+<script>
+(function(){document.documentElement.classList.add('js');var els=document.querySelectorAll('.rv');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}})();
+</script>
+<script>(function(){var b=document.getElementById('mt'),n=document.getElementById('mnav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+<script>(function(){var vs=[].slice.call(document.querySelectorAll('.vw')),md=document.querySelector('meta[name=description]');
+function r(){var h=decodeURIComponent(location.hash.slice(1))||'blog',t=vs.filter(function(v){return v.dataset.v===h})[0]||vs[0];
+vs.forEach(function(v){v.hidden=v!==t});document.title=t.dataset.title;md.setAttribute('content',t.dataset.meta);window.scrollTo(0,0)}
+window.addEventListener('hashchange',r);r()})();</script>
+</body>
+</html>
