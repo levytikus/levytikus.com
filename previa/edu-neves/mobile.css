@@ -115,6 +115,6 @@ body{font-size:14.5px;line-height:1.5}
 /* marca-texto prata ao rolar */
 .mk{background:linear-gradient(transparent 10%,#c9cdd3 10%,#c9cdd3 94%,transparent 94%) no-repeat left center;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .14em;margin:0 -.14em;transition:background-size .95s cubic-bezier(.6,.1,.2,1),color .35s ease .25s}
 .mk.on{background-size:100% 100%;color:#141414!important}
-.mk.on svg{color:#141414}
+.mk.on svg,.mk.on a{color:#141414!important}
 @media(prefers-reduced-motion:reduce){.mk{transition:none}}
 }
