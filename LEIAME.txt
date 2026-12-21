@@ -1,0 +1,2 @@
+Imagens do Bastion, o gato do sistema Bastiao (Biblioteca Integrada UFRJ), com a coleira azul.
+Este ramo so guarda esses arquivos; nao faz parte do site levytikus.com e nao deve ser unido ao ramo principal.
