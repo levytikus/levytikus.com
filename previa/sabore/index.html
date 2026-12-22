@@ -95,10 +95,23 @@ body.home .logo-link{visibility:hidden}
 .hero .wrap{display:grid;gap:22px;padding-top:44px;padding-bottom:38px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}
 .hero p{color:var(--mist)}
-.hero-art{display:block;margin:14px auto 0;width:min(78vw,380px)}
+.carousel{margin:14px auto 0;width:min(86vw,400px)}
+.car-view{position:relative;overflow:hidden;border-radius:10px;background:#27342a}
+.car-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.21,1)}
+.car-slide{flex:0 0 100%;margin:0}
+.car-slide img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(249,236,227,.5);background:rgba(39,52,42,.55);color:var(--cream);font-family:var(--serif);font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 4px}
+.car-btn:hover{background:rgba(39,52,42,.85)}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+.car-ui{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.car-dots{display:flex;gap:7px;flex-wrap:wrap}
+.car-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--mist);background:transparent;padding:0;cursor:pointer}
+.car-dot[aria-current="true"]{background:var(--cream);border-color:var(--cream)}
+.car-count{font-size:.8125rem;color:var(--mist);white-space:nowrap}
+.car-cap{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--mist);margin-top:8px}
 @media(min-width:860px){
   .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:72px;padding-bottom:72px;gap:40px}
-  .hero-art{margin:0;width:100%}
+  .carousel{margin:0;width:100%}
 }
 
 /* seções */
@@ -251,7 +264,6 @@ footer .cols p+p{margin-top:.4em}
 
 .dish .pic{width:64px;height:64px;border-radius:50%;object-fit:cover}
 @media (min-width:600px){.dish .pic{width:84px;height:84px}}
-.hero-art{aspect-ratio:1/1;object-fit:cover;border-radius:50%}
 .about-photo{width:100%;aspect-ratio:614/923;object-fit:cover;border-radius:4px}
 </style>
 </head>
@@ -347,8 +359,30 @@ function plateG(i,col){
 }
 function plate(i){return '<img class="pic" src="'+PHOTOS[i%PHOTOS.length]+'" alt="" width="64" height="64" loading="lazy">'}
 function heroArt(){
-  return '<img class="hero-art" src="'+PHOTOS[7]+'" alt="Prato da SaboRe, marmita pronta" width="420" height="420">'
+  var slides=PHOTOS.map(function(src,i){return '<figure class="car-slide"><img src="'+src+'" alt="Marmita da SaboRe, foto '+(i+1)+' de '+PHOTOS.length+'" width="900" height="1200"'+(i?' loading="lazy"':'')+'></figure>'}).join('');
+  var dots=PHOTOS.map(function(_,i){return '<button type="button" class="car-dot" data-car-go="'+i+'" aria-label="Ir para a foto '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'></button>'}).join('');
+  return '<div class="carousel" id="hero-car" data-idx="0"><div class="car-view"><div class="car-track">'+slides+'</div>'+
+  '<button type="button" class="car-btn prev" data-car="-1" aria-label="Foto anterior">&#8249;</button>'+
+  '<button type="button" class="car-btn next" data-car="1" aria-label="Próxima foto">&#8250;</button></div>'+
+  '<p class="car-cap">Marmitas feitas pela Rebeca</p>'+
+  '<div class="car-ui"><div class="car-dots">'+dots+'</div><span class="car-count" aria-live="polite">1 / '+PHOTOS.length+'</span></div></div>'
 }
+function carGo(car,idx){
+  var n=PHOTOS.length,cur=parseInt(car.getAttribute('data-idx')||'0',10);
+  idx=((idx%n)+n)%n;car.setAttribute('data-idx',idx);
+  car.querySelector('.car-track').style.transform='translateX(-'+(idx*100)+'%)';
+  var dots=car.querySelectorAll('.car-dot');for(var i=0;i<dots.length;i++){if(i===idx)dots[i].setAttribute('aria-current','true');else dots[i].removeAttribute('aria-current')}
+  var c=car.querySelector('.car-count');if(c)c.textContent=(idx+1)+' / '+n;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-car],[data-car-go]');if(!b)return;
+  var car=b.closest('.carousel');if(!car)return;
+  var cur=parseInt(car.getAttribute('data-idx')||'0',10);
+  if(b.hasAttribute('data-car-go'))carGo(car,parseInt(b.getAttribute('data-car-go'),10));
+  else carGo(car,cur+parseInt(b.getAttribute('data-car'),10));
+});
+document.addEventListener('touchstart',function(e){var v=e.target.closest&&e.target.closest('.car-view');if(!v)return;v._tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){var v=e.target.closest&&e.target.closest('.car-view');if(!v||v._tx==null)return;var dx=e.changedTouches[0].clientX-v._tx;v._tx=null;if(Math.abs(dx)<42)return;var car=v.closest('.carousel');carGo(car,parseInt(car.getAttribute('data-idx')||'0',10)+(dx<0?1:-1))},{passive:true});
 
 /* ---------- navegação ---------- */
 function curPath(){return '/'+location.hash.replace(/^#\/?/,'')}
