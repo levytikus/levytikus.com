@@ -327,6 +327,42 @@ footer .cols p+p{margin-top:.4em}
 .subline.fit{background:#E9F2E2;color:#1E5B31}
 .subline.normal{background:#F8E9DF;color:#8C4433}
 .menu-note{font-size:.92rem;line-height:1.5;padding:24px 0 44px;color:#5B4A3F}
+
+/* ===== confirmacao e pedido repaginados (22/dez) ===== */
+.conf{padding-top:26px}
+.conf-chip{display:inline-block;background:#F0E4C3;color:#6d5518;padding:8px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.conf h1{margin-top:16px;font-size:clamp(2.2rem,8vw,3.3rem);line-height:1.02}
+.conf-lead{font-size:1.08rem;line-height:1.55;margin-top:10px;max-width:32rem}
+.conf-photo{margin-top:20px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#EFE7DA}
+.conf-photo img{width:100%;height:100%;object-fit:cover}
+.conf-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px}
+.conf-card h2{font-size:1.55rem;margin-bottom:6px}
+.conf-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #EFE9DC;font-size:1.02rem}
+.ci-q{font-weight:700;color:var(--moss);min-width:2.4rem}
+.ci-n{flex:1;font-weight:500;line-height:1.35}
+.tag-l{font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:5px 10px;border-radius:999px;color:#fff;flex:none}
+.tag-l.fit{background:#2F7D46}
+.tag-l.normal{background:#B45E45}
+.conf-rows{margin-top:6px}
+.conf-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #EFE9DC;font-size:1rem}
+.conf-row span{color:#7A6A5E;flex:none}
+.conf-row b{font-weight:600;text-align:right;color:var(--coffee)}
+.conf-total{display:flex;justify-content:space-between;align-items:center;background:var(--moss);color:var(--cream);border-radius:14px;padding:16px 18px;margin-top:16px}
+.conf-total span{font-size:1.05rem}
+.conf-total b{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--cream)}
+.conf-note{margin-top:14px;font-size:.98rem;line-height:1.5}
+.conf-wa{margin-top:10px;font-size:.95rem}
+.items{border-top:0;margin-top:4px}
+.items li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+.items .nm{font-size:1.08rem;font-weight:600;color:var(--coffee)}
+.items .ln{justify-self:start;font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:4px 9px;border-radius:999px;color:#fff;margin-top:4px}
+.items li.fit .ln{background:#2F7D46}
+.items li.normal .ln{background:#B45E45}
+.items li .qty{border-radius:999px}
+.items li.fit .qty{border-color:#2F7D46}
+.items li.fit .qty button,.items li.fit .qty output{color:#1E5B31}
+.items li.normal .qty{border-color:#B45E45}
+.items li.normal .qty button,.items li.normal .qty output{color:#8C4433}
 </style>
 </head>
 <body>
@@ -595,8 +631,8 @@ function summaryHtml(c){
 R['/pedido']=function(){
   var c=calc();
   if(!c.count)return '<div class="wrap flow"><h1>Seu pedido</h1><p style="margin-top:14px">Você ainda não escolheu nenhum sabor.</p><p style="margin-top:20px"><a class="btn" href="#cardapio">Ver o cardápio</a></p></div>';
-  var rows=c.items.map(function(x){return '<li><span class="nm">'+esc(x.d.nome)+'</span><span class="qty" role="group" aria-label="Quantidade de '+esc(x.d.nome)+'" style="grid-row:span 2"><button data-act="dec" data-id="'+x.d.id+'" aria-label="Menos uma">−</button><output>'+x.q+'</output><button data-act="inc" data-id="'+x.d.id+'" aria-label="Mais uma">+</button></span><span class="ln">Linha '+(x.l==='fit'?'fit':'normal')+'</span></li>'}).join('');
-  var hints='';['fit','normal'].forEach(function(l){var L=c.lines[l];if(L.falta)hints+='<p class="subline"><span class="hint">Mais '+L.falta+(L.falta===1?' marmita':' marmitas')+(c.mixed?' no total':' '+ (l==='fit'?'fit':'normais'))+' e cada uma sai a '+brl.format(L.alvo)+'.</span></p>'});
+  var rows=c.items.map(function(x){return '<li class="'+x.l+'"><span class="nm">'+esc(x.d.nome)+'</span><span class="qty" role="group" aria-label="Quantidade de '+esc(x.d.nome)+'" style="grid-row:span 2"><button data-act="dec" data-id="'+x.d.id+'" aria-label="Menos uma">−</button><output>'+x.q+'</output><button data-act="inc" data-id="'+x.d.id+'" aria-label="Mais uma">+</button></span><span class="ln">'+(x.l==='fit'?'FIT':'NORMAL')+'</span></li>'}).join('');
+  var hints='';['fit','normal'].forEach(function(l){var L=c.lines[l];if(L.falta)hints+='<p class=\"subline '+l+'\"><span class="hint">Mais '+L.falta+(L.falta===1?' marmita':' marmitas')+(c.mixed?' no total':' '+ (l==='fit'?'fit':'normais'))+' e cada uma sai a '+brl.format(L.alvo)+'.</span></p>'});
   return '<div class="wrap flow">'+stepHead(1,'Seu pedido')+'<ul class="items">'+rows+'</ul>'+hints+'<div style="margin-top:14px">'+summaryHtml(c)+'</div><div class="actions"><a class="btn" href="#pedido-dados">Continuar</a><a class="link" href="#cardapio">Mudar sabores</a></div></div>';
 };
 function fieldErr(id,msg){return '<div class="err" id="e-'+id+'" role="alert">'+(msg||'')+'</div>'}
@@ -633,20 +669,29 @@ R['/pedido-pagamento']=function(){
    '<p class="small">Simulação: nenhum pagamento é feito e ninguém é avisado.</p>'+
    '<div class="actions" style="margin-top:2px"><button class="btn" type="submit"'+(bad?' disabled aria-disabled="true"':'')+'>Finalizar pedido simulado</button><a class="link" href="#pedido-recebimento">Voltar</a></div></form></div>';
 };
+function confRow(k,v){return '<div class="conf-row"><span>'+k+'</span><b>'+v+'</b></div>'}
 R['/confirmacao']=function(){
   var p=S.ped;if(!p)return R['/cardapio']();
-  var rows=p.items.map(function(x){return '<div class="sumrow"><span>'+x.q+' × '+esc(x.nome)+' <span class="small">('+(x.l==='fit'?'fit':'normal')+')</span></span></div>'}).join('');
+  var items=p.items.map(function(x){return '<div class="conf-item"><span class="ci-q">'+x.q+' ×</span><span class="ci-n">'+esc(x.nome)+'</span><span class="tag-l '+x.l+'">'+(x.l==='fit'?'FIT':'NORMAL')+'</span></div>'}).join('');
   var pagNome={pix:'Pix',credito:'Cartão de crédito, link on-line',vr:'Vale-refeição (VR), na retirada',va:'Vale-alimentação (VA), na retirada'}[p.pag];
-  return '<div class="wrap flow"><h1>Pedido simulado, tudo certo</h1><p class="lead" style="margin-top:14px">'+esc(p.nome.split(' ')[0]||'Oi')+', se isto fosse a loja real, a Rebeca já teria recebido seu pedido. Aqui nada foi enviado, pago ou salvo.</p>'+
-   '<div style="margin-top:22px;max-width:34rem"><div class="sumrow"><span>Pedido de teste</span><b>sem número, é simulação</b></div>'+rows+
-   '<div class="sumrow"><span>Retirada</span><b>'+(p.rec==='pessoal'?'Pessoal':'Moto Uber, você solicita')+'</b></div>'+
-   (p.quem?'<div class="sumrow"><span>Quem retira</span><b>'+esc(p.quem)+'</b></div>':'')+
-   '<div class="sumrow"><span>Quando</span><b>'+esc(p.data)+'</b></div>'+
-   '<div class="sumrow"><span>Onde</span><b>'+ADDR+'</b></div>'+
-   '<div class="sumrow"><span>Pagamento</span><b>'+pagNome+'</b></div>'+
-   '<div class="sumrow total"><span>Total</span><b>'+brl.format(p.total)+'</b></div></div>'+
-   '<p class="small" style="margin-top:14px">'+(p.rec==='uber'?'A SaboRe não faz entrega: a moto é por sua conta, e o pedido sai pago antes. ':'')+'Dúvidas: WhatsApp comercial '+waLink()+'</p>'+
-   '<div class="actions"><a class="btn" href="#" data-act="reset">Voltar ao início</a><a class="link" href="#cardapio" data-act="reset">Fazer outro pedido de teste</a></div></div>';
+  var nm=(p.nome||'').split(' ')[0];
+  return '<div class="wrap conf">'
+   +'<span class="conf-chip">Simulação · nada foi enviado, pago ou salvo</span>'
+   +'<h1>'+(nm?'Tudo certo, '+esc(nm):'Tudo certo')+'</h1>'
+   +'<p class="conf-lead">Se isto fosse a loja real, a Rebeca já teria recebido seu pedido. Este é o resumo dele:</p>'
+   +'<figure class="conf-photo"><img src="'+PHOTOS[0]+'" alt="Marmita da SaboRe" width="900" height="675"></figure>'
+   +'<div class="conf-card"><h2>Seu pedido</h2>'+items
+   +'<div class="conf-rows">'
+   +confRow('Retirada',p.rec==='pessoal'?'Pessoal':'Moto Uber, você solicita')
+   +(p.quem?confRow('Quem retira',esc(p.quem)):'')
+   +confRow('Quando',esc(p.data))
+   +confRow('Onde',ADDR)
+   +confRow('Pagamento',pagNome)
+   +'</div>'
+   +'<div class="conf-total"><span>Total</span><b>'+brl.format(p.total)+'</b></div></div>'
+   +(p.rec==='uber'?'<p class="conf-note">A SaboRe não faz entrega: a moto é por sua conta, e o pedido sai pago antes.</p>':'')
+   +'<p class="conf-wa">Dúvidas: WhatsApp comercial '+waLink()+'</p>'
+   +'<div class="actions"><a class="btn" href="#" data-act="reset">Voltar ao início</a><a class="link" href="#cardapio" data-act="reset">Fazer outro pedido de teste</a></div></div>';
 };
 
 /* ---- painel simulado ---- */
