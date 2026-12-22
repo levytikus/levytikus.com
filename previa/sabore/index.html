@@ -265,6 +265,68 @@ footer .cols p+p{margin-top:.4em}
 .dish .pic{width:64px;height:64px;border-radius:50%;object-fit:cover}
 @media (min-width:600px){.dish .pic{width:84px;height:84px}}
 .about-photo{width:100%;aspect-ratio:614/923;object-fit:cover;border-radius:4px}
+
+/* ===== cardapio repaginado (22/dez) ===== */
+.menu-top{padding:34px 0 4px}
+.menu-top h1{font-size:clamp(2.3rem,8vw,3.4rem);line-height:1.02}
+.menu-top .intro{font-size:1.1rem;margin-top:10px;max-width:32rem}
+.info-chips{display:grid;gap:10px;margin-top:22px}
+@media(min-width:680px){.info-chips{grid-template-columns:repeat(3,1fr)}}
+.chip{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.chip svg{width:24px;height:24px;flex:none;color:var(--moss);margin-top:2px}
+.chip b{display:block;font-size:1.02rem;line-height:1.3}
+.chip span{display:block;font-size:.92rem;color:#5B4A3F;margin-top:2px;line-height:1.4}
+.mix-banner{background:var(--moss);color:var(--cream);border-radius:16px;padding:18px;margin-top:12px}
+.mix-banner b{display:block;font-size:1.15rem;line-height:1.25}
+.mix-banner span{display:block;font-size:1rem;margin-top:4px;line-height:1.45;opacity:.94}
+.line-band{border-radius:20px;padding:20px;margin-top:30px}
+.line-band.fit{background:#E9F2E2}
+.line-band.normal{background:#F8E9DF}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb-top h2{font-size:clamp(1.8rem,6vw,2.4rem);line-height:1}
+.line-band.fit .lb-top h2{color:#1E5B31}
+.line-band.normal .lb-top h2{color:#8C4433}
+.lb-tag{font-weight:700;letter-spacing:.14em;font-size:.8rem;padding:7px 13px;border-radius:999px;color:#fff}
+.line-band.fit .lb-tag{background:#2F7D46}
+.line-band.normal .lb-tag{background:#B45E45}
+.lb-prices{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lb-prices .pill{background:#fff;border-radius:999px;padding:9px 15px;font-size:.95rem}
+.lb-prices .pill b{font-size:1.08rem}
+.lb-prices .pill.solid{font-weight:600}
+.line-band.fit .pill.solid{color:#1E5B31}
+.line-band.normal .pill.solid{color:#8C4433}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding:0}
+.specs li{font-size:.86rem;background:rgba(255,255,255,.7);padding:6px 11px;border-radius:999px}
+.dish-grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:700px){.dish-grid{grid-template-columns:1fr 1fr}}
+.dcard{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.dcard .dph{position:relative;aspect-ratio:4/3;background:#EFE7DA}
+.dcard .dph img{width:100%;height:100%;object-fit:cover}
+.dcard.off .dph img{filter:grayscale(.75);opacity:.7}
+.dcard .esg{position:absolute;left:12px;top:12px;background:var(--moss);color:#fff;padding:7px 13px;border-radius:999px;font-size:.86rem;font-weight:600}
+.dcard .dbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dcard h3{font-size:1.4rem;line-height:1.15}
+.dcard .dd{font-size:1rem;line-height:1.5}
+.dcard .dfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;min-height:52px}
+.dprice{font-size:1.35rem;font-weight:700;color:var(--moss)}
+.dcard.fit .dprice{color:#1E5B31}
+.dcard.normal .dprice{color:#8C4433}
+.dprice small{font-size:.82rem;font-weight:600}
+.dprice.off{font-size:1.05rem;color:#7A6A5E}
+.addbtn{min-height:50px;padding:12px 24px;border-radius:999px;border:0;font:600 1rem var(--sans);color:#fff;cursor:pointer}
+.dcard.fit .addbtn{background:#2F7D46}
+.dcard.normal .addbtn{background:#B45E45}
+.dcard .qty{border-radius:999px;border-width:2px}
+.dcard.fit .qty{border-color:#2F7D46}
+.dcard.normal .qty{border-color:#B45E45}
+.dcard .qty button{width:50px;height:48px;font-size:1.4rem}
+.dcard.fit .qty button,.dcard.fit .qty output{color:#1E5B31}
+.dcard.normal .qty button,.dcard.normal .qty output{color:#8C4433}
+.subline{font-size:1rem;line-height:1.45;padding:15px 17px;border-radius:16px;margin-top:16px;font-weight:600}
+.subline .hint{font-weight:600}
+.subline.fit{background:#E9F2E2;color:#1E5B31}
+.subline.normal{background:#F8E9DF;color:#8C4433}
+.menu-note{font-size:.92rem;line-height:1.5;padding:24px 0 44px;color:#5B4A3F}
 </style>
 </head>
 <body>
@@ -414,20 +476,28 @@ function priceRule(l){
   var p=S.prices[l];
   return '<p class="price-rule"><b>'+brl.format(p.single)+'</b> a unidade. A partir de <b>'+p.min+'</b> da mesma linha, <b>'+brl.format(p.pack)+'</b> cada (pacote de '+p.min+' por <b>'+brl.format(p.min*p.pack)+'</b>). Pode misturar os sabores.</p>';
 }
+function plateCard(i){return '<img src="'+PHOTOS[i%PHOTOS.length]+'" alt="" width="900" height="675" loading="lazy">'}
 function dishRow(d,i){
   var q=S.qty[d.id]||0,LU=calc().lines[d.linha];
-  var st=d.esgotado?'<span class="st">Esgotado nesta semana</span>':'<span class="st">'+brl.format(LU.unit)+(LU.pack?' <span class="small" style="font-weight:400">no pacote</span>':'')+'</span>';
-  var ctl=d.esgotado?'':(q>0?'<div class="qty" role="group" aria-label="Quantidade de '+esc(d.nome)+'"><button data-act="dec" data-id="'+d.id+'" aria-label="Menos uma">−</button><output aria-live="polite">'+q+'</output><button data-act="inc" data-id="'+d.id+'" aria-label="Mais uma">+</button></div>':'<button class="btn ghost sm" data-act="inc" data-id="'+d.id+'" aria-label="Adicionar '+esc(d.nome)+'">Adicionar</button>');
-  return '<li class="dish'+(d.esgotado?' off':'')+'">'+plate(i)+'<div><h3>'+esc(d.nome)+'</h3><p class="d">'+esc(d.desc)+'</p></div><div class="foot">'+st+ctl+'</div></li>';
+  var price=d.esgotado?'<span class="dprice off">Esgotado nesta semana</span>':'<span class="dprice">'+brl.format(LU.unit)+(LU.pack?'<small> no pacote</small>':'')+'</span>';
+  var ctl=d.esgotado?'':(q>0?'<div class="qty" role="group" aria-label="Quantidade de '+esc(d.nome)+'"><button data-act="dec" data-id="'+d.id+'" aria-label="Menos uma">−</button><output aria-live="polite">'+q+'</output><button data-act="inc" data-id="'+d.id+'" aria-label="Mais uma">+</button></div>':'<button class="addbtn" data-act="inc" data-id="'+d.id+'" aria-label="Adicionar '+esc(d.nome)+'">Adicionar</button>');
+  return '<article class="dcard '+d.linha+(d.esgotado?' off':'')+'"><div class="dph">'+plateCard(i)+(d.esgotado?'<span class="esg">Esgotado</span>':'')+'</div><div class="dbody"><h3>'+esc(d.nome)+'</h3><p class="dd">'+esc(d.desc)+'</p><div class="dfoot">'+price+ctl+'</div></div></article>';
+}
+function specsRow(l){
+  var it=l==='fit'?['300 g por marmita','120 g de proteína','80 g de carboidrato','100 g de legumes','Pote de 350 ml']:['370 g por marmita','120 g de proteína','150 g de carboidrato','100 g de acompanhamento','Pote de 500 ml'];
+  return '<ul class="specs">'+it.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
 }
 function lineSection(l,c){
-  var ds=activeDishes(l),L=c.lines[l],title=l==='fit'?'Linha fit':'Linha normal';
+  var ds=activeDishes(l),L=c.lines[l],p=S.prices[l];
+  var title=l==='fit'?'Linha fit':'Linha normal';
+  var head='<div class="line-band '+l+'"><div class="lb-top"><h2>'+title+'</h2><span class="lb-tag">'+(l==='fit'?'FIT':'NORMAL')+'</span></div>'
+    +'<div class="lb-prices"><span class="pill"><b>'+brl.format(p.single)+'</b> avulsa</span><span class="pill solid"><b>'+brl.format(p.pack)+'</b> no pacote · a partir de '+p.min+' da linha</span></div>'
+    +specsRow(l)+'</div>';
   var sub='';
   if(L.n>0){
-    sub='<p class="subline" aria-live="polite">'+marm(L.n,l)+' a '+brl.format(L.unit)+' = '+brl.format(L.sub)+(L.falta?' <span class="hint">'+(L.falta===1?'Falta 1':'Faltam '+L.falta)+' para o preço de pacote ('+brl.format(L.alvo)+' cada).</span>':(L.pack?' <span class="hint">Preço de pacote aplicado.</span>':''))+'</p>';
+    sub='<p class="subline '+l+'" aria-live="polite">'+marm(L.n,l)+' a '+brl.format(L.unit)+' = '+brl.format(L.sub)+(L.falta?' <span class="hint">'+(L.falta===1?'Falta 1':'Faltam '+L.falta)+' pro preço de pacote ('+brl.format(L.alvo)+' cada).</span>':(L.pack?' <span class="hint">Preço de pacote aplicado.</span>':''))+'</p>';
   }
-  return '<div class="line-head"><div class="top-row"><h2>'+title+'</h2></div>'+priceRule(l)+(l==='fit'?compBlock():'<p class="small" style="margin-top:10px">370 g por marmita: 120 g de proteína, 150 g de carboidratos e 100 g de acompanhamento. Pote de 500 ml, normalmente com lacre Prafesta.</p>')+'</div>'+
-    (ds.length?'<ol class="dishes">'+ds.map(function(d){return dishRow(d,S.dishes.indexOf(d))}).join('')+'</ol>':'<p style="padding:16px 0">Nenhum prato nesta linha esta semana.</p>')+sub;
+  return head+(ds.length?'<div class="dish-grid">'+ds.map(function(d){return dishRow(d,S.dishes.indexOf(d))}).join('')+'</div>':'<p style="padding:16px 0">Nenhum prato nesta linha esta semana.</p>')+sub;
 }
 function stepLi(n,h,p){return '<li><span class="n">'+n+'</span><div><h3>'+h+'</h3><p>'+p+'</p></div></li>'}
 
@@ -447,10 +517,18 @@ R['/']=function(){
 };
 R['/cardapio']=function(){
   var c=calc(),cy=cycle();
-  return '<div class="wrap"><div class="pagehead"><h1>Cardápio da semana</h1><p>Escolha a quantidade de cada sabor. Pode levar uma, duas, três ou mais de cada e misturar os sabores para fechar o pacote.</p><div class="notice">Pedidos '+limTxt()+'.'+horaTbc()+' Retirada '+retTxt()+', na '+ADDR+'. Não há entrega da SaboRe: retire pessoalmente ou por moto Uber que você chama.<br>No calendário de hoje: pedidos até '+fd(cy.lim)+' e retirada em '+fd(cy.ret)+'.</div>'+
-   '<p class="small" style="margin-top:12px">Fit e normal somam juntas no mesmo pedido: a partir de 5 marmitas no total, mesmo misturadas, todas saem a R$ 28 cada, o preço de pacote da linha normal. Abaixo de 5, cada uma sai pelo preço individual da sua linha.</p></div>'+
-   lineSection('fit',c)+lineSection('normal',c)+
-   '<p class="small" style="padding:26px 0 40px">Fotos reais dos pratos da Rebeca. Os nomes dos pratos ainda são de exemplo. Sem alterações individuais nos pratos.</p></div>';
+  var icoCal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  var icoBag='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
+  var icoPin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  return '<div class="wrap"><div class="menu-top"><h1>Cardápio da semana</h1><p class="intro">Escolha os sabores e as quantidades. Pode misturar tudo no mesmo pedido.</p>'
+   +'<div class="info-chips">'
+   +'<div class="chip">'+icoCal+'<div><b>Pedidos até '+DOW[S.cfg.limDow]+(S.cfg.limHora?', '+S.cfg.limHora:'')+'</b><span>Nesta semana, até '+fd(cy.lim)+'.</span></div></div>'
+   +'<div class="chip">'+icoBag+'<div><b>Retirada na '+DOW[S.cfg.retDow]+'</b><span>Das '+S.cfg.retDe+' às '+S.cfg.retAte+', '+fd(cy.ret)+', na '+ADDR+'.</span></div></div>'
+   +'<div class="chip">'+icoPin+'<div><b>Sem entrega</b><span>Retire pessoalmente ou chame uma moto Uber por sua conta.</span></div></div>'
+   +'</div>'
+   +'<div class="mix-banner"><b>Misturou, contou junto</b><span>A partir de 5 marmitas no total, mesmo misturando fit e normal, todas saem a R$ 28 cada.</span></div></div>'
+   +lineSection('fit',c)+lineSection('normal',c)
+   +'<p class="menu-note">Fotos reais dos pratos da Rebeca. Os nomes dos pratos ainda são de exemplo. Sem alterações individuais nos pratos.</p></div>';
 };
 R['/como-funciona']=function(){
   var pf=S.prices.fit,pn=S.prices.normal;
