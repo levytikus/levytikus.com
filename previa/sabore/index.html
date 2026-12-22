@@ -268,7 +268,6 @@ footer .cols p+p{margin-top:.4em}
 </style>
 </head>
 <body>
-<div class="proto"><div class="wrap"><span><span class="full">Protótipo v5. Pratos de exemplo; falta o cardápio da semana. Nada é enviado nem salvo.</span><span class="short">Protótipo v5, nada é enviado.</span></span><a href="#pendencias">O que falta confirmar</a></div></div>
 <header class="top"><div class="wrap">
   <a class="logo-link" href="#" aria-label="SaboRe, sabor que fica. Início" id="logo-slot"></a>
   <nav class="nav" aria-label="Principal" id="nav"></nav>
@@ -286,7 +285,7 @@ footer .cols p+p{margin-top:.4em}
   <div class="cols">
     <div><p>SaboRe, refeições artesanais congeladas da chef Rebeca Sângela.</p><p>Retirada na Rua Conde de Sarzedas, 270, São Paulo.</p><p>WhatsApp comercial: <a href="https://wa.me/5511968420404" target="_blank" rel="noopener">+55 11 96842-0404</a></p><p>Instagram: <a href="https://instagram.com/saborechef" target="_blank" rel="noopener">@saborechef</a></p></div>
     <div><p>Quer a chef cozinhando na sua casa?</p><p><a href="https://rebecasangela.com" target="_blank" rel="noopener">Conheça o serviço de personal chef</a></p></div>
-    <div><p><a href="#painel">Painel da loja (simulação)</a></p><p><a href="#pendencias">Pendências do protótipo</a></p></div>
+    <div><p><a href="#painel">Painel da loja (simulação)</a></p></div>
   </div>
 </div></footer>
 
@@ -601,13 +600,9 @@ R['/painel']=function(){
 };
 
 /* ---- pendências ---- */
-var PEND=[
- ['Produto',['Cardápio da primeira semana: a Rebeca ainda não fez; os cinco pratos do protótipo são de exemplo']],
- ['Marca e contato',['Arquivo transparente ou vetorial (PNG/SVG) da logo, se existir: a Rebeca não sabe se tem e ofereceu enviar como for melhor','Textos de "Quem cozinha" e "Sobre" revisados pela Rebeca']],
- ['Registro, fora do protótipo',['O perfil do WhatsApp comercial ainda mostra o serviço "Entrega", mas a SaboRe não faz entrega. Atualizar o perfil é uma ação externa separada.']]
-];
+var PEND=[];
 R['/pendencias']=function(){
-  return '<div class="wrap pend"><div class="pagehead"><h1>O que falta confirmar</h1><p>Lista fechada do protótipo v5. Só Levy e a Rebeca podem responder. Nada daqui vai ao ar sem confirmação.</p></div><div style="padding-bottom:50px"><h3>Pendente</h3>'+PEND.map(function(g){return '<h3 style="font-size:1.25rem;margin-top:18px">'+g[0]+'</h3><ul>'+g[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}).join('')+'</div></div>';
+  return '<div class="wrap pend"><div class="pagehead"><h1>O que falta confirmar</h1><p>Nada pendente no momento.</p></div><div style="padding-bottom:50px"></div></div>';
 };
 
 /* ---------- roteador ---------- */
