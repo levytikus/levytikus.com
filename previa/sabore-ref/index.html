@@ -95,13 +95,11 @@ nav.main a.on{color:var(--moss);border-bottom:2px solid var(--moss)}
 .steps{margin-top:26px}
 .steps .lbl{display:flex;justify-content:space-between;font-size:.86rem;color:#5A6656}
 .steps .lbl b{color:var(--ink)}
-.bar{display:flex;align-items:center;margin:12px 2px 8px}
-.bar .dot{width:24px;height:24px;flex:none;border-radius:50%;background:var(--sage);color:var(--moss);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.8rem}
-.bar .dot svg{width:12px;height:12px}
-.bar .dot.done{background:var(--moss2);color:#fff}
-.bar .seg{flex:1;border-top:2px dashed #C4CFB4}
-.bar .seg.done{border-top:2px solid var(--moss2)}
-.steps .names{display:flex;font-size:.74rem;color:#7A8272}.steps .names span{flex:1;text-align:center}.steps .names span:first-child{text-align:left}.steps .names span:last-child{text-align:right}
+.stepsrow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.stepsrow::before{content:"";position:absolute;top:13px;left:12.5%;right:12.5%;border-top:2px dashed #C4CFB4}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.step .dot{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sage);color:var(--moss);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.82rem;box-shadow:0 0 0 4px #fff}
+.step .lbl{margin-top:10px;font-size:.8rem;line-height:1.35;color:#5A6656;text-wrap:balance;max-width:18ch}
 .mapbox{margin-top:20px;background:#F3F1E4;border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
 .mapbox svg.route{width:100%;height:74px}
 .addr{display:flex;gap:9px;align-items:center;font-size:.86rem;color:#4A5546;margin-top:6px}
@@ -241,15 +239,14 @@ nav.main a.on{color:var(--moss);border-bottom:2px solid var(--moss)}
       </div>
       <div class="steps">
         <div class="lbl"><b>Do pedido à retirada</b><span>Sem entrega própria</span></div>
-        <div class="bar">
-          <span class="dot">1</span><span class="seg"></span>
-          <span class="dot">2</span><span class="seg"></span>
-          <span class="dot">3</span><span class="seg"></span>
-          <span class="dot">4</span>
+        <div class="stepsrow">
+          <div class="step"><span class="dot">1</span><span class="lbl">Faça seu pedido até terça, 23h59</span></div>
+          <div class="step"><span class="dot">2</span><span class="lbl">Faça o pagamento: Pix ou cartão</span></div>
+          <div class="step"><span class="dot">3</span><span class="lbl">A Rebeca prepara</span></div>
+          <div class="step"><span class="dot">4</span><span class="lbl">Retire na segunda, 8h às 13h</span></div>
         </div>
-        <div class="names"><span>Faça seu pedido até terça, 23h59</span><span>Faça o pagamento: Pix ou cartão</span><span>A Rebeca prepara</span><span>Retire na segunda, 8h às 13h</span></div>
       </div>
-      <div class="addr" style="margin-top:20px;background:#F3F1E4;border-radius:14px;padding:14px 16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Retirada:</b> Rua Conde de Sarzedas, 270 — São Paulo · segunda, das 8h às 13h · ou moto Uber por sua conta</span></div></div>
+      <div class="addr" style="margin-top:22px;background:#F3F1E4;border-radius:14px;padding:16px 18px;align-items:flex-start;line-height:1.45"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Retirada:</b> Rua Conde de Sarzedas, 270 — São Paulo · segunda, das 8h às 13h · ou moto Uber por sua conta</span></div></div>
     </div>
   </div>
 </section>
