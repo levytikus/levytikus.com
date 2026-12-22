@@ -122,9 +122,19 @@ nav.main a.on{color:var(--moss);border-bottom:2px solid var(--moss)}
   .stats .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:480px){
-  .feats{flex-direction:column;gap:14px}
-  .feat{border-left:none;padding:0}
   .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+}
+/* ---------- mobile: botoes lado a lado e nada abaixo deles no hero (pedido do Levy) ---------- */
+@media(max-width:700px){
+  .btns{flex-wrap:nowrap;gap:10px}
+  .btns .btn{flex:1;justify-content:center;padding:13px 8px;font-size:.9rem;white-space:nowrap}
+  .btns .btn .arr{width:19px;height:19px;font-size:.75rem}
+  .feats{display:none}
+  .hero-art{display:none}
+  .hero .wrap{padding-top:18px;padding-bottom:30px}
+}
+@media(max-width:360px){
+  .btns .btn{font-size:.8rem;padding:12px 6px}
 }
 </style>
 </head>
