@@ -147,4 +147,15 @@ $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d
  t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();stop();go(cur+k)}});
  ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
  addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
+/* Pacotes: um por vez. A rolagem do trilho tem uma zona por pacote; ao entrar na próxima, o anterior recua.
+   Sem espaço na altura ou com movimento reduzido, os pacotes ficam em lista. */
+if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),nomes=Object.values(PAC).map(p=>p.n),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
+ $('#qual').innerHTML=nomes.map(n=>`<button type="button">${n}</button>`).join('');const bs=$$('#qual button');
+ const zona=()=>(t.offsetHeight-pa.offsetHeight)/cs.length;
+ const ver=()=>{if(!t.classList.contains('um'))return;const n=Math.max(0,Math.min(cs.length-1,Math.floor(-t.getBoundingClientRect().top/zona())));if(n===at)return;at=n;
+  cs.forEach((c,i)=>{c.classList.toggle('foi',i<n);c.classList.toggle('vem',i>n)});bs.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.classList.add('um');cs.forEach(c=>c.classList.remove('foi','vem'));
+  if(calmo.matches||pa.scrollHeight>pa.clientHeight+1)t.classList.remove('um');ver()};
+ bs.forEach((b,i)=>b.onclick=()=>scrollTo({top:t.getBoundingClientRect().top+scrollY+zona()*(i+.5),behavior:'smooth'}));
+ const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 }
