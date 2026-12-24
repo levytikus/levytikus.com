@@ -147,16 +147,16 @@ $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d
  t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();stop();go(cur+k)}});
  ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
  addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
-/* Pacotes: pilha vertical retrátil. A rolagem do trilho tem uma zona por pacote: o da zona abre, os outros ficam recolhidos em barras.
+/* Pacotes: pilha vertical retrátil. CORTES diz em que fração do percurso cada troca acontece: o da zona abre, os outros ficam recolhidos em barras.
    Sem espaço na altura ou com movimento reduzido, os pacotes ficam todos abertos, em lista. */
 if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),bs=$$('#cards .pac-t'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
- const zona=()=>(t.offsetHeight-pa.offsetHeight)/cs.length;
- const ver=()=>{if(!t.classList.contains('um'))return;const n=Math.max(0,Math.min(cs.length-1,Math.floor(-t.getBoundingClientRect().top/zona())));if(n===at)return;at=n;
+ const CORTES=[0,.28,.66,1],curso=()=>t.offsetHeight-pa.offsetHeight;
+ const ver=()=>{if(!t.classList.contains('um'))return;const f=-t.getBoundingClientRect().top/curso(),n=f>=CORTES[2]?2:f>=CORTES[1]?1:0;if(n===at)return;at=n;
   cs.forEach((c,i)=>{c.classList.toggle('pac-on',i===n);bs[i].setAttribute('aria-expanded',i===n)})};
  const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.classList.add('um','mede');
   t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();
   if(calmo.matches||pa.scrollHeight>pa.clientHeight+1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
   void t.offsetHeight;t.classList.remove('mede')};
- bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY+zona()*(i+.5),behavior:'smooth'})});
+ bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
  const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 }

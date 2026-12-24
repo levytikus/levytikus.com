@@ -805,7 +805,7 @@ body{font-variant-numeric:lining-nums}
 .pac-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default}
 .pac-r{display:none}.card .pac-b,.card .pac-c,.card .pac-i{display:flex;flex-direction:column;flex:1}
 .pk:has(.trilho.um){padding-top:0}
-.trilho.um{height:310vh;height:310svh}
+.trilho.um{height:178vh;height:178svh}
 .um .palco{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box;padding:88px 0 28px;display:grid;grid-template-columns:minmax(0,820px);justify-content:center;align-content:center;gap:28px}
 .um .ph{display:block;margin:0}.um .ph .lead{margin-top:12px;max-width:none!important}
 .um .cards{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:10px}
