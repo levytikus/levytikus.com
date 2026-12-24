@@ -1,0 +1,150 @@
+/* SaboRe: mesma estrutura do site da Personal Chef, com as regras de venda da SaboRe.
+   Prévia: nada é gravado em banco. O pedido só sai quando a pessoa envia pelo WhatsApp. */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='https://wa.me/5511968420404';
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl=n=>n+(n===1?' marmita':' marmitas');
+const PRECO={individual:{fit:28,normal:30},kit:{fit:26,normal:28,min:5},clube:{fit:25,normal:27,min:20}};
+const PAC={
+ individual:{n:'Individual',q:'De 1 a 4 marmitas',d:'Para provar os sabores da semana, sem compromisso.',i:'De 1 a 4 marmitas. Pode misturar Fit e Padrão.',h:'De 1 a 4 marmitas, misturando Fit e Padrão como quiser.'},
+ kit:{n:'Kit SaboRe',q:'A partir de 5, de uma linha só',d:'Para organizar a semana, sem assinatura.',i:'A partir de 5 marmitas, de uma linha só. R$ 2 a menos por marmita que no Individual.',h:'A partir de 5 marmitas de uma linha só: todas Fit ou todas Padrão.'},
+ clube:{n:'Clube SaboRe',q:'A partir de 20, para 4 semanas',d:'Para deixar o mês resolvido, com retiradas semanais.',i:'A partir de 20 marmitas no ciclo de 4 semanas, ao menos 5 por semana. R$ 3 a menos por marmita que no Individual.',h:'A partir de 20 marmitas no ciclo de 4 semanas. Só Fit sai a R$ 25 cada. Só Padrão ou misto, a R$ 27.',hl:'Melhor custo-benefício'}};
+const PRATOS=[
+ ['frango-legumes','Frango com legumes e arroz','Frango temperado, legumes no vapor e arroz soltinho.','fit'],
+ ['carne-desfiada','Carne desfiada com legumes e purê','Carne desfiada, legumes e purê leve.','fit'],
+ ['peixe-pesto','Peixe ao pesto com penne','Peixe ao molho pesto com penne.','fit'],
+ ['salmao-maracuja','Salmão ao maracujá com arroz e purê','Salmão ao molho de maracujá, arroz e purê.','fit'],
+ ['carne-banana','Carne acebolada com banana-da-terra e arroz','Carne acebolada, banana-da-terra dourada e arroz soltinho.','normal'],
+ ['carne-moida','Carne moída com arroz e feijão','Carne moída bem temperada, arroz soltinho e feijão carioca.','normal'],
+ ['frango-batata','Frango ao molho com batata rústica','Frango ao molho com batata rústica dourada.','normal'],
+ ['quibe-lentilha','Quibe com arroz e lentilha','Quibe assado, arroz e lentilha temperada.','normal'],
+ ['fricasse','Fricassé de frango com arroz, feijão e farofa','Fricassé cremoso de frango, arroz, feijão e farofa crocante.','normal'],
+ ['carne-pure','Carne ao molho com purê','Carne cozida devagar no molho, com purê cremoso.','normal',true]
+].map(([id,n,d,l,off])=>({id,n,d,l,off:!!off}));
+
+/* página de pacotes */
+if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}">${p.hl?`<span class="badge">${p.hl}</span>`:''}<h3>${p.n}</h3><p class="ds">${p.d}</p>${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div class="row"><span class="u">${t}</span><span class="pr">${brl(PRECO[k][l])}</span></div>`).join('')}<p class="inc">${p.i}</p></article>`).join('');
+
+/* aviso de saída: o voltar volta uma etapa e só sai do site com confirmação */
+document.body.insertAdjacentHTML('beforeend',`<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p>${$('#qty')?'Teu pedido ainda não foi enviado. Se sair agora, ele não chega até a SaboRe.':'Fica mais um pouquinho. Dá para montar o pedido em poucos toques.'}</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
+let exOpen=false,wzPop=null;
+const modal=(id,on,f)=>{const m=$(id);m.classList.toggle('o',on);m.setAttribute('aria-hidden',String(!on));document.documentElement.classList.toggle('lock',on);if(on)setTimeout(()=>$(f).focus({preventScroll:true}),60)};
+const exit=on=>{exOpen=on;modal('#ex',on,'.ex-stay')};
+let dentro=false;try{const r=new URL(document.referrer),d=p=>p.replace(/[^/]*$/,'');dentro=r.origin===location.origin&&d(r.pathname)===d(location.pathname)}catch(_){}
+const st=()=>history.state||{};
+if(!dentro&&!st().g){history.replaceState({g:'base'},'');history.pushState({g:'top'},'')}
+addEventListener('popstate',e=>{
+ if(e.state&&e.state.g==='base'){history.pushState({g:'top'},'');exit(!exOpen);wzPop&&wzPop(null);return}
+ wzPop&&wzPop(e.state)});
+$('.ex-stay').onclick=$('.ex-bg').onclick=()=>exit(false);
+$('.ex-go').onclick=()=>{exit(false);history.go(-2)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&exOpen)exit(false)});
+
+/* pedido em telas */
+if($('#qty')){
+const KEY='sb_pedido',ZERO=()=>({pac:'individual',qtd:{},lin:'fit',rec:'pessoal',pag:'pix',f:{}});
+let S=ZERO(),visto=0;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.S&&PAC[v.S.pac]){S=Object.assign(ZERO(),v.S);visto=+v.ts||0}}catch(_){}
+let scr='q';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,ts:Date.now()}))}catch(_){}};
+const itens=()=>PRATOS.filter(p=>!p.off&&S.qtd[p.id]>0).map(p=>({...p,q:S.qtd[p.id]}));
+function conta(){
+ const it=itens(),fit=it.filter(p=>p.l==='fit').reduce((a,p)=>a+p.q,0),normal=it.filter(p=>p.l==='normal').reduce((a,p)=>a+p.q,0),n=fit+normal,P=PRECO[S.pac],A=PRECO.individual;
+ let uf=A.fit,un=A.normal,ok=false,msg='';
+ if(!n)msg=S.pac==='individual'?'Escolhe pelo menos 1 marmita.':`Escolhe a partir de ${P.min} marmitas.`;
+ else if(S.pac==='individual'){ok=n<=4;msg=ok?'Preço avulso por marmita.':'O Individual vai até 4 marmitas. Para 5 ou mais, volta e escolhe o Kit ou o Clube.'}
+ else if(S.pac==='kit'&&fit&&normal)msg='O Kit é de uma linha só. Tira as marmitas de uma das linhas, ou volta e escolhe Individual ou Clube.';
+ else if(n<P.min)msg=`${P.min-n===1?"Falta 1":"Faltam "+(P.min-n)} para fechar o ${S.pac==='kit'?'Kit':'Clube'}. Até lá, vale o preço avulso.`;
+ else{ok=true;if(S.pac==='clube'&&fit&&normal)uf=un=27;else{uf=P.fit;un=P.normal}msg=S.pac==='kit'?'Kit fechado, com preço de kit.':'Clube fechado, com retiradas semanais por 4 semanas.'}
+ return{it,fit,normal,n,uf,un,ok,msg,total:fit*uf+normal*un};
+}
+/* pedidos até terça, retirada na segunda seguinte */
+function datas(h=new Date()){const t=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(2-h.getDay()+7)%7),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6),f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return{t:f(t),s:f(s)}}
+const TIT={q:'Qual pacote?',c:'Tuas marmitas',e:'Retirada e valor',d:'Finalizar pedido',ok:'Enviar pedido'},ORD=['q','c','e','d','ok'];
+function rQ(){$('#qty').innerHTML=Object.entries(PAC).map(([k,p])=>`<button type="button" class="qb" role="radio" data-k="${k}" aria-checked="${k===S.pac}"><b>${p.n}</b><span>${p.q}</span><i>Fit ${brl(PRECO[k].fit)}<br>Padrão ${brl(PRECO[k].normal)}</i></button>`).join('')}
+const step=(p,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(p.n)}"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Mais uma">+</button></div>`;
+function rC(){
+ $('#chint').textContent=PAC[S.pac].h;
+ $$('#lin button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.lin));
+ $('#dishes').innerHTML=PRATOS.filter(p=>p.l===S.lin).map(p=>`<article class="dish${p.off?' off':''}" data-p="${p.id}"><img src="img/${p.id}.webp" alt="" width="900" height="1200"><b>${p.n}</b><span>${p.d}</span><div class="df"></div></article>`).join('');
+ rBar();
+}
+function rBar(){
+ const c=conta(),P=PRECO[S.pac],alvo=P.min||4;
+ $$('#dishes .dish').forEach(el=>{const p=PRATOS.find(x=>x.id===el.dataset.p),q=S.qtd[p.id]||0;el.classList.toggle('on',q>0&&!p.off);el.querySelector('.df').innerHTML=p.off?'<em>Esgotado nesta semana</em>':`<em>${brl(p.l==='fit'?c.uf:c.un)}</em>${step(p,q)}`});
+ $('#bar').classList.toggle('w',c.n>0&&!c.ok);
+ $('#bar').innerHTML=`<div><span>${c.n?pl(c.n):'Nenhuma marmita ainda'}</span><b>${brl(c.total)}</b></div><div class="rule"><i style="width:${Math.min(100,c.n/alvo*100)}%"></i></div><p>${c.msg}</p>`;
+}
+function rE(){
+ const c=conta(),d=datas(),clube=S.pac==='clube';
+ if(S.rec==='uber'&&S.pag==='vr')S.pag='pix';
+ $('#when').innerHTML=`<b>Segunda, ${d.s}, das 8h às 13h</b>Rua Conde de Sarzedas, 270, São Paulo. Vale para pedidos confirmados até terça, ${d.t}, às 23h59.${clube?' No Clube, tu retira também nas três segundas seguintes.':''}`;
+ ['rec','pag'].forEach(k=>$$('#'+k+' button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v===S[k]);if(b.dataset.v==='vr')b.disabled=S.rec==='uber'}));
+ $('#rech').textContent=S.rec==='uber'?'Tu chama a moto pelo app, por tua conta. O pedido precisa estar pago antes.':'Tu vem buscar no endereço acima.';
+ $('#pagh').textContent=S.rec==='uber'?'VR e VA só valem na retirada pessoal.':{pix:'A chave é combinada pelo WhatsApp.',credito:'Por link de pagamento on-line, todas as bandeiras.',vr:'Só na retirada pessoal.'}[S.pag];
+ $('#lines').innerHTML=[['Pacote',PAC[S.pac].n],c.fit&&[`Fit, ${c.fit} a ${brl(c.uf)}`,brl(c.fit*c.uf)],c.normal&&[`Padrão, ${c.normal} a ${brl(c.un)}`,brl(c.normal*c.un)]].filter(Boolean).map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('');
+ $('#tot2').textContent=brl(c.total);$('#per').textContent=pl(c.n)+' no total';
+ $('#sig').textContent=clube?'Pagamento integral na contratação. Depois da confirmação, os sabores não podem ser alterados.':'O pedido só entra em produção depois da confirmação do pagamento.';
+ $('#ml').innerHTML=c.it.map(p=>`<div class="mi"><img src="img/${p.id}.webp" alt="" width="64" height="64"><b>${p.n}</b><span>${pl(p.q)}, ${p.l==='fit'?'Fit':'Padrão'}</span></div>`).join('');
+}
+const REC={pessoal:'pessoal',uber:'moto Uber por minha conta'},PAG={pix:'Pix',credito:'cartão de crédito',vr:'VR ou VA'};
+function rOk(){
+ const c=conta(),d=datas(),n=(S.f.nm||'').trim();
+ $('#okt').textContent=`Pedido montado${n?', '+n.split(/\s+/)[0]:''}!`;
+ $('#okr').textContent=`${PAC[S.pac].n}, ${pl(c.n)}, ${brl(c.total)}. Retirada na segunda, ${d.s}.`;
+ $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou ${n} e montei um pedido no site.`,'',`Pacote: ${PAC[S.pac].n}`,...c.it.map(p=>`${p.q}x ${p.n} (${p.l==='fit'?'Fit':'Padrão'})`),'',`Total: ${brl(c.total)}`,`Retirada: ${REC[S.rec]}, segunda, ${d.s}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${S.f.quem}`]:[]),`Pagamento: ${PAG[S.pag]}`,`Telefone: ${S.f.tel}`].join('\n'));
+}
+function show(s,dir,push){
+ if(ORD.indexOf(s)>1&&!conta().ok)s='c';
+ if(dir==null)dir=ORD.indexOf(s)>=ORD.indexOf(scr)?1:-1;scr=s;
+ $$('#stage .scr').forEach(x=>{const on=x.dataset.s===s;x.classList.toggle('on',on);x.classList.remove('fwd','bwd');if(on){void x.offsetWidth;x.classList.add(dir>0?'fwd':'bwd')}});
+ $$('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(s);li.className=i===c?'cur':i<c?'done':''});
+ $('#wzt').textContent=TIT[s];
+ ({q:rQ,c:rC,e:rE,d:()=>{$('#qbox').hidden=S.rec!=='uber';$('#ferr').textContent=''},ok:rOk})[s]();
+ if(push)history.pushState({g:'w',s},'');
+ const t=$('#monte').getBoundingClientRect().top;if(t<0)$('#monte').scrollIntoView();
+}
+wzPop=e=>show(e&&e.g==='w'?e.s:'q',null,false);
+document.body.insertAdjacentHTML('beforeend',`<div class="rs" id="rq" aria-hidden="true"><div class="rs-bg"></div><div class="rs-p" role="alertdialog" aria-modal="true" aria-labelledby="rqt"><h3 id="rqt"></h3><p id="rqp"></p><div class="rs-b"><button type="button" class="rs-go">Avançar</button><button type="button" class="rs-new">Mudar pacote</button></div></div></div><div class="rs" id="rs" aria-hidden="true"><div class="rs-bg"></div><div class="rs-p" role="alertdialog" aria-modal="true" aria-labelledby="rst"><h3 id="rst">Teu último pedido ficou pela metade.</h3><p>As marmitas continuam como tu deixou. Quer seguir daqui ou começar de novo?</p><div class="rs-b"><button type="button" class="rs-go">Continuar</button><button type="button" class="rs-new">Recomeçar</button></div></div></div>`);
+const novo=()=>{S=ZERO();save();['nm','tel','quem'].forEach(k=>$('#'+k).value='')};
+$('#rq .rs-go').onclick=()=>{modal('#rq',false);show('c',1,true)};
+$('#rq .rs-new').onclick=$('#rq .rs-bg').onclick=()=>modal('#rq',false);
+$('#rs .rs-go').onclick=()=>{modal('#rs',false);show('c',1,true)};
+$('#rs .rs-new').onclick=()=>{modal('#rs',false);novo();show('q',-1,false)};
+document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
+ if(b=f('.qb')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=PAC[S.pac].i+' Quer avançar?';modal('#rq',true,'#rq .rs-go')}
+ else if(b=f('#dishes [data-d]')){const id=b.dataset.id,d=b.dataset.d;S.qtd[id]=Math.max(0,(S.qtd[id]||0)+ +d);if(!S.qtd[id])delete S.qtd[id];save();rBar();const nb=$(`#dishes [data-id="${id}"][data-d="${d}"]`);(nb.disabled?$(`#dishes [data-id="${id}"][data-d="1"]`):nb).focus({preventScroll:true})}
+ else if(b=f('#lin button')){S.lin=b.dataset.v;save();rC()}
+ else if(b=f('#rec button,#pag button')){if(!b.disabled){S[b.parentNode.id]=b.dataset.v;save();rE()}}
+ else if(f('#cnext')){if(conta().ok)show('e',1,true);else{const a=$('#bar');a.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240})}}
+ else if(b=f('#stage .go'))show(b.dataset.go,1,true);
+ else if(f('#stage .back'))history.back();
+ else if(f('#novo')){novo();show('q',-1,true)}
+});
+['nm','tel','quem'].forEach(k=>{const el=$('#'+k);el.value=S.f[k]||'';el.addEventListener('input',()=>{
+ if(k==='tel'){const d=el.value.replace(/\D/g,'').slice(0,11);el.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d}
+ S.f[k]=el.value;save()})});
+$('#fin').addEventListener('submit',e=>{e.preventDefault();const erro=(k,t)=>{$('#ferr').textContent=t;$('#'+k).focus()};
+ if($('#nm').value.trim().length<2)return erro('nm','Falta preencher teu nome.');
+ if($('#tel').value.replace(/\D/g,'').length<10)return erro('tel','Confere o telefone, com DDD.');
+ if(S.rec==='uber'&&$('#quem').value.trim().length<2)return erro('quem','Falta o nome de quem a moto vai identificar.');
+ show('ok',1,true)});
+show(st().g==='w'?st().s:'q',1,false);
+if(scr==='q'&&itens().length&&Date.now()-visto>180000)modal('#rs',true,'#rs .rs-go');
+}
+/* entrada suave das seções e carrossel */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+$$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d=c.querySelector('.cdots');let cur=0,tm;
+ const passo=()=>s[1].offsetLeft-s[0].offsetLeft,pages=()=>Math.max(1,s.length-Math.max(1,Math.round(t.clientWidth/passo()))+1);
+ const draw=()=>{const n=pages();if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);[...d.children].forEach((x,i)=>x.classList.toggle('on',i===Math.min(cur,n-1)))};
+ const go=i=>{const n=pages();cur=(i+n)%n;t.scrollTo({left:cur*passo(),behavior:'smooth'});draw()};
+ const stop=()=>clearInterval(tm),play=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(cur+1),4500)};
+ t.addEventListener('scroll',()=>{cur=Math.round(t.scrollLeft/passo());draw()},{passive:true});
+ c.querySelector('[data-p]').onclick=()=>{go(cur-1);stop()};c.querySelector('[data-n]').onclick=()=>{go(cur+1);stop()};
+ t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();stop();go(cur+k)}});
+ ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
+ addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
+}
