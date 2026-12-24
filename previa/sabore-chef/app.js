@@ -6,11 +6,16 @@ const WA='https://wa.me/5511968420404';
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pl=n=>n+(n===1?' marmita':' marmitas');
-const PRECO={individual:{fit:28,normal:30},kit:{fit:26,normal:28,min:5},clube:{fit:25,normal:27,min:20}};
+/* misto = preço de cada marmita quando o pedido junta Fit e Padrão */
+const PRECO={individual:{fit:28,normal:30,misto:30},kit:{fit:26,normal:28,misto:28,min:5},mes:{fit:25,normal:27,misto:27,min:20}};
 const PAC={
- individual:{n:'Individual',q:'De 1 a 4 marmitas',d:'Para provar os sabores da semana, sem compromisso.',i:'De 1 a 4 marmitas. Pode misturar Fit e Padrão.',h:'De 1 a 4 marmitas, misturando Fit e Padrão como quiser.'},
- kit:{n:'Kit SaboRe',q:'A partir de 5, de uma linha só',d:'Para organizar a semana, sem assinatura.',i:'A partir de 5 marmitas, de uma linha só. R$ 2 a menos por marmita que no Individual.',h:'A partir de 5 marmitas de uma linha só: todas Fit ou todas Padrão.'},
- clube:{n:'Clube SaboRe',q:'A partir de 20, para 4 semanas',d:'Para deixar o mês resolvido, com retiradas semanais.',i:'A partir de 20 marmitas no ciclo de 4 semanas, ao menos 5 por semana. R$ 3 a menos por marmita que no Individual.',h:'A partir de 20 marmitas no ciclo de 4 semanas. Só Fit sai a R$ 25 cada. Só Padrão ou misto, a R$ 27.',hl:'Melhor custo-benefício'}};
+ individual:{n:'Individual',q:'De 1 a 4 marmitas',d:'Experimenta nossos sabores no teu ritmo.',b:'Escolher minhas marmitas',m:'Pedidos mistos',
+  l:['De 1 a 4 marmitas','5 opções de pratos por semana','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Sem compromisso de continuidade']},
+ kit:{n:'Kit SaboRe',q:'A partir de 5 marmitas',d:'Tua semana mais prática, saborosa e econômica.',b:'Montar meu kit',m:'Kits mistos',
+  l:['A partir de 5 marmitas, sem limite máximo','5 opções de pratos por semana','Monta teu kit com os sabores que preferir','Possibilidade de misturar Padrão e Fit','Economia em relação à compra individual','Sem compromisso de continuidade']},
+ mes:{n:'Meu Mês SaboRe',q:'A partir de 20, em 4 semanas',d:'Quatro semanas de refeições resolvidas em uma única compra.',b:'Planejar meu mês',m:'Planejamentos mistos',hl:'Mais economia e benefícios',
+  l:['A partir de 20 marmitas em quatro semanas','Acesso antecipado a 20 opções de pratos','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem fidelidade ou renovação automática']}};
+const misto=k=>`${PAC[k].m}: ${brl(PRECO[k].misto)} por unidade.`;
 const PRATOS=[
  ['frango-legumes','Frango com legumes e arroz','Frango temperado, legumes no vapor e arroz soltinho.','fit'],
  ['carne-desfiada','Carne desfiada com legumes e purê','Carne desfiada, legumes e purê leve.','fit'],
@@ -25,7 +30,7 @@ const PRATOS=[
 ].map(([id,n,d,l,off])=>({id,n,d,l,off:!!off}));
 
 /* página de pacotes */
-if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3><button type="button" class="pac-t"><span>${p.n}</span><span class="pac-r">Fit ${brl(PRECO[k].fit)}, Padrão ${brl(PRECO[k].normal)}</span></button></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p>${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div class="row"><span class="u">${t}</span><span class="pr">${brl(PRECO[k][l])}</span></div>`).join('')}<p class="inc">${p.i}</p></div></div></div></article>`).join('');
+if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3><button type="button" class="pac-t"><span>${p.n}</span><span class="pac-r">Fit ${brl(PRECO[k].fit)}, Padrão ${brl(PRECO[k].normal)}</span></button></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p><div class="pac-p">${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div><span>${t}</span><b>${brl(PRECO[k][l])} <small>por unidade</small></b></div>`).join('')}</div><ul class="pac-l">${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pac-f"><p class="pac-m">${misto(k)}</p><a class="btn g pac-a" href="pedido.html?plano=${k}">${p.b}</a></div></div></div></div></article>`).join('');
 
 /* aviso de saída: o voltar volta uma etapa e só sai do site com confirmação */
 document.body.insertAdjacentHTML('beforeend',`<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p>${$('#qty')?'Teu pedido ainda não foi enviado. Se sair agora, ele não chega até a SaboRe.':'Fica mais um pouquinho. Dá para montar o pedido em poucos toques.'}</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
@@ -52,12 +57,14 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,ts:Date.now()}))}
 const itens=()=>PRATOS.filter(p=>!p.off&&S.qtd[p.id]>0).map(p=>({...p,q:S.qtd[p.id]}));
 function conta(){
  const it=itens(),fit=it.filter(p=>p.l==='fit').reduce((a,p)=>a+p.q,0),normal=it.filter(p=>p.l==='normal').reduce((a,p)=>a+p.q,0),n=fit+normal,P=PRECO[S.pac],A=PRECO.individual;
- let uf=A.fit,un=A.normal,ok=false,msg='';
+ const mix=fit>0&&normal>0,N={kit:'Kit',mes:'Meu Mês'}[S.pac];
+ let T=A,ok=false,msg='';
  if(!n)msg=S.pac==='individual'?'Escolhe pelo menos 1 marmita.':`Escolhe a partir de ${P.min} marmitas.`;
- else if(S.pac==='individual'){ok=n<=4;msg=ok?'Preço avulso por marmita.':'O Individual vai até 4 marmitas. Para 5 ou mais, volta e escolhe o Kit ou o Clube.'}
- else if(S.pac==='kit'&&fit&&normal)msg='O Kit é de uma linha só. Tira as marmitas de uma das linhas, ou volta e escolhe Individual ou Clube.';
- else if(n<P.min)msg=`${P.min-n===1?"Falta 1":"Faltam "+(P.min-n)} para fechar o ${S.pac==='kit'?'Kit':'Clube'}. Até lá, vale o preço avulso.`;
- else{ok=true;if(S.pac==='clube'&&fit&&normal)uf=un=27;else{uf=P.fit;un=P.normal}msg=S.pac==='kit'?'Kit fechado, com preço de kit.':'Clube fechado, com retiradas semanais por 4 semanas.'}
+ else if(S.pac==='individual'){ok=n<=4;msg=ok?'Preço avulso por marmita.':'O Individual vai até 4 marmitas. Para 5 ou mais, volta e escolhe o Kit ou o Meu Mês.'}
+ else if(n<P.min)msg=`${P.min-n===1?"Falta 1":"Faltam "+(P.min-n)} para fechar o ${N}. Até lá, vale o preço avulso.`;
+ else{ok=true;T=P;msg=S.pac==='kit'?'Kit fechado, com preço de kit.':'Meu Mês fechado, com retiradas semanais por 4 semanas.'}
+ if(mix&&(ok||n<P.min))msg+=` Misturando as linhas, cada uma sai a ${brl(T.misto)}.`;
+ const uf=mix?T.misto:T.fit,un=mix?T.misto:T.normal;
  return{it,fit,normal,n,uf,un,ok,msg,total:fit*uf+normal*un};
 }
 /* pedidos até terça, retirada na segunda seguinte */
@@ -66,7 +73,7 @@ const TIT={q:'Qual pacote?',c:'Tuas marmitas',e:'Retirada e valor',d:'Finalizar 
 function rQ(){$('#qty').innerHTML=Object.entries(PAC).map(([k,p])=>`<button type="button" class="qb" role="radio" data-k="${k}" aria-checked="${k===S.pac}"><b>${p.n}</b><span>${p.q}</span><i>Fit ${brl(PRECO[k].fit)}<br>Padrão ${brl(PRECO[k].normal)}</i></button>`).join('')}
 const step=(p,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(p.n)}"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Mais uma">+</button></div>`;
 function rC(){
- $('#chint').textContent=PAC[S.pac].h;
+ $('#chint').textContent=`${PAC[S.pac].l[0]}. ${misto(S.pac)}`;
  $$('#lin button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.lin));
  $('#dishes').innerHTML=PRATOS.filter(p=>p.l===S.lin).map(p=>`<article class="dish${p.off?' off':''}" data-p="${p.id}"><img src="img/${p.id}.webp" alt="" width="900" height="1200"><b>${p.n}</b><span>${p.d}</span><div class="df"></div></article>`).join('');
  rBar();
@@ -78,15 +85,15 @@ function rBar(){
  $('#bar').innerHTML=`<div><span>${c.n?pl(c.n):'Nenhuma marmita ainda'}</span><b>${brl(c.total)}</b></div><div class="rule"><i style="width:${Math.min(100,c.n/alvo*100)}%"></i></div><p>${c.msg}</p>`;
 }
 function rE(){
- const c=conta(),d=datas(),clube=S.pac==='clube';
+ const c=conta(),d=datas(),mes=S.pac==='mes';
  if(S.rec==='uber'&&S.pag==='vr')S.pag='pix';
- $('#when').innerHTML=`<b>Segunda, ${d.s}, das 8h às 13h</b>Rua Conde de Sarzedas, 270, São Paulo. Vale para pedidos confirmados até terça, ${d.t}, às 23h59.${clube?' No Clube, tu retira também nas três segundas seguintes.':''}`;
+ $('#when').innerHTML=`<b>Segunda, ${d.s}, das 8h às 13h</b>Rua Conde de Sarzedas, 270, São Paulo. Vale para pedidos confirmados até terça, ${d.t}, às 23h59.${mes?' No Meu Mês, tu retira também nas três segundas seguintes.':''}`;
  ['rec','pag'].forEach(k=>$$('#'+k+' button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v===S[k]);if(b.dataset.v==='vr')b.disabled=S.rec==='uber'}));
  $('#rech').textContent=S.rec==='uber'?'Tu chama a moto pelo app, por tua conta. O pedido precisa estar pago antes.':'Tu vem buscar no endereço acima.';
  $('#pagh').textContent=S.rec==='uber'?'VR e VA só valem na retirada pessoal.':{pix:'A chave é combinada pelo WhatsApp.',credito:'Por link de pagamento on-line, todas as bandeiras.',vr:'Só na retirada pessoal.'}[S.pag];
  $('#lines').innerHTML=[['Pacote',PAC[S.pac].n],c.fit&&[`Fit, ${c.fit} a ${brl(c.uf)}`,brl(c.fit*c.uf)],c.normal&&[`Padrão, ${c.normal} a ${brl(c.un)}`,brl(c.normal*c.un)]].filter(Boolean).map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('');
  $('#tot2').textContent=brl(c.total);$('#per').textContent=pl(c.n)+' no total';
- $('#sig').textContent=clube?'Pagamento integral na contratação. Depois da confirmação, os sabores não podem ser alterados.':'O pedido só entra em produção depois da confirmação do pagamento.';
+ $('#sig').textContent=mes?'Um único pedido e pagamento para as quatro semanas. Depois da confirmação, os sabores não podem ser alterados.':'O pedido só entra em produção depois da confirmação do pagamento.';
  $('#ml').innerHTML=c.it.map(p=>`<div class="mi"><img src="img/${p.id}.webp" alt="" width="64" height="64"><b>${p.n}</b><span>${pl(p.q)}, ${p.l==='fit'?'Fit':'Padrão'}</span></div>`).join('');
 }
 const REC={pessoal:'pessoal',uber:'moto Uber por minha conta'},PAG={pix:'Pix',credito:'cartão de crédito',vr:'VR ou VA'};
@@ -114,7 +121,7 @@ $('#rq .rs-new').onclick=$('#rq .rs-bg').onclick=()=>modal('#rq',false);
 $('#rs .rs-go').onclick=()=>{modal('#rs',false);show('c',1,true)};
 $('#rs .rs-new').onclick=()=>{modal('#rs',false);novo();show('q',-1,false)};
 document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
- if(b=f('.qb')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=PAC[S.pac].i+' Quer avançar?';modal('#rq',true,'#rq .rs-go')}
+ if(b=f('.qb')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=`${PAC[S.pac].d} ${PAC[S.pac].l[0]}. Quer avançar?`;modal('#rq',true,'#rq .rs-go')}
  else if(b=f('#dishes [data-d]')){const id=b.dataset.id,d=b.dataset.d;S.qtd[id]=Math.max(0,(S.qtd[id]||0)+ +d);if(!S.qtd[id])delete S.qtd[id];save();rBar();const nb=$(`#dishes [data-id="${id}"][data-d="${d}"]`);(nb.disabled?$(`#dishes [data-id="${id}"][data-d="1"]`):nb).focus({preventScroll:true})}
  else if(b=f('#lin button')){S.lin=b.dataset.v;save();rC()}
  else if(b=f('#rec button,#pag button')){if(!b.disabled){S[b.parentNode.id]=b.dataset.v;save();rE()}}
@@ -132,6 +139,9 @@ $('#fin').addEventListener('submit',e=>{e.preventDefault();const erro=(k,t)=>{$(
  if(S.rec==='uber'&&$('#quem').value.trim().length<2)return erro('quem','Falta o nome de quem a moto vai identificar.');
  show('ok',1,true)});
 show(st().g==='w'?st().s:'q',1,false);
+/* veio de um plano da página Pacotes: já abre nas marmitas dele */
+const plano=new URLSearchParams(location.search).get('plano');
+if(plano){history.replaceState(history.state,'',location.pathname);if(Object.hasOwn(PAC,plano)){S.pac=plano;save();show('c',1,true)}}
 if(scr==='q'&&itens().length&&Date.now()-visto>180000)modal('#rs',true,'#rs .rs-go');
 }
 /* entrada suave das seções e carrossel */
@@ -153,9 +163,10 @@ if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card
  const CORTES=[0,.28,.66,1],curso=()=>t.offsetHeight-pa.offsetHeight;
  const ver=()=>{if(!t.classList.contains('um'))return;const f=-t.getBoundingClientRect().top/curso(),n=f>=CORTES[2]?2:f>=CORTES[1]?1:0;if(n===at)return;at=n;
   cs.forEach((c,i)=>{c.classList.toggle('pac-on',i===n);bs[i].setAttribute('aria-expanded',i===n)})};
- const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.classList.add('um','mede');
-  t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();
-  if(calmo.matches||pa.scrollHeight>pa.clientHeight+1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
+ const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.style.removeProperty('--pilha');t.classList.add('um','mede');
+  t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();t.style.setProperty('--pilha',$('#cards').offsetHeight+'px');
+  const sobra=pa.getBoundingClientRect().bottom-parseFloat(getComputedStyle(pa).paddingBottom)-$('#cards').getBoundingClientRect().bottom;
+  if(calmo.matches||sobra<-1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
   void t.offsetHeight;t.classList.remove('mede')};
  bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
  const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}

@@ -818,7 +818,8 @@ body{font-variant-numeric:lining-nums}
 .um .card.pac-on .pac-b{grid-template-rows:1fr}
 .um .card .pac-c{display:block;min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .3s}
 .um .card.pac-on .pac-c{visibility:visible;opacity:1;transition:opacity .4s .12s,visibility 0s}
-.um .card .pac-i{box-sizing:border-box;min-height:var(--corpo,0);padding:0 24px 22px}
+.um .card .pac-i{box-sizing:border-box;padding:0 24px 22px}
+.mede .pac-i{min-height:var(--corpo,0)}
 .um .card .ds{margin:0 0 14px;min-height:0}
 .um .badge{top:22px;right:24px;font-size:13px;padding:4px 12px}
 .mede *{transition:none!important}.mede .palco{align-content:start}
@@ -827,3 +828,25 @@ body{font-variant-numeric:lining-nums}
 @media(min-width:761px) and (max-height:780px){.um .palco{padding-top:80px;gap:18px}.um .ph .tag,.um .ph .lead{display:none}.um .ph h2{font-size:36px}.um .pac-t{min-height:52px}.um .pac-on .pac-t{min-height:58px}.um .card .row{padding:9px 0}}
 .pac-t span{white-space:nowrap}
 @media(max-width:420px){.um .pac-on .pac-t{font-size:24px}.um .badge{font-size:12px;padding:3px 9px}}
+/* conteúdo dos planos */
+.um .palco,.um .cards{grid-auto-rows:max-content}.um .cards{min-height:var(--pilha,0);align-content:start}
+.pac-p{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pac-p span{display:block;font-size:14px;color:var(--mut)}.pac-p b{display:block;font:600 30px/1.1 "Cormorant Garamond",serif}
+.pac-l{list-style:none;margin:14px 0 12px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:15px;line-height:1.4}
+.pac-l li{position:relative;padding-left:22px}.pac-l li::before{content:"";position:absolute;left:3px;top:.32em;width:5px;height:9px;border:solid var(--ol);border-width:0 1.6px 1.6px 0;transform:rotate(42deg)}
+.pac-p small{font:400 13.5px Figtree,sans-serif;color:var(--mut)}.hl .pac-p small{color:#CBD6C0}
+.pac-f{display:flex;align-items:center;justify-content:space-between;gap:8px 20px}
+.pac-m{margin:0;font-size:14px;color:var(--mut)}
+.pac-a{flex:none;min-height:42px;padding:0 20px;font-size:15px}
+.hl .pac-p{border-color:rgba(248,236,226,.2)}.hl .pac-p span,.hl .pac-m{color:#CBD6C0}.hl .pac-l li::before{border-color:var(--co)}
+.hl .pac-a{color:#FBF4EC;box-shadow:inset 0 0 0 1.5px rgba(251,244,236,.6)}
+@media(max-width:760px){.pac-l{grid-template-columns:minmax(0,1fr);gap:5px;font-size:14.5px;margin:10px 0 8px}.pac-p{padding-bottom:10px}.pac-p b{font-size:27px}.pac-f{flex-direction:column;align-items:flex-start}.pac-m{font-size:13.5px}.um .card .ds{margin-bottom:8px}
+.um .badge{position:static;align-self:flex-start;margin-bottom:6px}}
+@media(max-width:760px) and (max-height:860px){.um .palco{padding:12px 0 80px;gap:12px}.um .ph .tag,.um .ph .lead{display:none}.um .ph h2{margin:0!important;font-size:min(6.5vw,29px);white-space:nowrap}.um .cards{gap:7px}.um .pac-t{min-height:46px}.um .pac-on .pac-t{min-height:50px}}
+@media(max-width:760px) and (max-height:690px){.um .palco{padding:8px 0 76px;gap:8px}.um .cards{gap:6px}.um .pac-t{min-height:38px;font-size:19px}.um .pac-on .pac-t{min-height:40px;font-size:23px}.um .card .pac-i{padding:0 16px 12px}.um .card .ds{font-size:14px;line-height:1.35;margin-bottom:6px}.um .badge{display:none}.pac-p{padding-bottom:6px}.pac-p span{font-size:13px}.pac-p b{font-size:23px}.pac-l{font-size:13.5px;line-height:1.3;gap:3px;margin:7px 0 6px}.pac-f{gap:6px}.pac-m{font-size:13px}.pac-a{min-height:38px;font-size:14.5px}}
+@media(max-width:760px) and (max-height:615px){.um .palco{gap:6px}.pac-l{font-size:13px;gap:1px}.pac-p{padding-bottom:4px}}
+@media(min-width:761px) and (max-height:700px){.um .palco{padding:74px 0 12px;gap:10px}.um .ph h2{font-size:30px;margin:0!important}.um .cards{gap:7px}.um .pac-t{min-height:44px}.um .pac-on .pac-t{min-height:50px}.um .badge{top:13px}.um .card .ds{margin-bottom:8px}.um .card .pac-i{padding-bottom:16px}.pac-p{padding-bottom:9px}.pac-l{gap:5px 24px;margin:10px 0 8px}}
+/* lista aberta (sem espaço para a pilha): cada plano em uma coluna só */
+.trilho:not(.um) .pac-l{grid-template-columns:minmax(0,1fr)}.trilho:not(.um) .pac-p small{display:block}
+.trilho:not(.um) .pac-f{flex-direction:column;align-items:flex-start;margin-top:auto;gap:12px}
+.pac-p b{white-space:nowrap}@media(max-width:420px){.um .pac-p{gap:10px}.um .pac-p b{font-size:24px}.um .pac-p small{font-size:12.5px}}
