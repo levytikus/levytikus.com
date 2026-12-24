@@ -154,14 +154,17 @@ $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d
 /* Pacotes: pilha vertical retrátil. CORTES diz em que fração do percurso cada troca acontece: o da zona abre, os outros ficam recolhidos em barras.
    Sem espaço na altura ou com movimento reduzido, os pacotes ficam todos abertos, em lista. */
 if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),bs=$$('#cards .pac-t'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
- const CORTES=[0,.28,.66,1],curso=()=>t.offsetHeight-pa.offsetHeight;
- const ver=()=>{if(!t.classList.contains('um'))return;const f=-t.getBoundingClientRect().top/curso(),n=f>=CORTES[2]?2:f>=CORTES[1]?1:0;if(n===at)return;at=n;
+ const CORTES=[0,.2,.6,1],curso=()=>t.offsetHeight-pa.offsetHeight;let topo=0;
+ const ver=()=>{if(!t.classList.contains('um'))return;const f=(topo-t.getBoundingClientRect().top)/curso(),n=f>=CORTES[2]?2:f>=CORTES[1]?1:0;if(n===at)return;at=n;
   cs.forEach((c,i)=>{c.classList.toggle('pac-on',i===n);bs[i].setAttribute('aria-expanded',i===n)})};
  const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.style.removeProperty('--pilha');t.classList.add('um','mede');
   t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();t.style.setProperty('--pilha',$('#cards').offsetHeight+'px');
-  const sobra=pa.getBoundingClientRect().bottom-parseFloat(getComputedStyle(pa).paddingBottom)-$('#cards').getBoundingClientRect().bottom;
+  /* livre: o que sobra da tela tirando o menu; a pilha para centralizada nele */
+  const cel=innerWidth<=760,cima=cel?10:78,baixo=cel?78:14,sobra=innerHeight-cima-baixo-$('#cards').offsetHeight;topo=cima+Math.max(0,Math.round(sobra/2));t.style.setProperty('--topo',topo+'px');
+  /* a primeira troca vem logo que a pilha prende, nunca antes de 180 px de rolagem */
+  const k=curso(),y=t.getBoundingClientRect().top+scrollY-topo;CORTES[1]=Math.min(.4,Math.max(.05,(180-y)/k));CORTES[2]=(1+CORTES[1])/2;at=-1;ver();
   if(calmo.matches||sobra<-1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
   void t.offsetHeight;t.classList.remove('mede')};
- bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
+ bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY-topo+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
  const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 }
