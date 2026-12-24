@@ -10,11 +10,11 @@ const pl=n=>n+(n===1?' marmita':' marmitas');
 const PRECO={individual:{fit:28,normal:30,misto:30},kit:{fit:26,normal:28,misto:28,min:5},mes:{fit:25,normal:27,misto:27,min:20}};
 const PAC={
  individual:{n:'Individual',q:'De 1 a 4 marmitas',d:'Experimenta nossos sabores no teu ritmo.',b:'Escolher minhas marmitas',m:'Pedidos mistos',
-  l:['De 1 a 4 marmitas','5 opções de pratos por semana','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Sem compromisso de continuidade']},
+  l:['De 1 a 4 marmitas','10 opções por semana: 5 Padrão e 5 Fit','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Sem compromisso de continuidade']},
  kit:{n:'Kit SaboRe',q:'A partir de 5 marmitas',d:'Tua semana mais prática, saborosa e econômica.',b:'Montar meu kit',m:'Kits mistos',
-  l:['A partir de 5 marmitas, sem limite máximo','5 opções de pratos por semana','Monta teu kit com os sabores que preferir','Possibilidade de misturar Padrão e Fit','Economia em relação à compra individual','Sem compromisso de continuidade']},
+  l:['A partir de 5 marmitas, sem limite máximo','10 opções por semana: 5 Padrão e 5 Fit','Monta teu kit com os sabores que preferir','Possibilidade de misturar Padrão e Fit','Economia em relação à compra individual','Sem compromisso de continuidade']},
  mes:{n:'Meu Mês SaboRe',q:'A partir de 20, em 4 semanas',d:'Quatro semanas de refeições resolvidas em uma única compra.',b:'Planejar meu mês',m:'Planejamentos mistos',hl:'Mais economia e benefícios',
-  l:['A partir de 20 marmitas em quatro semanas','Acesso antecipado a 20 opções de pratos','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem fidelidade ou renovação automática']}};
+  l:['A partir de 20 marmitas em quatro semanas','Acesso antecipado a 40 opções de pratos','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem fidelidade ou renovação automática']}};
 const misto=k=>`${PAC[k].m}: ${brl(PRECO[k].misto)} por unidade.`;
 /* o cardápio fica em cardapio.js, carregado só na página do pedido */
 const PRATOS=typeof CARDAPIO==='undefined'?[]:CARDAPIO.flatMap((s,w)=>s.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));
