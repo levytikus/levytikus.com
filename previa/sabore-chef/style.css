@@ -865,6 +865,6 @@ body{font-variant-numeric:lining-nums}
 .dish.so>img,.dish.so>.nf{grid-column:1;grid-row:1/5;height:100%;min-width:0;aspect-ratio:auto}.dish.so>:not(img):not(.nf){grid-column:2}.dish.so .df{align-self:end;padding-bottom:14px}
 /* itens que só os planos maiores têm */
 .pac-l .pac-n{color:#716C5F}
-.pac-l .pac-n::before,.pac-l .pac-n::after{content:"";position:absolute;left:1px;top:.66em;width:10px;height:0;border:solid #8E8778;border-width:1.5px 0 0;transform:rotate(45deg)}
+.pac-l .pac-n::before,.pac-l .pac-n::after{content:"";position:absolute;left:1px;top:.66em;width:10px;height:0;border:solid #B8232A;border-width:1.8px 0 0;transform:rotate(45deg)}
 .pac-l .pac-n::after{transform:rotate(-45deg)}
 .pac-s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
