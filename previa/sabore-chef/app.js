@@ -16,18 +16,9 @@ const PAC={
  mes:{n:'Meu Mês SaboRe',q:'A partir de 20, em 4 semanas',d:'Quatro semanas de refeições resolvidas em uma única compra.',b:'Planejar meu mês',m:'Planejamentos mistos',hl:'Mais economia e benefícios',
   l:['A partir de 20 marmitas em quatro semanas','Acesso antecipado a 20 opções de pratos','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem fidelidade ou renovação automática']}};
 const misto=k=>`${PAC[k].m}: ${brl(PRECO[k].misto)} por unidade.`;
-const PRATOS=[
- ['frango-legumes','Frango com legumes e arroz','Frango temperado, legumes no vapor e arroz soltinho.','fit'],
- ['carne-desfiada','Carne desfiada com legumes e purê','Carne desfiada, legumes e purê leve.','fit'],
- ['peixe-pesto','Peixe ao pesto com penne','Peixe ao molho pesto com penne.','fit'],
- ['salmao-maracuja','Salmão ao maracujá com arroz e purê','Salmão ao molho de maracujá, arroz e purê.','fit'],
- ['carne-banana','Carne acebolada com banana-da-terra e arroz','Carne acebolada, banana-da-terra dourada e arroz soltinho.','normal'],
- ['carne-moida','Carne moída com arroz e feijão','Carne moída bem temperada, arroz soltinho e feijão carioca.','normal'],
- ['frango-batata','Frango ao molho com batata rústica','Frango ao molho com batata rústica dourada.','normal'],
- ['quibe-lentilha','Quibe com arroz e lentilha','Quibe assado, arroz e lentilha temperada.','normal'],
- ['fricasse','Fricassé de frango com arroz, feijão e farofa','Fricassé cremoso de frango, arroz, feijão e farofa crocante.','normal'],
- ['carne-pure','Carne ao molho com purê','Carne cozida devagar no molho, com purê cremoso.','normal',true]
-].map(([id,n,d,l,off])=>({id,n,d,l,off:!!off}));
+/* o cardápio fica em cardapio.js, carregado só na página do pedido */
+const PRATOS=typeof CARDAPIO==='undefined'?[]:CARDAPIO.flatMap((s,w)=>s.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));
+const LIN={fit:'Fit',normal:'Padrão'};
 
 /* página de pacotes */
 if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3><button type="button" class="pac-t"><span>${p.n}</span><span class="pac-r">Fit ${brl(PRECO[k].fit)}, Padrão ${brl(PRECO[k].normal)}</span></button></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p><div class="pac-p">${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div><span>${t}</span><b>${brl(PRECO[k][l])} <small>por unidade</small></b></div>`).join('')}</div><ul class="pac-l">${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pac-f"><p class="pac-m">${misto(k)}</p><a class="btn g pac-a" href="pedido.html?plano=${k}">${p.b}</a></div></div></div></div></article>`).join('');
@@ -49,12 +40,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&exOpen)exit(false)});
 
 /* pedido em telas */
 if($('#qty')){
-const KEY='sb_pedido',ZERO=()=>({pac:'individual',qtd:{},lin:'fit',rec:'pessoal',pag:'pix',f:{}});
+const KEY='sb_pedido',ZERO=()=>({pac:'individual',qtd:{},rec:'pessoal',pag:'pix',f:{}});
 let S=ZERO(),visto=0;
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.S&&PAC[v.S.pac]){S=Object.assign(ZERO(),v.S);visto=+v.ts||0}}catch(_){}
 let scr='q';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,ts:Date.now()}))}catch(_){}};
-const itens=()=>PRATOS.filter(p=>!p.off&&S.qtd[p.id]>0).map(p=>({...p,q:S.qtd[p.id]}));
+const itens=()=>PRATOS.filter(p=>!p.off&&(S.pac==='mes'||!p.w)&&S.qtd[p.id]>0).map(p=>({...p,q:S.qtd[p.id]}));
 function conta(){
  const it=itens(),fit=it.filter(p=>p.l==='fit').reduce((a,p)=>a+p.q,0),normal=it.filter(p=>p.l==='normal').reduce((a,p)=>a+p.q,0),n=fit+normal,P=PRECO[S.pac],A=PRECO.individual;
  const mix=fit>0&&normal>0,N={kit:'Kit',mes:'Meu Mês'}[S.pac];
@@ -68,14 +59,17 @@ function conta(){
  return{it,fit,normal,n,uf,un,ok,msg,total:fit*uf+normal*un};
 }
 /* pedidos até terça, retirada na segunda seguinte */
-function datas(h=new Date()){const t=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(2-h.getDay()+7)%7),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6),f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return{t:f(t),s:f(s)}}
+function datas(h=new Date()){const t=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(2-h.getDay()+7)%7),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6),f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return{t:f(t),s:f(s),sem:[0,7,14,21].map(n=>f(new Date(s.getFullYear(),s.getMonth(),s.getDate()+n)))}}
 const TIT={q:'Qual pacote?',c:'Tuas marmitas',e:'Retirada e valor',d:'Finalizar pedido',ok:'Enviar pedido'},ORD=['q','c','e','d','ok'];
 function rQ(){$('#qty').innerHTML=Object.entries(PAC).map(([k,p])=>`<button type="button" class="qb" role="radio" data-k="${k}" aria-checked="${k===S.pac}"><b>${p.n}</b><span>${p.q}</span><i>Fit ${brl(PRECO[k].fit)}<br>Padrão ${brl(PRECO[k].normal)}</i></button>`).join('')}
 const step=(p,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(p.n)}"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Mais uma">+</button></div>`;
+const foto=(p,w,h)=>p.foto?`<img src="img/${p.foto}" alt="" width="${w}" height="${h}"${p.w?' loading="lazy"':''}>`:`<div class="nf"><img src="img/logo.webp" alt="" width="977" height="766" loading="lazy"></div>`;
 function rC(){
+ const mes=S.pac==='mes',d=datas();
  $('#chint').textContent=`${PAC[S.pac].l[0]}. ${misto(S.pac)}`;
- $$('#lin button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.lin));
- $('#dishes').innerHTML=PRATOS.filter(p=>p.l===S.lin).map(p=>`<article class="dish${p.off?' off':''}" data-p="${p.id}"><img src="img/${p.id}.webp" alt="" width="900" height="1200"><b>${p.n}</b><span>${p.d}</span><div class="df"></div></article>`).join('');
+ $('#sem').hidden=!mes;
+ $('#sem').innerHTML=mes?CARDAPIO.map((_,w)=>`<button type="button" data-w="${w}">Semana ${w+1}</button>`).join(''):'';
+ $('#dishes').innerHTML=CARDAPIO.slice(0,mes?undefined:1).map((_,w)=>`<h3 class="car-t" id="car-${w}">${mes?'Semana '+(w+1):'Cardápio da semana'}<span>${PRATOS.filter(p=>p.w===w).length} opções, retirada em ${d.sem[w]}</span></h3>`+PRATOS.filter(p=>p.w===w).map((p,i,a)=>`<article class="dish${p.off?' off':''}${i%2===0&&i===a.length-1?' so':''}" data-p="${p.id}">${foto(p,900,1200)}<em class="dl">${LIN[p.l]}, ${p.l==='fit'?300:370} g</em><b>${p.n}</b><span>${p.d}</span><div class="df"></div></article>`).join('')).join('');
  rBar();
 }
 function rBar(){
@@ -94,14 +88,14 @@ function rE(){
  $('#lines').innerHTML=[['Pacote',PAC[S.pac].n],c.fit&&[`Fit, ${c.fit} a ${brl(c.uf)}`,brl(c.fit*c.uf)],c.normal&&[`Padrão, ${c.normal} a ${brl(c.un)}`,brl(c.normal*c.un)]].filter(Boolean).map(l=>`<div class="ln"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('');
  $('#tot2').textContent=brl(c.total);$('#per').textContent=pl(c.n)+' no total';
  $('#sig').textContent=mes?'Um único pedido e pagamento para as quatro semanas. Depois da confirmação, os sabores não podem ser alterados.':'O pedido só entra em produção depois da confirmação do pagamento.';
- $('#ml').innerHTML=c.it.map(p=>`<div class="mi"><img src="img/${p.id}.webp" alt="" width="64" height="64"><b>${p.n}</b><span>${pl(p.q)}, ${p.l==='fit'?'Fit':'Padrão'}</span></div>`).join('');
+ $('#ml').innerHTML=c.it.map(p=>`<div class="mi">${foto(p,64,64)}<b>${p.n}</b><span>${mes?`Semana ${p.w+1}, `:''}${pl(p.q)}, ${LIN[p.l]}</span></div>`).join('');
 }
 const REC={pessoal:'pessoal',uber:'moto Uber por minha conta'},PAG={pix:'Pix',credito:'cartão de crédito',vr:'VR ou VA'};
 function rOk(){
- const c=conta(),d=datas(),n=(S.f.nm||'').trim();
+ const c=conta(),d=datas(),n=(S.f.nm||'').trim(),linha=p=>`${p.q}x ${p.n} (${LIN[p.l]})`;
  $('#okt').textContent=`Pedido montado${n?', '+n.split(/\s+/)[0]:''}!`;
  $('#okr').textContent=`${PAC[S.pac].n}, ${pl(c.n)}, ${brl(c.total)}. Retirada na segunda, ${d.s}.`;
- $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou ${n} e montei um pedido no site.`,'',`Pacote: ${PAC[S.pac].n}`,...c.it.map(p=>`${p.q}x ${p.n} (${p.l==='fit'?'Fit':'Padrão'})`),'',`Total: ${brl(c.total)}`,`Retirada: ${REC[S.rec]}, segunda, ${d.s}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${S.f.quem}`]:[]),`Pagamento: ${PAG[S.pag]}`,`Telefone: ${S.f.tel}`].join('\n'));
+ $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou ${n} e montei um pedido no site.`,'',`Pacote: ${PAC[S.pac].n}`,...(S.pac==='mes'?d.sem.flatMap((dt,w)=>{const s=c.it.filter(p=>p.w===w);return s.length?['',`Semana ${w+1}, retirada em ${dt}:`,...s.map(linha)]:[]}):c.it.map(linha)),'',`Total: ${brl(c.total)}`,`Retirada: ${REC[S.rec]}, segunda, ${d.s}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${S.f.quem}`]:[]),`Pagamento: ${PAG[S.pag]}`,`Telefone: ${S.f.tel}`].join('\n'));
 }
 function show(s,dir,push){
  if(ORD.indexOf(s)>1&&!conta().ok)s='c';
@@ -123,7 +117,7 @@ $('#rs .rs-new').onclick=()=>{modal('#rs',false);novo();show('q',-1,false)};
 document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
  if(b=f('.qb')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=`${PAC[S.pac].d} ${PAC[S.pac].l[0]}. Quer avançar?`;modal('#rq',true,'#rq .rs-go')}
  else if(b=f('#dishes [data-d]')){const id=b.dataset.id,d=b.dataset.d;S.qtd[id]=Math.max(0,(S.qtd[id]||0)+ +d);if(!S.qtd[id])delete S.qtd[id];save();rBar();const nb=$(`#dishes [data-id="${id}"][data-d="${d}"]`);(nb.disabled?$(`#dishes [data-id="${id}"][data-d="1"]`):nb).focus({preventScroll:true})}
- else if(b=f('#lin button')){S.lin=b.dataset.v;save();rC()}
+ else if(b=f('#sem button'))$('#car-'+b.dataset.w).scrollIntoView();
  else if(b=f('#rec button,#pag button')){if(!b.disabled){S[b.parentNode.id]=b.dataset.v;save();rE()}}
  else if(f('#cnext')){if(conta().ok)show('e',1,true);else{const a=$('#bar');a.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240})}}
  else if(b=f('#stage .go'))show(b.dataset.go,1,true);

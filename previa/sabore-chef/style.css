@@ -293,7 +293,7 @@ html.lock{overflow:hidden}
 .calh b{font:500 20px "Cormorant Garamond",serif;color:var(--ink)}.calh b::first-letter{text-transform:uppercase}
 .cn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:500 24px/1 Figtree,sans-serif;color:var(--olD);cursor:pointer}.cn:disabled{opacity:.3;cursor:default}
 .wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
-.wk span{font:600 13px Figtree,sans-serif;color:var(--mut);padding:6px 0}
+.car-t span{font:600 13px Figtree,sans-serif;color:var(--mut);padding:6px 0}
 .day{aspect-ratio:1;border:0;border-radius:12px;background:var(--bg);font:600 16px Figtree,sans-serif;color:var(--ink);cursor:pointer}
 .day:disabled{background:transparent;color:#B7AC9C;cursor:default}
 .day.on{background:var(--olD);color:#FBF4EC}
@@ -850,3 +850,15 @@ body{font-variant-numeric:lining-nums}
 .trilho:not(.um) .pac-l{grid-template-columns:minmax(0,1fr)}.trilho:not(.um) .pac-p small{display:block}
 .trilho:not(.um) .pac-f{flex-direction:column;align-items:flex-start;margin-top:auto;gap:12px}
 .pac-p b{white-space:nowrap}@media(max-width:420px){.um .pac-p{gap:10px}.um .pac-p b{font-size:24px}.um .pac-p small{font-size:12.5px}}
+/* cardápio por semana */
+#sem{position:sticky;top:84px;z-index:4;margin:0 0 6px;background:var(--paper)}#sem button{padding:0 4px;white-space:nowrap}#sem button:hover{background:var(--coL)}
+.dishes .car-t{grid-column:1/-1;margin:14px 0 0;font-size:26px;line-height:1.15;scroll-margin-top:150px}.dishes .car-t:first-child{margin-top:4px}
+.car-t span{display:block;margin-top:3px;font:400 14.5px Figtree,sans-serif;color:var(--mut)}
+.dish .dl{padding:12px 14px 0;font:600 13.5px Figtree,sans-serif;color:var(--ol)}.dish .dl+b{padding-top:3px}
+.dish .nf{aspect-ratio:4/3;display:grid;place-items:center;background:var(--coL)}.dish.on .nf{background:var(--paper)}
+.dish .nf img{width:44%;height:auto;aspect-ratio:auto;object-fit:contain}
+.menus-list .nf{width:64px;height:64px;grid-row:1/3;display:grid;place-items:center;border-radius:10px;background:var(--coL)}.menus-list .nf img{width:50px;height:auto;border-radius:0;object-fit:contain}
+@media(max-width:760px){#sem{top:8px}#sem button{font-size:14px}.dishes .car-t{scroll-margin-top:72px;font-size:24px}.dish .dl{padding:10px 11px 0;font-size:13px}.dish .dl+b{padding-top:3px}}
+/* prato ímpar no fim da semana: deitado, na largura toda */
+.dish.so{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;padding:0}
+.dish.so>img,.dish.so>.nf{grid-column:1;grid-row:1/5;height:100%;min-width:0;aspect-ratio:auto}.dish.so>:not(img):not(.nf){grid-column:2}.dish.so .df{align-self:end;padding-bottom:14px}
