@@ -25,7 +25,7 @@ const PRATOS=[
 ].map(([id,n,d,l,off])=>({id,n,d,l,off:!!off}));
 
 /* página de pacotes */
-if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}">${p.hl?`<span class="badge">${p.hl}</span>`:''}<h3>${p.n}</h3><p class="ds">${p.d}</p>${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div class="row"><span class="u">${t}</span><span class="pr">${brl(PRECO[k][l])}</span></div>`).join('')}<p class="inc">${p.i}</p></article>`).join('');
+if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3><button type="button" class="pac-t"><span>${p.n}</span><span class="pac-r">Fit ${brl(PRECO[k].fit)}, Padrão ${brl(PRECO[k].normal)}</span></button></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p>${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div class="row"><span class="u">${t}</span><span class="pr">${brl(PRECO[k][l])}</span></div>`).join('')}<p class="inc">${p.i}</p></div></div></div></article>`).join('');
 
 /* aviso de saída: o voltar volta uma etapa e só sai do site com confirmação */
 document.body.insertAdjacentHTML('beforeend',`<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p>${$('#qty')?'Teu pedido ainda não foi enviado. Se sair agora, ele não chega até a SaboRe.':'Fica mais um pouquinho. Dá para montar o pedido em poucos toques.'}</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
@@ -147,15 +147,16 @@ $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d
  t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();stop();go(cur+k)}});
  ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
  addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
-/* Pacotes: um por vez. A rolagem do trilho tem uma zona por pacote; ao entrar na próxima, o anterior recua.
-   Sem espaço na altura ou com movimento reduzido, os pacotes ficam em lista. */
-if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),nomes=Object.values(PAC).map(p=>p.n),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
- $('#qual').innerHTML=nomes.map(n=>`<button type="button">${n}</button>`).join('');const bs=$$('#qual button');
+/* Pacotes: pilha vertical retrátil. A rolagem do trilho tem uma zona por pacote: o da zona abre, os outros ficam recolhidos em barras.
+   Sem espaço na altura ou com movimento reduzido, os pacotes ficam todos abertos, em lista. */
+if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),bs=$$('#cards .pac-t'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
  const zona=()=>(t.offsetHeight-pa.offsetHeight)/cs.length;
  const ver=()=>{if(!t.classList.contains('um'))return;const n=Math.max(0,Math.min(cs.length-1,Math.floor(-t.getBoundingClientRect().top/zona())));if(n===at)return;at=n;
-  cs.forEach((c,i)=>{c.classList.toggle('foi',i<n);c.classList.toggle('vem',i>n)});bs.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
- const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.classList.add('um');cs.forEach(c=>c.classList.remove('foi','vem'));
-  if(calmo.matches||pa.scrollHeight>pa.clientHeight+1)t.classList.remove('um');ver()};
- bs.forEach((b,i)=>b.onclick=()=>scrollTo({top:t.getBoundingClientRect().top+scrollY+zona()*(i+.5),behavior:'smooth'}));
+  cs.forEach((c,i)=>{c.classList.toggle('pac-on',i===n);bs[i].setAttribute('aria-expanded',i===n)})};
+ const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.classList.add('um','mede');
+  t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();
+  if(calmo.matches||pa.scrollHeight>pa.clientHeight+1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
+  void t.offsetHeight;t.classList.remove('mede')};
+ bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY+zona()*(i+.5),behavior:'smooth'})});
  const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 }
