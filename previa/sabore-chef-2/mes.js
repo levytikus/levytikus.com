@@ -1,0 +1,87 @@
+/* Meu Mês SaboRe: contrata, paga, desbloqueia os quatro cardápios, distribui as marmitas e só paga de novo se acrescentar algo.
+   PRÉVIA: o pagamento é simulado e o bloqueio vale só neste aparelho. No site de verdade, quem libera os cardápios é o servidor, depois do pagamento confirmado. */
+{
+const {$,$$,brl,esc,pl,WA,PRECO,datas,foto,tag,modal,volta}=SB;
+const KEY='sb2_mes',QT=[20,25,30,40,50,60];
+const LI={fit:['Só Fit','300 g'],normal:['Só Padrão','370 g'],misto:['Combinar Fit e Padrão','Liberdade de escolha']},NL={fit:'linha Fit',normal:'linha Padrão',misto:'Fit e Padrão'};
+const SOB=[['pudim','Pudim artesanal',20],['uva','Delícia de uva',20]];
+const ZERO=()=>({q:20,l:'misto',pago:false,visto:false,mais:false,nome:'',tel:'',pag:'pix',qtd:{},sob:{},rec:'pessoal'});
+let M=ZERO(),sem=0,scr='';
+try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(_){}};
+const un=()=>PRECO.mes[M.l],total=()=>M.q*un();
+let P=[];
+const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=1';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
+const meus=()=>P.filter(p=>!p.off&&(M.l==='misto'||p.l===M.l));
+const soma=w=>meus().filter(p=>w==null||p.w===w).reduce((a,p)=>a+(M.qtd[p.id]||0),0);
+const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0]]||0)*x[2],0);return{n,m:n*un(),s,t:n*un()+s}};
+const passo=(id,n,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(n)}"><button type="button" data-d="-1" data-id="${id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${id}" aria-label="Mais uma">+</button></div>`;
+const marca=(s,v)=>$$(s+' button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===String(v)));
+
+const T={
+p(){
+ $('#mq').innerHTML=QT.map(q=>`<button type="button" role="radio" data-v="${q}" aria-checked="${q===M.q}"><b>${q} <small>marmitas</small></b><span>${brl(q*un())}</span></button>`).join('');
+ $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span><b>${n}</b>${d}</span><em>${brl(PRECO.mes[k])} <small>cada</small></em></button>`).join('');
+ $('#mtot').textContent=brl(total());
+},
+g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}. Assim que o pagamento for confirmado, os quatro cardápios abrem para você.`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
+u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
+m(){
+ const d=datas();$('#mres').textContent=`${pl(M.q)}, ${NL[M.l]}`;
+ $('#msem').innerHTML=[0,1,2,3].map(w=>`<button type="button" role="tab" data-w="${w}" aria-selected="${w===sem}" aria-checked="${w===sem}"><span class="lg">Semana </span><span class="ct">Sem. </span>${w+1}<i>${soma(w)||''}</i></button>`).join('');
+ $('#mret').innerHTML=`Retirada na segunda, <b>${d.sem[sem]}</b>`;
+ $('#mdl').innerHTML=meus().filter(p=>p.w===sem).map((p,i,a)=>{const q=M.qtd[p.id]||0;return `<article class="dish${q?' on':''}${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span><div class="df">${passo(p.id,p.n,q)}</div></article>`}).join('');
+ $('#mprox').textContent=sem<3?`Ir para a semana ${sem+2}`:'Rever a semana 1';
+ const n=soma(),c=compl(),f=M.q-n;
+ $('#mbar').innerHTML=`<div><span>${Math.min(n,M.q)} de ${M.q} escolhidas</span><b>${c.n?'+ '+brl(c.m):f?(f===1?'falta 1':'faltam '+f):'tudo certo'}</b></div><div class="rule"><i style="width:${Math.min(100,n/M.q*100)}%"></i></div><p>${c.n?`${c.n===1?'1 marmita adicional entra':c.n+' marmitas adicionais entram'} no complemento, no fim.`:f?'As marmitas do pacote já estão pagas.':'Pacote distribuído. Pode continuar.'}</p>`;
+},
+s(){
+ $('#msob').innerHTML=SOB.map(([k,n,v])=>`<article><div class="nf"><img src="img/logo.webp" alt="" width="977" height="766"></div><div><b>${n}</b><span>${brl(v)} cada</span></div>${passo(k,n,M.sob[k]||0)}</article>`).join('');
+ const s=compl().s;$('#sok').textContent=s?`Adicionar, ${brl(s)}`:'Continuar sem adicionais';
+},
+r(){
+ const d=datas(),c=compl();marca('#mrec',M.rec);
+ $('#rlis').innerHTML=[0,1,2,3].map(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return `<div><h2>Semana ${w+1}<span>${d.sem[w]}</span></h2>${it.length?it.map(p=>`<p><b>${M.qtd[p.id]}</b>${p.n}</p>`).join(''):'<p class="vz">Sem retirada nesta semana.</p>'}</div>`}).join('');
+ $('#rtot').innerHTML=`<p><span>Pacote de ${pl(M.q)}</span><b>${brl(total())}, pago</b></p>`+(c.n?`<p><span>${c.n===1?'1 marmita adicional':c.n+' marmitas adicionais'}</span><b>${brl(c.m)}</b></p>`:'')+SOB.filter(x=>M.sob[x[0]]).map(x=>`<p><span>${x[1]}, ${M.sob[x[0]]}</span><b>${brl(M.sob[x[0]]*x[2])}</b></p>`).join('')+`<p class="tt"><span>${c.t?'Complemento, num pagamento só':'Falta pagar'}</span><b>${c.t?brl(c.t):'Nada'}</b></p>`;
+ $('#rwa').textContent='Confirmar pelo WhatsApp';
+ $('#rwa').href=WA+'?text='+encodeURIComponent(['[Prévia do site: pagamento simulado]',`Olá, SaboRe! Sou ${M.nome} e montei meu mês no site.`,'',`Pacote: ${pl(M.q)}, ${NL[M.l]}, ${brl(total())}`,...[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}, retirada em ${d.sem[w]}:`,...it.map(p=>`${M.qtd[p.id]}x ${p.n}`)]:[]}),...(c.t?['','Complemento:',...(c.n?[`${c.n}x marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[]),'',`Retirada: ${M.rec==='uber'?'moto Uber por minha conta':'pessoal'}`,`Telefone: ${M.tel}`].join('\n'));
+}};
+const base=()=>M.pago?(M.visto?'m':'u'):'p';
+function show(s,push){
+ if(M.pago?!'umsr'.includes(s):!'pg'.includes(s))s=base();
+ if('sr'.includes(s)&&soma()<M.q)s='m';
+ if(push)history.pushState({g:'w',s},'');
+ scr=s;$$('#mm .scr').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$('#mz').hidden=!M.pago;T[s]();scrollTo({top:0,behavior:'instant'});
+}
+volta(e=>show(e&&e.g==='w'?e.s:base()));
+document.body.insertAdjacentHTML('beforeend','<div class="rs" id="mais" aria-hidden="true"><div class="rs-bg"></div><div class="rs-p" role="alertdialog" aria-modal="true" aria-labelledby="mst"><h3 id="mst">Seu pacote já está completo.</h3><p id="msp"></p><div class="rs-b"><button type="button" class="rs-go">Acrescentar</button><button type="button" class="rs-new">Agora não</button></div></div></div>');
+let pend=null;
+const soma1=(id,d)=>{M.qtd[id]=Math.max(0,(M.qtd[id]||0)+d);if(!M.qtd[id])delete M.qtd[id];if(soma()<=M.q)M.mais=false;save();T.m();foca('#mdl',id,d)};
+const foca=(s,id,d)=>{const b=$(`${s} [data-id="${id}"][data-d="${d}"]`);(b.disabled?$(`${s} [data-id="${id}"][data-d="1"]`):b).focus({preventScroll:true})};
+$('#mais .rs-go').onclick=()=>{modal('#mais',false);M.mais=true;soma1(pend,1)};
+$('#mais .rs-new').onclick=$('#mais .rs-bg').onclick=()=>modal('#mais',false);
+$('#mm').addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
+ if(b=f('#mq button')){M.q=+b.dataset.v;save();T.p()}
+ else if(b=f('#mlin button')){M.l=b.dataset.v;save();T.p()}
+ else if(f('#contratar'))show('g',true);
+ else if(b=f('#gpag button')){M.pag=b.dataset.v;save();marca('#gpag',M.pag)}
+ else if(b=f('#mrec button')){M.rec=b.dataset.v;save();T.r()}
+ else if(b=f('#msem button')){sem=+b.dataset.w;T.m()}
+ else if(f('#mprox')){sem=(sem+1)%4;T.m();scrollTo({top:0,behavior:'instant'})}
+ else if(b=f('#mdl [data-d]')){const d=+b.dataset.d;if(d>0&&soma()>=M.q&&!M.mais){pend=b.dataset.id;$('#msp').textContent=`As ${M.q} marmitas já foram distribuídas. Quer acrescentar outras por ${brl(un())} cada? Elas entram num complemento, pago no fim.`;modal('#mais',true,'#mais .rs-go')}else soma1(b.dataset.id,d)}
+ else if(b=f('#msob [data-d]')){const k=b.dataset.id;M.sob[k]=Math.max(0,(M.sob[k]||0)+ +b.dataset.d);save();T.s();foca('#msob',k,b.dataset.d)}
+ else if(f('#mok')){if(soma()>=M.q)show('s',true);else $('#mbar').animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240})}
+ else if(b=f('[data-go]')){if(b.dataset.go==='m'){M.visto=true;save();show('m')}else show(b.dataset.go,true)}
+ else if(f('.back'))history.back();
+ else if(f('#zerar')){M=ZERO();sem=0;save();history.state&&history.state.g==='w'&&history.replaceState({g:'w',s:'p'},'');show('p')}
+});
+$('#gtel').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+$('#gf').addEventListener('input',()=>$('#gerr').textContent='');
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const erro=(k,t)=>{$('#gerr').textContent=t;$(k).focus()};
+ M.nome=$('#gnm').value.trim();M.tel=$('#gtel').value;
+ if(M.nome.length<2)return erro('#gnm','Falta preencher seu nome.');
+ if(M.tel.replace(/\D/g,'').length<10)return erro('#gtel','Confira o telefone, com DDD.');
+ libera().then(()=>{M.pago=true;save();history.back()},()=>erro('#gok','Não deu para abrir os cardápios. Tente de novo.'))});
+const ini=()=>show(history.state&&history.state.g==='w'?history.state.s:base());
+M.pago?libera().then(ini):ini();
+}
