@@ -12,7 +12,7 @@ try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(_){}};
 const un=()=>PRECO.mes[M.l],total=()=>M.q*un();
 let P=[];
-const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=3';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
+const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=4';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
 const meus=()=>P.filter(p=>!p.off&&(M.l==='misto'||p.l===M.l));
 const soma=w=>meus().filter(p=>w==null||p.w===w).reduce((a,p)=>a+(M.qtd[p.id]||0),0);
 const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0]]||0)*x[2],0);return{n,m:n*un(),s,t:n*un()+s}};

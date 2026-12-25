@@ -1161,3 +1161,40 @@ summary{font-size:17px;padding:14px 0}details p{font-size:15px}
 .wz-bar{background:#FFFBF6}.dish .dl{color:#59633D}.pac-n{color:#66654F!important}.gscore .gsr .stars,.gscore .stars,.grv .st,.stats .stars{color:#855008!important}
 .ferr:empty{display:none}
 @media(max-width:760px){#gf{margin-top:14px}#gf .fields{gap:12px}#gf label.f input{min-height:44px}.mm-pv{margin-top:14px;padding:9px 14px;font-size:13.500px}.mm #gf .nav1{margin-top:14px}}
+
+/* ===== celular: cada etapa ocupa a altura do aparelho =====
+   --e é a sobra de altura acima de 690 px (0 no aparelho compacto, 260 px no iPhone Pro Max). Letras, ícones e respiros crescem com ela. */
+.nf3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
+@media(max-width:760px){
+:root{--e:clamp(0px,100vh - 690px,270px);--alt:calc(100vh - 169px - env(safe-area-inset-bottom))}
+@supports(height:1svh){:root{--e:clamp(0px,100svh - 690px,270px);--alt:calc(100svh - 169px - env(safe-area-inset-bottom))}}
+.mm .cf-t,.wz .cf-t,.cd .cf-t,.ph .cf-t{font-size:calc(26px + var(--e)*.022)!important}
+.mm .sub,.wz .sub{font-size:calc(14.500px + var(--e)*.007)}
+.mm [data-s=p].on,.mm [data-s=g].on,.mm [data-s=u].on,.mm [data-s=s].on{display:flex;flex-direction:column;min-height:var(--alt)}
+.mm [data-s=p].on{justify-content:space-between;padding:calc(var(--e)*.06) 0 calc(var(--e)*.05)}
+.mm [data-s=g].on,.mm [data-s=s].on{padding-top:calc(var(--e)*.06)}
+.mm [data-s=g] #gf{width:100%;margin:auto}.mm [data-s=g] .fields{gap:calc(12px + var(--e)*.06)}
+.mm [data-s=u] .mu{margin:auto}.cad{width:calc(84px + var(--e)*.12);height:calc(84px + var(--e)*.12)}
+.meio{margin:auto 0;width:100%}.mm [data-s=s] .ms{margin-top:0;gap:calc(12px + var(--e)*.03)}.ms article{padding:calc(10px + var(--e)*.03) 12px}
+.mm [data-s=u].on,.mm [data-s=s].on{min-height:calc(var(--alt) - 54px)}.mm-z{margin-top:12px}
+.mm [data-s=p] .mm-q{margin:0 0 calc(8px + var(--e)*.03);font-size:calc(19px + var(--e)*.016)}
+.mq{max-width:none;padding:calc(4px + var(--e)*.008)}.mq button{width:calc(43px + var(--e)*.035);height:calc(43px + var(--e)*.035);font-size:calc(20px + var(--e)*.014)}
+.ml button{padding:calc(10px + var(--e)*.055) 3px calc(12px + var(--e)*.06)}.ml .md-i svg{width:calc(38px + var(--e)*.075);height:calc(38px + var(--e)*.075)}
+.ml b{font-size:calc(18px + var(--e)*.012);margin:calc(2px + var(--e)*.02) 0 calc(1px + var(--e)*.01)}.ml .d{font-size:calc(12.500px + var(--e)*.006)}.ml em{font-size:calc(22px + var(--e)*.022);margin-top:calc(7px + var(--e)*.03)}
+.mt{margin-top:0}.mt>span{font-size:calc(14.500px + var(--e)*.007)}.mt b{font-size:calc(33px + var(--e)*.04);margin:calc(1px + var(--e)*.015) 0 calc(9px + var(--e)*.035)}.mt .btn{min-height:calc(42px + var(--e)*.015)}.mt small{font-size:calc(12.500px + var(--e)*.005);margin-top:calc(8px + var(--e)*.03)}
+/* pedido */
+.wz .scr[data-s=q].on,.wz .scr[data-s=d].on,.wz .scr[data-s=ok].on{display:flex;flex-direction:column;min-height:calc(var(--alt) - 113px - var(--e)*.1)}
+.wz-top{padding-top:calc(var(--e)*.05)}.steps-bar{margin-top:calc(12px + var(--e)*.03)}
+.wz [data-s=q].on{justify-content:space-evenly}.wz [data-s=q] .sub{margin-top:0}#qty{margin-top:0}
+#qty .md{padding:calc(10px + var(--e)*.06) 3px calc(14px + var(--e)*.07)}#qty .md-i svg{width:calc(42px + var(--e)*.07);height:calc(42px + var(--e)*.07)}#qty .md-n b{font-size:calc(17.500px + var(--e)*.01)}#qty .md-v{margin-top:calc(8px + var(--e)*.04)}#qty .md-v b{font-size:calc(17.500px + var(--e)*.012)}
+.nf4.nf3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;width:100%}.nf3 .cf-i{width:calc(50px + var(--e)*.07);height:calc(50px + var(--e)*.07);margin-bottom:6px}.nf3 b{font-size:calc(16.500px + var(--e)*.01)}.nf3 p{font-size:13px;margin-top:2px}
+.wz [data-s=d] form{margin:auto 0}.wz [data-s=d] .fields{gap:calc(14px + var(--e)*.06)}.wz [data-s=ok] .done-box{margin:auto 0}
+.ty{min-height:calc(100vh - 72px);padding-top:0;padding-bottom:0}@supports(height:1svh){.ty{min-height:calc(100svh - 72px)}}
+}
+@media(max-width:760px) and (max-height:660px){.mq button{width:39px;height:39px}.ml button{padding:6px 3px 8px}.mt b{font-size:29px;margin-bottom:6px}.mm .sub{line-height:1.35}.nf4.nf3 p{display:none}}
+@media(max-width:350px){.mq button{width:38px;height:38px;font-size:18px}}
+@media(max-width:760px){.mm label.f input,.wz label.f input{min-height:calc(46px + var(--e)*.035)!important}
+.mm [data-s=p].on{gap:8px}.wz [data-s=ok] .done-box{padding:4px 6px;gap:10px}.wz .done-ic{width:calc(58px + var(--e)*.08);height:calc(58px + var(--e)*.08)}.wz .done-ic svg{width:50%;height:50%}.wz .done-box p{font-size:calc(15px + var(--e)*.006);line-height:1.45}
+.done-box h3{font-size:calc(24px + var(--e)*.015)}.mu h1{font-size:calc(26px + var(--e)*.02)}}
+@media(max-width:760px) and (max-height:720px){.wz [data-s=ok] .done-ic{width:46px;height:46px}.wz [data-s=ok] .done-box{gap:7px}.wz [data-s=ok] .btn{min-height:40px}.mm [data-s=p].on{gap:0}.steps-bar{margin-bottom:12px}.wz .band,.wz.band{padding-bottom:0!important}}
+@media(max-width:760px) and (max-height:660px){.ty .lg{width:150px}.mm-pv{padding:6px 12px;font-size:12.500px}}
