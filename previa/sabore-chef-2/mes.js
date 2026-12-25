@@ -1,7 +1,7 @@
 /* Meu Mês SaboRe: contrata, paga, desbloqueia os quatro cardápios, distribui as marmitas e só paga de novo se acrescentar algo.
    PRÉVIA: o pagamento é simulado e o bloqueio vale só neste aparelho. No site de verdade, quem libera os cardápios é o servidor, depois do pagamento confirmado. */
 {
-const {$,$$,brl,esc,pl,WA,PRECO,datas,foto,tag,modal,volta}=SB;
+const {$,$$,brl,esc,pl,WA,PRECO,datas,foto,tag,modal,volta,limpo}=SB;
 const KEY='sb2_mes',QT=[20,25,30,40,50,60];
 const LI={fit:['Fit','300 g'],normal:['Padrão','370 g'],misto:['Fit e Padrão','você combina']},NL={fit:'linha Fit',normal:'linha Padrão',misto:'Fit e Padrão'};
 const SOB=[['pudim','Pudim artesanal',20],['uva','Delícia de uva',20]];
@@ -12,7 +12,7 @@ try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(_){}};
 const un=()=>PRECO.mes[M.l],total=()=>M.q*un();
 let P=[];
-const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=4';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
+const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=5';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
 const meus=()=>P.filter(p=>!p.off&&(M.l==='misto'||p.l===M.l));
 const soma=w=>meus().filter(p=>w==null||p.w===w).reduce((a,p)=>a+(M.qtd[p.id]||0),0);
 const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0]]||0)*x[2],0);return{n,m:n*un(),s,t:n*un()+s}};
@@ -45,7 +45,9 @@ r(){
  $('#rlis').innerHTML=[0,1,2,3].map(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return `<div><h2>Semana ${w+1}<span>${d.sem[w]}</span></h2>${it.length?it.map(p=>`<p><b>${M.qtd[p.id]}</b>${p.n}</p>`).join(''):'<p class="vz">Sem retirada nesta semana.</p>'}</div>`}).join('');
  $('#rtot').innerHTML=`<p><span>Pacote de ${pl(M.q)}</span><b>${brl(total())}, pago</b></p>`+(c.n?`<p><span>${c.n===1?'1 marmita adicional':c.n+' marmitas adicionais'}</span><b>${brl(c.m)}</b></p>`:'')+SOB.filter(x=>M.sob[x[0]]).map(x=>`<p><span>${x[1]}, ${M.sob[x[0]]}</span><b>${brl(M.sob[x[0]]*x[2])}</b></p>`).join('')+`<p class="tt"><span>${c.t?'Complemento, num pagamento só':'Falta pagar'}</span><b>${c.t?brl(c.t):'Nada'}</b></p>`;
  $('#rwa').textContent='Confirmar pelo WhatsApp';
- $('#rwa').href=WA+'?text='+encodeURIComponent(['[Prévia do site: pagamento simulado]',`Olá, SaboRe! Sou ${M.nome} e montei meu mês no site.`,'',`Pacote: ${pl(M.q)}, ${NL[M.l]}, ${brl(total())}`,...[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}, retirada em ${d.sem[w]}:`,...it.map(p=>`${M.qtd[p.id]}x ${p.n}`)]:[]}),...(c.t?['','Complemento:',...(c.n?[`${c.n}x marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[]),'',`Retirada: ${M.rec==='uber'?'moto Uber por minha conta':'pessoal'}`,`Telefone: ${M.tel}`].join('\n'));
+ const B='   |   ',sem4=[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}${B}Retirada em *${d.sem[w]}*:`,'',...it.map(p=>`${M.qtd[p.id]}x ${p.n}`)]:[]});
+ const mais=c.t?['','*Complemento:*',...(c.n?[`${c.n}x Marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[];
+ $('#rwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou *${limpo(M.nome)}* e montei *Meu Mês SaboRe* no site.`,'',`Pacote: ${pl(M.q)}${B}${LI[M.l][0]}${B}${brl(total())}`,...sem4,...mais,'',`*Retirada:* ${M.rec==='uber'?'Moto Uber por minha conta':'Pessoal'}`,'',`*Telefone:* ${M.tel}`].join('\n'));
 }};
 const base=()=>M.pago?(M.visto?'m':'u'):'p';
 function show(s,push){
@@ -81,6 +83,7 @@ $('#gf').addEventListener('input',()=>$('#gerr').textContent='');
 $('#gf').addEventListener('submit',e=>{e.preventDefault();const erro=(k,t)=>{$('#gerr').textContent=t;$(k).focus()};
  M.nome=$('#gnm').value.trim();M.tel=$('#gtel').value;
  if(M.nome.length<2)return erro('#gnm','Falta preencher seu nome.');
+ if(M.nome.includes('@'))return erro('#gnm','Aqui vai seu nome, não o e-mail.');
  if(M.tel.replace(/\D/g,'').length<10)return erro('#gtel','Confira o telefone, com DDD.');
  libera().then(()=>{M.pago=true;save();history.back()},()=>erro('#gok','Não deu para abrir os cardápios. Tente de novo.'))});
 const ini=()=>show(history.state&&history.state.g==='w'?history.state.s:base());

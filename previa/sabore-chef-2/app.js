@@ -5,6 +5,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='https://wa.me/5511968420404';
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* tira os sinais que o WhatsApp lê como formatação */
+const limpo=s=>String(s||'').replace(/[*_~`]/g,'').trim();
 const pl=n=>n+(n===1?' marmita':' marmitas');
 /* misto = preço de cada marmita quando o pedido junta Fit e Padrão */
 const PRECO={individual:{fit:28,normal:30,misto:30},kit:{fit:25,normal:28,misto:28,min:5},mes:{fit:25,normal:27,misto:27,min:20}};
@@ -103,12 +105,12 @@ function rE(){
  $('#sig').textContent='O pedido só entra em produção depois da confirmação do pagamento.';
  $('#ml').innerHTML=c.it.map(p=>`<div class="mi">${foto(p,64,64)}<b>${p.n}</b><span>${pl(p.q)}, ${LIN[p.l]}</span></div>`).join('');
 }
-const REC={pessoal:'pessoal',uber:'moto Uber por minha conta'},PAG={pix:'Pix',credito:'cartão de crédito',vr:'VR ou VA'};
 function rOk(){
- const c=conta(),d=datas(),n=(S.f.nm||'').trim(),linha=p=>`${p.q}x ${p.n} (${LIN[p.l]})`;
+ const c=conta(),d=datas(),n=(S.f.nm||'').trim();
  $('#okt').textContent=`Pedido montado${n?', '+n.split(/\s+/)[0]:''}!`;
  $('#okr').textContent=`${PAC[S.pac].n}, ${pl(c.n)}, ${brl(c.total)}. Retirada na segunda, ${d.s}.`;
- $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou ${n} e montei um pedido no site.`,'',`Pacote: ${PAC[S.pac].n}`,...c.it.map(linha),'',`Total: ${brl(c.total)}`,`Retirada: ${REC[S.rec]}, segunda, ${d.s}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${S.f.quem}`]:[]),`Pagamento: ${PAG[S.pag]}`,`Telefone: ${S.f.tel}`].join('\n'));
+ const B='   |   ',mix=c.fit&&c.normal,item=p=>`${p.q}x ${p.n}${mix?` (${LIN[p.l]})`:''}`;
+ $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou *${limpo(n)}* e montei ${S.pac==='kit'?'um *Kit SaboRe*':'um pedido *Individual*'} no site.`,'',`Pacote: ${pl(c.n)}${B}${mix?'Fit e Padrão':c.fit?'Fit':'Padrão'}${B}${brl(c.total)}`,'',`Retirada em *${d.s}*:`,'',...c.it.map(item),'',`*Retirada:* ${S.rec==='uber'?'Moto Uber por minha conta':'Pessoal'}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${limpo(S.f.quem)}`]:[]),'',`*Pagamento:* ${{pix:'Pix',credito:'Cartão de crédito',vr:'VR ou VA'}[S.pag]}`,'',`*Telefone:* ${S.f.tel}`].join('\n'));
 }
 function show(s,dir,push){
  if(ORD.indexOf(s)>1&&!conta().ok)s='c';
@@ -142,6 +144,7 @@ document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
  S.f[k]=el.value;save()})});
 $('#fin').addEventListener('submit',e=>{e.preventDefault();const erro=(k,t)=>{$('#ferr').textContent=t;$('#'+k).focus()};
  if($('#nm').value.trim().length<2)return erro('nm','Falta preencher seu nome.');
+ if($('#nm').value.includes('@'))return erro('nm','Aqui vai seu nome, não o e-mail.');
  if($('#tel').value.replace(/\D/g,'').length<10)return erro('tel','Confira o telefone, com DDD.');
  if(S.rec==='uber'&&$('#quem').value.trim().length<2)return erro('quem','Falta o nome de quem a moto vai identificar.');
  show('ok',1,true)});
@@ -182,5 +185,5 @@ if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card
  bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY-topo+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
  const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 /* o Meu Mês fica em mes.js e usa estas peças */
-window.SB={$,$$,brl,esc,pl,WA,PRECO,LIN,datas,foto,tag,modal,volta:f=>wzPop=f};
+window.SB={$,$$,brl,esc,pl,WA,PRECO,LIN,datas,foto,tag,modal,volta:f=>wzPop=f,limpo};
 }
