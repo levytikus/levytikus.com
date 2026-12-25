@@ -3,15 +3,16 @@
 {
 const {$,$$,brl,esc,pl,WA,PRECO,datas,foto,tag,modal,volta}=SB;
 const KEY='sb2_mes',QT=[20,25,30,40,50,60];
-const LI={fit:['Só Fit','300 g'],normal:['Só Padrão','370 g'],misto:['Combinar Fit e Padrão','Liberdade de escolha']},NL={fit:'linha Fit',normal:'linha Padrão',misto:'Fit e Padrão'};
+const LI={fit:['Fit','300 g'],normal:['Padrão','370 g'],misto:['Fit e Padrão','você combina']},NL={fit:'linha Fit',normal:'linha Padrão',misto:'Fit e Padrão'};
 const SOB=[['pudim','Pudim artesanal',20],['uva','Delícia de uva',20]];
 const ZERO=()=>({q:20,l:'misto',pago:false,visto:false,mais:false,nome:'',tel:'',pag:'pix',qtd:{},sob:{},rec:'pessoal'});
+const IC={fit:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41c5-7 11-13 19-18"/><path d="M12 35C8 20 20 9 42 7c0 20-10 32-27 29"/><path d="M21 27v-8M27 22.500l8 .5"/></svg>',normal:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="32" height="6" rx="3"/><path d="M11 20l1.800 13a3 3 0 0 0 3 2.600h16.400a3 3 0 0 0 3-2.600L37 20"/></svg>',misto:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="7" width="30" height="5" rx="2.500"/><path d="M12 12l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 12"/><rect x="9" y="26" width="30" height="5" rx="2.500"/><path d="M12 31l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 31"/></svg>'};
 let M=ZERO(),sem=0,scr='';
 try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(_){}};
 const un=()=>PRECO.mes[M.l],total=()=>M.q*un();
 let P=[];
-const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=1';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
+const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=3';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
 const meus=()=>P.filter(p=>!p.off&&(M.l==='misto'||p.l===M.l));
 const soma=w=>meus().filter(p=>w==null||p.w===w).reduce((a,p)=>a+(M.qtd[p.id]||0),0);
 const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0]]||0)*x[2],0);return{n,m:n*un(),s,t:n*un()+s}};
@@ -20,9 +21,9 @@ const marca=(s,v)=>$$(s+' button').forEach(b=>b.setAttribute('aria-checked',b.da
 
 const T={
 p(){
- $('#mq').innerHTML=QT.map(q=>`<button type="button" role="radio" data-v="${q}" aria-checked="${q===M.q}"><b>${q} <small>marmitas</small></b><span>${brl(q*un())}</span></button>`).join('');
- $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span><b>${n}</b>${d}</span><em>${brl(PRECO.mes[k])} <small>cada</small></em></button>`).join('');
- $('#mtot').textContent=brl(total());
+ $('#mq').innerHTML=QT.map(q=>`<button type="button" role="radio" data-v="${q}" aria-checked="${q===M.q}" aria-label="${q} marmitas, ${brl(q*un())}">${q}</button>`).join('');
+ $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span class="md-i">${IC[k]}</span><b>${n}</b><span class="d">${d}</span><em><small>R$</small> ${PRECO.mes[k]}</em><span class="d">cada</span></button>`).join('');
+ $('#mtx').textContent=`${pl(M.q)}, ${NL[M.l]}`;$('#mtot').textContent=brl(total());
 },
 g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}. Assim que o pagamento for confirmado, os quatro cardápios abrem para você.`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
 u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
@@ -31,7 +32,7 @@ m(){
  $('#msem').innerHTML=[0,1,2,3].map(w=>`<button type="button" role="tab" data-w="${w}" aria-selected="${w===sem}" aria-checked="${w===sem}"><span class="lg">Semana </span><span class="ct">Sem. </span>${w+1}<i>${soma(w)||''}</i></button>`).join('');
  $('#mret').innerHTML=`Retirada na segunda, <b>${d.sem[sem]}</b>`;
  $('#mdl').innerHTML=meus().filter(p=>p.w===sem).map((p,i,a)=>{const q=M.qtd[p.id]||0;return `<article class="dish${q?' on':''}${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span><div class="df">${passo(p.id,p.n,q)}</div></article>`}).join('');
- $('#mprox').textContent=sem<3?`Ir para a semana ${sem+2}`:'Rever a semana 1';
+ $('#mprox').textContent=sem<3?`Semana ${sem+2}`:'Semana 1';
  const n=soma(),c=compl(),f=M.q-n;
  $('#mbar').innerHTML=`<div><span>${Math.min(n,M.q)} de ${M.q} escolhidas</span><b>${c.n?'+ '+brl(c.m):f?(f===1?'falta 1':'faltam '+f):'tudo certo'}</b></div><div class="rule"><i style="width:${Math.min(100,n/M.q*100)}%"></i></div><p>${c.n?`${c.n===1?'1 marmita adicional entra':c.n+' marmitas adicionais entram'} no complemento, no fim.`:f?'As marmitas do pacote já estão pagas.':'Pacote distribuído. Pode continuar.'}</p>`;
 },

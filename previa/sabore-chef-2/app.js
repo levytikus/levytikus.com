@@ -34,7 +34,7 @@ if($('#cdl')){const d=datas(),pago=(()=>{try{return JSON.parse(localStorage.getI
  $('#cdq').textContent=`${PRATOS.length} opções. Peça até terça, ${d.t}, e retire na segunda, ${d.s}.`;
  const lista=l=>{$('#cdl').innerHTML=PRATOS.filter(p=>!l||p.l===l).map((p,i,a)=>`<article class="dish${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span></article>`).join('')};lista('');
  $('#cdf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#cdf button').forEach(x=>x.setAttribute('aria-checked',x===b));lista(b.dataset.l)};
- $('#lkg').innerHTML=[1,2,3].map(w=>`<div class="lk-c">${cad}<b>Semana ${w+1}</b><span>10 pratos, retirada em ${d.sem[w]}</span></div>`).join('');
+ $('#lkg').innerHTML=[1,2,3].map(w=>`<div class="lk-c"><span class="cf-i">${cad}</span><b>Semana ${w+1}</b><span>10 pratos, retirada em ${d.sem[w]}</span></div>`).join('');
  if(pago)$('#lka').textContent='Abrir meus cardápios'}
 
 /* página de pacotes */
@@ -76,7 +76,8 @@ function conta(){
  return{it,fit,normal,n,uf,un,ok,msg,total:fit*uf+normal*un};
 }
 const TIT={q:'Qual pacote?',c:'Suas marmitas',e:'Retirada e valor',d:'Finalizar pedido',ok:'Enviar pedido'},ORD=['q','c','e','d','ok'];
-function rQ(){$('#qty').innerHTML=Object.entries(PAC).map(([k,p])=>`<button type="button" class="qb" role="radio" data-k="${k}" aria-checked="${k===S.pac}"><b>${p.n}</b><span>${p.q}</span><i>Fit ${brl(PRECO[k].fit)}<br>Padrão ${brl(PRECO[k].normal)}</i></button>`).join('')}
+const PIC={individual:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41c5-7 11-13 19-18"/><path d="M12 35C8 20 20 9 42 7c0 20-10 32-27 29"/><path d="M21 27v-8M27 22.500l8 .5"/></svg>',kit:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="7" width="30" height="5" rx="2.500"/><path d="M12 12l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 12"/><rect x="9" y="26" width="30" height="5" rx="2.500"/><path d="M12 31l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 31"/></svg>',mes:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8M18 30l5 5 9-9"/></svg>'};
+function rQ(){$('#qty').innerHTML=Object.entries(PAC).map(([k,p])=>`<button type="button" class="md pq${k==='kit'?' k':''}" role="radio" data-k="${k}" aria-checked="${k===S.pac}"><span class="md-i">${PIC[k]}</span><span class="md-n"><b>${p.n}</b><span>${k==='mes'?'A partir de 20 marmitas':p.q}</span></span><span class="md-v"><span>Padrão<b><small>R$</small> ${PRECO[k].normal}</b></span><span>Fit<b><small>R$</small> ${PRECO[k].fit}</b></span></span></button>`).join('')}
 const step=(p,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(p.n)}"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Mais uma">+</button></div>`;
 function rC(){
  const d=datas();
@@ -127,8 +128,8 @@ $('#rq .rs-new').onclick=$('#rq .rs-bg').onclick=()=>modal('#rq',false);
 $('#rs .rs-go').onclick=()=>{modal('#rs',false);show('c',1,true)};
 $('#rs .rs-new').onclick=()=>{modal('#rs',false);novo();show('q',-1,false)};
 document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
- if((b=f('.qb'))&&b.dataset.k==='mes')location.href='meu-mes.html';
- else if(b=f('.qb')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=`${PAC[S.pac].d} ${PAC[S.pac].l[0]}. Quer avançar?`;modal('#rq',true,'#rq .rs-go')}
+ if((b=f('.pq'))&&b.dataset.k==='mes')location.href='meu-mes.html';
+ else if(b=f('.pq')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=`${PAC[S.pac].d} ${PAC[S.pac].l[0]}. Quer avançar?`;modal('#rq',true,'#rq .rs-go')}
  else if(b=f('#dishes [data-d]')){const id=b.dataset.id,d=b.dataset.d;S.qtd[id]=Math.max(0,(S.qtd[id]||0)+ +d);if(!S.qtd[id])delete S.qtd[id];save();rBar();const nb=$(`#dishes [data-id="${id}"][data-d="${d}"]`);(nb.disabled?$(`#dishes [data-id="${id}"][data-d="1"]`):nb).focus({preventScroll:true})}
  else if(b=f('#rec button,#pag button')){if(!b.disabled){S[b.parentNode.id]=b.dataset.v;save();rE()}}
  else if(f('#cnext')){if(conta().ok)show('e',1,true);else{const a=$('#bar');a.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240})}}
