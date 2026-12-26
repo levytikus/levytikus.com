@@ -1294,3 +1294,8 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 @media(max-width:760px){.rg p{grid-template-columns:calc(48px + var(--e)*.05) minmax(0,1fr)}.rg p span{letter-spacing:-.005em;text-wrap:pretty}.mm [data-s=g].on{min-height:calc(var(--alt) + 4px)}}
 @media(max-width:760px) and (max-height:575px){.mm [data-s=g] #gf{gap:5px;margin-top:4px}.rg{padding:8px 12px}.rg p{padding:4px 0}}
 @media(max-width:760px){.vt{margin-top:-4px}}
+
+/* botão do cabeçalho: bordô, fino e leve; a área de toque continua com 44 px */
+.btn.p.hd-b{position:relative;background:#5A1E20;color:#FBF1E6;min-height:40px;padding:0 20px;font-size:15px;font-weight:400;letter-spacing:.01em;gap:8px}.btn.p.hd-b:hover{background:#6E2A2B}.hd-b svg{width:16px;height:16px;stroke-width:1.4}
+.hd-b::after{content:"";position:absolute;inset:-6px 0}
+@media(max-width:760px){.btn.p.hd-b{min-height:32px;padding:0 14px;font-size:13px;gap:6px}.hd-b svg{width:14px;height:14px}}
