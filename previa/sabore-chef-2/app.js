@@ -9,7 +9,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const limpo=s=>String(s||'').replace(/[*_~`]/g,'').trim();
 const pl=n=>n+(n===1?' marmita':' marmitas');
 /* misto = preço de cada marmita quando o pedido junta Fit e Padrão */
-const PRECO={individual:{fit:28,normal:30,misto:30},kit:{fit:25,normal:28,misto:28,min:5},mes:{fit:25,normal:27,misto:27,min:20}};
+const PRECO={individual:{fit:28,normal:30,misto:30},kit:{fit:26,normal:28,misto:28,min:5},mes:{fit:25,normal:27,misto:27,min:20}};
 const PAC={
  individual:{n:'Individual',q:'De 1 a 4 marmitas',d:'Experimenta nossos sabores no seu ritmo.',b:'Escolher minhas marmitas',m:'Pedidos mistos',
   l:['De 1 a 4 marmitas','10 opções por semana: 5 Padrão e 5 Fit','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Sem compromisso de continuidade']},
