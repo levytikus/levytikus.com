@@ -1299,3 +1299,4 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 .btn.p.hd-b{position:relative;background:#5A1E20;color:#FBF1E6;min-height:40px;padding:0 20px;font-size:15px;font-weight:400;letter-spacing:.01em;gap:8px}.btn.p.hd-b:hover{background:#6E2A2B}.hd-b svg{width:16px;height:16px;stroke-width:1.4}
 .hd-b::after{content:"";position:absolute;inset:-6px 0}
 @media(max-width:760px){.btn.p.hd-b{min-height:32px;padding:0 14px;font-size:13px;gap:6px}.hd-b svg{width:14px;height:14px}}
+@media(min-width:441px) and (max-width:980px){#qty,.md-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}#qty .md{min-width:0}}
