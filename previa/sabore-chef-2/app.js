@@ -40,7 +40,7 @@ if($('#cdl')){const d=datas(),pago=(()=>{try{return JSON.parse(localStorage.getI
  if(pago)$('#lka').textContent='Abrir meus cardápios'}
 
 /* página de pacotes */
-if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3><button type="button" class="pac-t"><span>${p.n}</span><span class="pac-r">Fit ${brl(PRECO[k].fit)}, Padrão ${brl(PRECO[k].normal)}</span></button></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p><div class="pac-p">${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div><span>${t}</span><b>${brl(PRECO[k][l])} <small>por unidade</small></b></div>`).join('')}</div><ul class="pac-l">${p.l.map(x=>`<li>${x}</li>`).join('')}${falta(k).map(x=>`<li class="pac-n"><span class="pac-s">Não inclui: </span>${x}</li>`).join('')}</ul><div class="pac-f"><p class="pac-m">${misto(k)}</p><a class="btn g pac-a" href="${k==='mes'?'meu-mes.html':'pedido.html?plano='+k}">${p.b}</a></div></div></div></div></article>`).join('');
+if($('#cards'))$('#cards').innerHTML=Object.entries(PAC).map(([k,p])=>`<article class="card rv${p.hl?' hl':''}"><h3 class="pac-t"><span>${p.n}</span></h3><div class="pac-b"><div class="pac-c"><div class="pac-i">${p.hl?`<span class="badge">${p.hl}</span>`:''}<p class="ds">${p.d}</p><div class="pac-p">${[['fit','Fit, 300 g'],['normal','Padrão, 370 g']].map(([l,t])=>`<div><span>${t}</span><b>${brl(PRECO[k][l])} <small>por unidade</small></b></div>`).join('')}</div><ul class="pac-l">${p.l.map(x=>`<li>${x}</li>`).join('')}${falta(k).map(x=>`<li class="pac-n"><span class="pac-s">Não inclui: </span>${x}</li>`).join('')}</ul><div class="pac-f"><p class="pac-m">${misto(k)}</p><a class="btn g pac-a" href="${k==='mes'?'meu-mes.html':'pedido.html?plano='+k}">${p.b}</a></div></div></div></div></article>`).join('');
 
 /* aviso de saída: o voltar volta uma etapa e só sai do site com confirmação */
 document.body.insertAdjacentHTML('beforeend',`<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p>${$('#qty')?'Seu pedido ainda não foi enviado. Se sair agora, ele não chega até a SaboRe.':'Fique mais um pouquinho. Dá para montar o pedido em poucos toques.'}</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
@@ -157,7 +157,9 @@ if(scr==='q'&&itens().length&&Date.now()-visto>180000)modal('#rs',true,'#rs .rs-
 }
 /* entrada suave das seções e carrossel */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv').forEach(el=>io.observe(el));
+/* pacotes: cada um surge quando a rolagem chega nele */
+const ioc=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ioc.unobserve(x.target)}}),{rootMargin:'0px 0px -22% 0px'});
+$$('.rv').forEach(el=>(el.classList.contains('card')?ioc:io).observe(el));
 $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d=c.querySelector('.cdots');let cur=0,tm;
  const passo=()=>s[1].offsetLeft-s[0].offsetLeft,pages=()=>Math.max(1,s.length-Math.max(1,Math.round(t.clientWidth/passo()))+1);
  const draw=()=>{const n=pages();if(d.children.length!==n)d.innerHTML='<i></i>'.repeat(n);[...d.children].forEach((x,i)=>x.classList.toggle('on',i===Math.min(cur,n-1)))};
@@ -168,22 +170,6 @@ $$('[data-car]').forEach(c=>{const t=c.querySelector('.trk'),s=[...t.children],d
  t.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();stop();go(cur+k)}});
  ['pointerdown','touchstart','focusin'].forEach(e=>t.addEventListener(e,stop,{passive:true}));c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',play);
  addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isIntersecting?play():stop()).observe(c)});
-/* Pacotes: pilha vertical retrátil. CORTES diz em que fração do percurso cada troca acontece: o da zona abre, os outros ficam recolhidos em barras.
-   Sem espaço na altura ou com movimento reduzido, os pacotes ficam todos abertos, em lista. */
-if($('#trilho')){const t=$('#trilho'),pa=t.firstElementChild,cs=$$('#cards .card'),bs=$$('#cards .pac-t'),calmo=matchMedia('(prefers-reduced-motion: reduce)');let at=-1,w=0,h=0;
- const CORTES=[0,.2,.6,1],curso=()=>t.offsetHeight-pa.offsetHeight;let topo=0;
- const ver=()=>{if(!t.classList.contains('um'))return;const f=(topo-t.getBoundingClientRect().top)/curso(),n=f>=CORTES[2]?2:f>=CORTES[1]?1:0;if(n===at)return;at=n;
-  cs.forEach((c,i)=>{c.classList.toggle('pac-on',i===n);bs[i].setAttribute('aria-expanded',i===n)})};
- const medir=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<120)return;w=innerWidth;h=innerHeight;at=-1;t.style.removeProperty('--corpo');t.style.removeProperty('--pilha');t.classList.add('um','mede');
-  t.style.setProperty('--corpo',Math.ceil(Math.max(...$$('#cards .pac-i').map(x=>x.getBoundingClientRect().height)))+'px');ver();t.style.setProperty('--pilha',$('#cards').offsetHeight+'px');
-  /* livre: o que sobra da tela tirando o menu; a pilha para centralizada nele */
-  const cel=innerWidth<=760,cima=cel?10:78,baixo=cel?78:14,sobra=innerHeight-cima-baixo-$('#cards').offsetHeight;topo=cima+Math.max(0,Math.round(sobra/2));t.style.setProperty('--topo',topo+'px');
-  /* a primeira troca vem logo que a pilha prende, nunca antes de 180 px de rolagem */
-  const k=curso(),y=t.getBoundingClientRect().top+scrollY-topo;CORTES[1]=Math.min(.4,Math.max(.05,(180-y)/k));CORTES[2]=(1+CORTES[1])/2;at=-1;ver();
-  if(calmo.matches||sobra<-1){t.classList.remove('um');bs.forEach(b=>b.removeAttribute('aria-expanded'))}
-  void t.offsetHeight;t.classList.remove('mede')};
- bs.forEach((b,i)=>b.onclick=()=>{if(t.classList.contains('um'))scrollTo({top:t.getBoundingClientRect().top+scrollY-topo+curso()*(CORTES[i]+CORTES[i+1])/2,behavior:'smooth'})});
- const refaz=()=>{w=0;medir()};calmo.addEventListener('change',refaz);addEventListener('scroll',ver,{passive:true});addEventListener('resize',medir);medir();if(document.fonts)document.fonts.ready.then(refaz)}
 /* o Meu Mês fica em mes.js e usa estas peças */
 window.SB={$,$$,brl,esc,pl,WA,PRECO,LIN,datas,foto,tag,modal,volta:f=>wzPop=f,limpo};
 }

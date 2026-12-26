@@ -22,10 +22,10 @@ const marca=(s,v)=>$$(s+' button').forEach(b=>b.setAttribute('aria-checked',b.da
 const T={
 p(){
  $('#mq').innerHTML=QT.map(q=>`<button type="button" role="radio" data-v="${q}" aria-checked="${q===M.q}" aria-label="${q} marmitas, ${brl(q*un())}">${q}</button>`).join('');
- $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span class="md-i">${IC[k]}</span><b>${n}</b><span class="d">${d}</span><em><small>R$</small> ${PRECO.mes[k]}</em><span class="d">cada</span></button>`).join('');
- $('#mtx').textContent=`${pl(M.q)}, ${NL[M.l]}`;$('#mtot').textContent=brl(total());
+ $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span class="md-i">${IC[k]}</span><b>${n}</b><span class="d">${d}</span><em><small>R$</small> ${PRECO.mes[k]} <i>cada</i></em></button>`).join('');
+ $('#mtx').textContent=pl(M.q);$('#mtot').textContent=brl(total());
 },
-g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}. Os cardápios abrem com o pagamento confirmado.`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
+g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
 u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
 m(){
  const d=datas();$('#mres').textContent=`${pl(M.q)}, ${NL[M.l]}`;
