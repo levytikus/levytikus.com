@@ -16,7 +16,7 @@ const PAC={
  kit:{n:'Kit SaboRe',q:'A partir de 5 marmitas',d:'Sua semana mais prática, saborosa e econômica.',b:'Montar meu kit',m:'Kits mistos',
   l:['A partir de 5 marmitas, sem limite máximo','10 opções por semana: 5 Padrão e 5 Fit','Monte seu kit com os sabores que preferir','Possibilidade de misturar Padrão e Fit','Economia em relação à compra individual','Sem compromisso de continuidade']},
  mes:{n:'Meu Mês SaboRe',q:'A partir de 20, em 4 semanas',d:'Quatro semanas de refeições resolvidas em uma única compra.',b:'Contratar meu mês',m:'Planejamentos mistos',hl:'Mais economia e benefícios',
-  l:['A partir de 20 marmitas em quatro semanas','Quatro cardápios exclusivos, com 40 opções','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem fidelidade ou renovação automática']}};
+  l:['A partir de 20 marmitas em quatro semanas','Quatro cardápios exclusivos, com 40 opções','Cardápio exclusivo de sobremesas','Livre escolha de sabores e quantidades','Possibilidade de misturar Padrão e Fit','Flexibilidade de quantidades entre as semanas','Um único pedido e pagamento','Produção e retirada semanal','Sem renovação automática']}};
 /* O que cada plano maior acrescenta. Os planos menores mostram esses itens apagados, com um x. */
 const GANHA={kit:['Economia em relação à compra individual'],mes:['Quatro cardápios exclusivos','Cardápio exclusivo de sobremesas','Quantidades flexíveis entre semanas','Um só pedido para quatro semanas']};
 const falta=k=>{const o=Object.keys(PAC);return o.slice(o.indexOf(k)+1).flatMap(m=>GANHA[m]||[])};

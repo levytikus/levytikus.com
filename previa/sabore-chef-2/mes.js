@@ -25,7 +25,7 @@ p(){
  $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span class="md-i">${IC[k]}</span><b>${n}</b><span class="d">${d}</span><em><small>R$</small> ${PRECO.mes[k]}</em><span class="d">cada</span></button>`).join('');
  $('#mtx').textContent=`${pl(M.q)}, ${NL[M.l]}`;$('#mtot').textContent=brl(total());
 },
-g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}. Assim que o pagamento for confirmado, os quatro cardápios abrem para você.`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
+g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}. Os cardápios abrem com o pagamento confirmado.`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
 u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
 m(){
  const d=datas();$('#mres').textContent=`${pl(M.q)}, ${NL[M.l]}`;
