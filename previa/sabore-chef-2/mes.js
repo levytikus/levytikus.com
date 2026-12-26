@@ -20,13 +20,14 @@ const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0
 const passo=(id,n,q)=>`<div class="step" role="group" aria-label="Quantidade de ${esc(n)}"><button type="button" data-d="-1" data-id="${id}" aria-label="Menos uma"${q?'':' disabled'}>&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${id}" aria-label="Mais uma">+</button></div>`;
 const marca=(s,v)=>$$(s+' button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===String(v)));
 
+const gbt=()=>$('#gok').textContent=M.pag==='pix'?'Pagar com Pix':'Pagar com crédito';
 const T={
 p(){
  $('#mq').innerHTML=QT.map(q=>`<button type="button" role="radio" data-v="${q}" aria-checked="${q===M.q}" aria-label="${q} marmitas, ${brl(q*un())}">${q}</button>`).join('');
  $('#mlin').innerHTML=Object.entries(LI).map(([k,[n,d]])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${k===M.l}"><span class="md-i">${IC[k]}</span><b>${n}</b><span class="d">${d}</span><em><small>R$</small> ${PRECO.mes[k]} <i>cada</i></em></button>`).join('');
  $('#mtx').textContent=pl(M.q);$('#mtot').textContent=brl(total());
 },
-g(){$('#gres').textContent=`${pl(M.q)}, ${NL[M.l]}, ${brl(total())}`;$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);$('#gok').textContent='Pagar '+brl(total());$('#gerr').textContent=''},
+g(){$('#gtx').textContent=`${pl(M.q)}, ${LI[M.l][0]}`;$('#gtot').textContent=brl(total());$('#gnm').value=M.nome;$('#gtel').value=M.tel;marca('#gpag',M.pag);gbt();$('#gerr').textContent=''},
 u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
 m(){
  const d=datas();$('#mres').textContent=`${pl(M.q)}, ${NL[M.l]}`;
@@ -68,7 +69,7 @@ $('#mm').addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
  if(b=f('#mq button')){M.q=+b.dataset.v;save();T.p()}
  else if(b=f('#mlin button')){M.l=b.dataset.v;save();T.p()}
  else if(f('#contratar'))show('g',true);
- else if(b=f('#gpag button')){M.pag=b.dataset.v;save();marca('#gpag',M.pag)}
+ else if(b=f('#gpag button')){M.pag=b.dataset.v;save();marca('#gpag',M.pag);gbt()}
  else if(b=f('#mrec button')){M.rec=b.dataset.v;save();T.r()}
  else if(b=f('#msem button')){sem=+b.dataset.w;T.m()}
  else if(f('#mprox')){sem=(sem+1)%4;T.m();scrollTo({top:0,behavior:'instant'})}
