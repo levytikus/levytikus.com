@@ -47,10 +47,8 @@ r(){
  const d=datas(),c=compl();marca('#mrec',M.rec);
  $('#rlis').innerHTML=[0,1,2,3].map(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return `<div><h2>Semana ${w+1}<span>${d.sem[w]}</span></h2>${it.length?it.map(p=>`<p><b>${M.qtd[p.id]}</b>${p.n}, ${LI[p.l][0]}</p>`).join(''):'<p class="vz">Sem retirada nesta semana.</p>'}</div>`}).join('');
  $('#rtot').innerHTML=`<p><span>Pacote de ${pl(M.q)}</span><b>${brl(total())}, pago</b></p>`+(c.n?`<p><span>${c.n===1?'1 marmita adicional':c.n+' marmitas adicionais'}</span><b>${brl(c.m)}</b></p>`:'')+SOB.filter(x=>M.sob[x[0]]).map(x=>`<p><span>${x[1]}, ${M.sob[x[0]]}</span><b>${brl(M.sob[x[0]]*x[2])}</b></p>`).join('')+`<p class="tt"><span>${c.t?'Complemento, num pagamento só':'Falta pagar'}</span><b>${c.t?brl(c.t):'Nada'}</b></p>`;
- $('#rwa').textContent='Confirmar pelo WhatsApp';
- const B='   |   ',sem4=[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}${B}Retirada em *${d.sem[w]}*:`,'',...it.map(p=>`${M.qtd[p.id]}x ${p.n} (${LI[p.l][0]})`)]:[]});
- const mais=c.t?['','*Complemento:*',...(c.n?[`${c.n}x Marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}, semana ${x[3]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[];
- $('#rwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou *${limpo(M.nome)}* e montei *Meu Mês SaboRe* no site.`,'',`Pacote: ${pl(M.q)}${B}${LI[M.l][0]}${B}${brl(total())}`,...sem4,...mais,'',`*Retirada:* ${M.rec==='uber'?'Moto Uber por minha conta':'Pessoal'}`,'',`*Telefone:* ${M.tel}`].join('\n'));
+ CARTAO.liga('#rct',{titulo:`Meu Mês, ${pl(M.q)}`,nome:limpo(M.nome),fone:M.tel,grupos:[0,1,2,3].map(w=>({t:`Semana ${w+1}`,d:d.sem[w],it:[...meus().filter(p=>p.w===w&&M.qtd[p.id]).map(p=>({q:M.qtd[p.id],n:p.n,s:`${LI[p.l][0]}, ${LI[p.l][1]}`})),...SOB.filter(x=>x[3]===w+1&&M.sob[x[0]]).map(x=>({q:M.sob[x[0]],n:x[1],s:'Sobremesa'}))]})).filter(g=>g.it.length),
+  pe:[['Retirada','Segundas, das 8h às 13h'],['Como',M.rec==='uber'?'Moto Uber':'Pessoalmente'],['Pacote',brl(total())],...(c.t?[['Complemento',brl(c.t)]]:[])]},WA+'?text='+encodeURIComponent('Olá, SaboRe! O planejamento do Meu Mês segue na imagem.'));
 }};
 const base=()=>M.pago?(M.visto?'m':'u'):'p';
 function show(s,push){

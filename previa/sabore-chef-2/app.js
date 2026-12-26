@@ -23,7 +23,7 @@ const falta=k=>{const o=Object.keys(PAC);return o.slice(o.indexOf(k)+1).flatMap(
 const misto=k=>`${PAC[k].m}: ${brl(PRECO[k].misto)} por unidade.`;
 /* o cardápio fica em cardapio.js, carregado só na página do pedido */
 const PRATOS=typeof CARDAPIO==='undefined'?[]:CARDAPIO.flatMap((s,w)=>s.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));
-const LIN={fit:'Fit',normal:'Padrão'};
+const LIN={fit:'Fit',normal:'Padrão'},gr=l=>LIN[l]+(l==='fit'?', 300 g':', 370 g');
 
 /* pedidos até terça, retirada na segunda seguinte */
 function datas(h=new Date()){const t=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(2-h.getDay()+7)%7),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6),f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return{t:f(t),s:f(s),sem:[0,7,14,21].map(n=>f(new Date(s.getFullYear(),s.getMonth(),s.getDate()+n)))}}
@@ -110,9 +110,8 @@ function rE(){
 function rOk(){
  const c=conta(),d=datas(),n=(S.f.nm||'').trim();
  $('#okt').textContent=`Pedido montado${n?', '+n.split(/\s+/)[0]:''}!`;
- $('#okr').textContent=`${PAC[S.pac].n}, ${pl(c.n)}, ${brl(c.total)}. Retirada na segunda, ${d.s}.`;
- const B='   |   ',mix=c.fit&&c.normal,item=p=>`${p.q}x ${p.n}${mix?` (${LIN[p.l]})`:''}`;
- $('#okwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou *${limpo(n)}* e montei ${S.pac==='kit'?'um *Kit SaboRe*':'um pedido *Individual*'} no site.`,'',`Pacote: ${pl(c.n)}${B}${mix?'Fit e Padrão':c.fit?'Fit':'Padrão'}${B}${brl(c.total)}`,'',`Retirada em *${d.s}*:`,'',...c.it.map(item),'',`*Retirada:* ${S.rec==='uber'?'Moto Uber por minha conta':'Pessoal'}`,...(S.rec==='uber'?[`Quem a moto vai identificar: ${limpo(S.f.quem)}`]:[]),'',`*Pagamento:* ${{pix:'Pix',credito:'Cartão de crédito',vr:'VR ou VA'}[S.pag]}`,'',`*Telefone:* ${S.f.tel}`].join('\n'));
+ const r={pac:S.pac,n:c.n,total:c.total,s:d.s,nome:n,tel:S.f.tel,rec:S.rec,quem:S.f.quem,pag:S.pag,it:c.it.map(p=>({q:p.q,n:p.n,s:gr(p.l)}))};
+ CARTAO.liga('#okct',{titulo:`${PAC[r.pac].n}, ${pl(r.n)}`,nome:limpo(r.nome),fone:r.tel,grupos:[{it:r.it.map(p=>({q:p.q,n:p.n,s:p.s}))}],pe:[['Retirada',`${r.s}, das 8h às 13h`],['Como',r.rec==='uber'?`Moto Uber, ${limpo(r.quem)}`:'Pessoalmente'],['Pagamento',{pix:'Pix',credito:'Cartão de crédito',vr:'VR ou VA'}[r.pag]],['Total',brl(r.total)]]},WA+'?text='+encodeURIComponent('Olá, SaboRe! Meu pedido segue na imagem.'));
 }
 function show(s,dir,push){
  if(ORD.indexOf(s)>1&&!conta().ok)s='c';
