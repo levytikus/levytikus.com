@@ -1313,10 +1313,8 @@ body:has(.scr[data-s=c].on) #bar,body:has(.scr[data-s=m].on) #mbar{display:flex}
 .fx-m{margin:16px auto 0;text-align:center;font-size:14px;color:#5A5A48;text-wrap:balance}
 @media(max-width:760px){.fx{left:0;right:0;bottom:calc(var(--tb,57px) + env(safe-area-inset-bottom));height:30px;padding:0 18px;border-top:1px solid var(--risca)}.fx i{top:-1px}body:has(.scr[data-s=c].on,.scr[data-s=m].on) .tabbar{border-top-color:transparent}.scr[data-s=c].on,.scr[data-s=m].on{padding-bottom:34px}}
 @media(min-width:761px){.fx{left:50%;bottom:18px;transform:translateX(-50%);min-width:300px;height:36px;padding:0 20px;border-radius:99px;overflow:hidden;box-shadow:0 6px 22px -12px rgba(70,62,38,.5)}.fx i{top:auto;bottom:0}}
-<<<<<<< HEAD
 /* abas das semanas: a quantidade escolhida é um selo no canto, para não se confundir com o número da semana */
 #msem i{position:absolute;top:-13px;right:0;min-width:21px;height:21px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:var(--coD);color:#FFF9F3;font:600 12px/1 Commissioner,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}#msem i:empty{display:none}
-=======
 
 /* cartão do pedido em imagem, no fim */
 .ct{display:grid;justify-items:center;gap:10px;text-align:center}.ct-i{width:auto;height:clamp(150px,calc(100vh - 418px),320px);cursor:zoom-in;border-radius:12px;box-shadow:0 10px 26px -14px rgba(70,42,38,.55);border:1px solid var(--risca)}.ct-m{margin:0;font-size:14px;line-height:1.45;color:#5A5A48;max-width:34ch;text-wrap:balance}
@@ -1325,4 +1323,3 @@ body:has(.scr[data-s=c].on) #bar,body:has(.scr[data-s=m].on) #mbar{display:flex}
 @media(max-width:760px){.wz [data-s=ok] .done-box{gap:8px}.ct{gap:7px}.ct-m{font-size:13px}.ct .btn{min-height:38px}}
 .ct-l{display:flex;gap:20px;justify-content:center}.mm [data-s=r] .ct-i,.mm [data-s=f] .ct-i{display:none}.mm [data-s=w] .mu p{font-size:15px}.mm [data-s=w] .ct-i{height:clamp(150px,calc(100vh - 452px),300px)}
 .wz .done-box .ct-m{font-size:14px;max-width:none;line-height:1.4}.done-box .ct-l .lk{margin:0}
->>>>>>> 6390346 (SaboRe: pedido vai como imagem no WhatsApp)
