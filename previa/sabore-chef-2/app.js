@@ -27,14 +27,14 @@ const LIN={fit:'Fit',normal:'Padrão'};
 
 /* pedidos até terça, retirada na segunda seguinte */
 function datas(h=new Date()){const t=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(2-h.getDay()+7)%7),s=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6),f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return{t:f(t),s:f(s),sem:[0,7,14,21].map(n=>f(new Date(s.getFullYear(),s.getMonth(),s.getDate()+n)))}}
-const foto=(p,w,h)=>p.foto?`<img src="img/${p.foto}" alt="" width="${w}" height="${h}"${p.w?' loading="lazy"':''}>`:`<div class="nf"><img src="img/logo.webp" alt="" width="977" height="766" loading="lazy"></div>`;
+const foto=(p,w,h)=>p.foto?`<img src="img/${p.foto}" alt="" width="${w}" height="${h}"${p.w?' loading="lazy"':''}>`:'';
 const tag=p=>`<em class="dl">${LIN[p.l]}, ${p.l==='fit'?300:370} g</em>`;
 const cad='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 /* página do cardápio: a semana aberta e as três bloqueadas, sem revelar os pratos */
 if($('#cdl')){const d=datas(),pago=(()=>{try{return JSON.parse(localStorage.getItem('sb2_mes')||'{}').pago}catch(_){}})();
  $('#cdq').textContent=`${PRATOS.length} opções. Peça até terça, ${d.t}, e retire na segunda, ${d.s}.`;
- const lista=l=>{$('#cdl').innerHTML=PRATOS.filter(p=>!l||p.l===l).map((p,i,a)=>`<article class="dish${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span></article>`).join('')};lista('');
+ const lista=l=>{$('#cdl').classList.toggle('par',!l);$('#cdl').innerHTML=PRATOS.filter(p=>!l||p.l===l).map((p,i,a)=>`<article class="dish${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span></article>`).join('')};lista('');
  $('#cdf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#cdf button').forEach(x=>x.setAttribute('aria-checked',x===b));lista(b.dataset.l)};
  $('#lkg').innerHTML=[1,2,3].map(w=>`<div class="lk-c"><span class="cf-i">${cad}</span><b>Semana ${w+1}</b><span>10 pratos, retirada em ${d.sem[w]}</span></div>`).join('');
  if(pago)$('#lka').textContent='Abrir meus cardápios'}

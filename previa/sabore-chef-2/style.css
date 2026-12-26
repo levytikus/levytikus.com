@@ -1258,3 +1258,16 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 #cards .topo-tag{position:absolute;top:-16px;right:22px;z-index:2;padding:7px 16px;border-radius:999px;background:var(--olD);color:#FBF4EC;font:600 13.500px/1.2 Commissioner,sans-serif;box-shadow:0 0 0 3px var(--bg)}
 @media(max-width:760px){#cards .hl .badge{align-self:center;margin:4px 0 8px}#cards .card.hl{margin-top:16px}}
 @media(min-width:761px){#cards .card:not(.hl) .ds{margin-bottom:58px}}
+
+/* cardápio real: sem foto do prato, o cartão vira texto; Padrão e Fit lado a lado */
+.dish:not(:has(>img)){padding:16px 16px 16px!important;gap:4px}.dish:not(:has(>img)) :is(.dl,b,span){padding-left:0;padding-right:0}
+.dish:not(:has(>img)) .dl{padding-top:0;font-style:normal}.dish:not(:has(>img)) .df{padding:12px 0 0}.dish:not(:has(>img)) .df .step span{padding:0}
+.dish.so:not(:has(>img)){display:flex;grid-column:auto}
+.cd-f{margin:0 0 20px}.cd-f img{display:block;width:100%;height:auto;aspect-ratio:1200/640;object-fit:cover;border-radius:22px}.cd-f figcaption{margin-top:8px;text-align:center;font-size:13px;color:var(--mut)}
+.ms article{grid-template-columns:minmax(0,1fr) auto!important;padding:14px 18px}
+@media(max-width:760px){.dish:not(:has(>img)){padding:13px 12px 13px!important}.dish.so:not(:has(>img)){grid-column:1/-1}.mm [data-s=s] .ms article{padding:calc(9px + var(--e)*.04) 14px}.mm [data-s=s] .ms{gap:calc(8px + var(--e)*.04)}.ms b{font-size:18px}.ms article>div>span{font-size:13.500px}}
+@media(min-width:761px){.mm .dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-f{max-width:900px;margin:0 auto 26px}.cd-f img{aspect-ratio:1200/520}}
+@media(min-width:1101px){#cdl.par{grid-auto-flow:column;grid-template-rows:repeat(2,auto)}}
+@media(min-width:761px){.h1-p{width:54%}.h1-p img{object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 8%,#000 30%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 8%,#000 30%)}.h1s h1{font-size:clamp(40px,5.300vw,84px)}.h1s .lead{max-width:16.500em}}
+@media(max-width:760px){.mm [data-s=s] .ms{margin-top:14px}.mm [data-s=s] .ms b{font-size:17px;letter-spacing:-.02em}.mm [data-s=s] .ms article{gap:6px;padding-right:10px}.mm [data-s=s] .step button{width:34px}}
+.mi:not(:has(>img)){display:flex!important;justify-content:space-between;align-items:baseline;gap:12px}.mi:not(:has(>img)) span{flex:none}

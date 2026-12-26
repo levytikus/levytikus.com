@@ -4,7 +4,8 @@
 const {$,$$,brl,esc,pl,WA,PRECO,datas,foto,tag,modal,volta,limpo}=SB;
 const KEY='sb2_mes',QT=[20,25,30,40,50,60];
 const LI={fit:['Fit','300 g'],normal:['Padrão','370 g'],misto:['Fit e Padrão','você combina']},NL={fit:'linha Fit',normal:'linha Padrão',misto:'Fit e Padrão'};
-const SOB=[['pudim','Pudim artesanal',20],['uva','Delícia de uva',20]];
+/* uma sobremesa por semana; preço provisório, a Rebeca ainda vai confirmar */
+const SOB=[['pudim','Pudim de leite condensado',20,1],['abacaxi','Torta de abacaxi',20,2],['uva','Delícia de uva',20,3],['pave','Pavê de chocolate',20,4]];
 const ZERO=()=>({q:20,l:'misto',pago:false,visto:false,mais:false,nome:'',tel:'',pag:'pix',qtd:{},sob:{},rec:'pessoal'});
 const IC={fit:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41c5-7 11-13 19-18"/><path d="M12 35C8 20 20 9 42 7c0 20-10 32-27 29"/><path d="M21 27v-8M27 22.500l8 .5"/></svg>',normal:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="32" height="6" rx="3"/><path d="M11 20l1.800 13a3 3 0 0 0 3 2.600h16.400a3 3 0 0 0 3-2.600L37 20"/></svg>',misto:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="7" width="30" height="5" rx="2.500"/><path d="M12 12l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 12"/><rect x="9" y="26" width="30" height="5" rx="2.500"/><path d="M12 31l1.500 9a2 2 0 0 0 2 1.700h17a2 2 0 0 0 2-1.700L36 31"/></svg>'};
 let M=ZERO(),sem=0,scr='';
@@ -12,7 +13,7 @@ try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(_){}};
 const un=()=>PRECO.mes[M.l],total=()=>M.q*un();
 let P=[];
-const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=5';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
+const libera=()=>new Promise((ok,no)=>{if(P.length)return ok();const s=document.createElement('script');s.src='cardapio-mes.js?v=11';s.onerror=no;s.onload=()=>{P=CARDAPIO.flatMap((x,w)=>x.map(p=>({id:p.id,n:p.nome,d:p.desc,l:p.linha,off:!!p.esgotado,foto:p.foto,w})));ok()};document.body.append(s)});
 const meus=()=>P.filter(p=>!p.off&&(M.l==='misto'||p.l===M.l));
 const soma=w=>meus().filter(p=>w==null||p.w===w).reduce((a,p)=>a+(M.qtd[p.id]||0),0);
 const compl=()=>{const n=Math.max(0,soma()-M.q),s=SOB.reduce((a,x)=>a+(M.sob[x[0]]||0)*x[2],0);return{n,m:n*un(),s,t:n*un()+s}};
@@ -37,16 +38,16 @@ m(){
  $('#mbar').innerHTML=`<div><span>${Math.min(n,M.q)} de ${M.q} escolhidas</span><b>${c.n?'+ '+brl(c.m):f?(f===1?'falta 1':'faltam '+f):'tudo certo'}</b></div><div class="rule"><i style="width:${Math.min(100,n/M.q*100)}%"></i></div><p>${c.n?`${c.n===1?'1 marmita adicional entra':c.n+' marmitas adicionais entram'} no complemento, no fim.`:f?'As marmitas do pacote já estão pagas.':'Pacote distribuído. Pode continuar.'}</p>`;
 },
 s(){
- $('#msob').innerHTML=SOB.map(([k,n,v])=>`<article><div class="nf"><img src="img/logo.webp" alt="" width="977" height="766"></div><div><b>${n}</b><span>${brl(v)} cada</span></div>${passo(k,n,M.sob[k]||0)}</article>`).join('');
+ $('#msob').innerHTML=SOB.map(([k,n,v,w])=>`<article><div><b>${n}</b><span>Semana ${w}, ${brl(v)} cada</span></div>${passo(k,n,M.sob[k]||0)}</article>`).join('');
  const s=compl().s;$('#sok').textContent=s?`Adicionar, ${brl(s)}`:'Continuar sem adicionais';
 },
 r(){
  const d=datas(),c=compl();marca('#mrec',M.rec);
- $('#rlis').innerHTML=[0,1,2,3].map(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return `<div><h2>Semana ${w+1}<span>${d.sem[w]}</span></h2>${it.length?it.map(p=>`<p><b>${M.qtd[p.id]}</b>${p.n}</p>`).join(''):'<p class="vz">Sem retirada nesta semana.</p>'}</div>`}).join('');
+ $('#rlis').innerHTML=[0,1,2,3].map(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return `<div><h2>Semana ${w+1}<span>${d.sem[w]}</span></h2>${it.length?it.map(p=>`<p><b>${M.qtd[p.id]}</b>${p.n}, ${LI[p.l][0]}</p>`).join(''):'<p class="vz">Sem retirada nesta semana.</p>'}</div>`}).join('');
  $('#rtot').innerHTML=`<p><span>Pacote de ${pl(M.q)}</span><b>${brl(total())}, pago</b></p>`+(c.n?`<p><span>${c.n===1?'1 marmita adicional':c.n+' marmitas adicionais'}</span><b>${brl(c.m)}</b></p>`:'')+SOB.filter(x=>M.sob[x[0]]).map(x=>`<p><span>${x[1]}, ${M.sob[x[0]]}</span><b>${brl(M.sob[x[0]]*x[2])}</b></p>`).join('')+`<p class="tt"><span>${c.t?'Complemento, num pagamento só':'Falta pagar'}</span><b>${c.t?brl(c.t):'Nada'}</b></p>`;
  $('#rwa').textContent='Confirmar pelo WhatsApp';
- const B='   |   ',sem4=[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}${B}Retirada em *${d.sem[w]}*:`,'',...it.map(p=>`${M.qtd[p.id]}x ${p.n}`)]:[]});
- const mais=c.t?['','*Complemento:*',...(c.n?[`${c.n}x Marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[];
+ const B='   |   ',sem4=[0,1,2,3].flatMap(w=>{const it=meus().filter(p=>p.w===w&&M.qtd[p.id]);return it.length?['',`Semana ${w+1}${B}Retirada em *${d.sem[w]}*:`,'',...it.map(p=>`${M.qtd[p.id]}x ${p.n} (${LI[p.l][0]})`)]:[]});
+ const mais=c.t?['','*Complemento:*',...(c.n?[`${c.n}x Marmita adicional: ${brl(c.m)}`]:[]),...SOB.filter(x=>M.sob[x[0]]).map(x=>`${M.sob[x[0]]}x ${x[1]}, semana ${x[3]}: ${brl(M.sob[x[0]]*x[2])}`),`Total do complemento: ${brl(c.t)}`]:[];
  $('#rwa').href=WA+'?text='+encodeURIComponent([`Olá, SaboRe! Sou *${limpo(M.nome)}* e montei *Meu Mês SaboRe* no site.`,'',`Pacote: ${pl(M.q)}${B}${LI[M.l][0]}${B}${brl(total())}`,...sem4,...mais,'',`*Retirada:* ${M.rec==='uber'?'Moto Uber por minha conta':'Pessoal'}`,'',`*Telefone:* ${M.tel}`].join('\n'));
 }};
 const base=()=>M.pago?(M.visto?'m':'u'):'p';
