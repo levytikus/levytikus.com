@@ -1300,3 +1300,7 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 .hd-b::after{content:"";position:absolute;inset:-6px 0}
 @media(max-width:760px){.btn.p.hd-b{min-height:32px;padding:0 14px;font-size:13px;gap:6px}.hd-b svg{width:14px;height:14px}}
 @media(min-width:441px) and (max-width:980px){#qty,.md-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}#qty .md{min-width:0}}
+
+/* FAQ: botão para o Personal Chef, no mesmo bordô fino do cabeçalho */
+.fq-b{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 16px;margin:0 0 24px;border-radius:999px;background:#5A1E20;color:#FBF1E6;font:400 14px/1 Commissioner,sans-serif;letter-spacing:.01em;text-decoration:none;transition:background .2s}.fq-b:hover{background:#6E2A2B}.fq-b svg{width:15px;height:15px;flex:none}.fq-b::after{content:"";position:absolute;inset:-5px 0}
+details p:has(+.fq-b){padding-bottom:14px}
