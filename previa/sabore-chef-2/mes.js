@@ -36,7 +36,8 @@ m(){
  $('#mdl').innerHTML=meus().filter(p=>p.w===sem).map((p,i,a)=>{const q=M.qtd[p.id]||0;return `<article class="dish${q?' on':''}${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span><div class="df">${passo(p.id,p.n,q)}</div></article>`}).join('');
  $('#mprox').textContent=sem<3?`Semana ${sem+2}`:'Semana 1';
  const n=soma(),c=compl(),f=M.q-n;
- $('#mbar').innerHTML=`<div><span>${Math.min(n,M.q)} de ${M.q} escolhidas</span><b>${c.n?'+ '+brl(c.m):f?(f===1?'falta 1':'faltam '+f):'tudo certo'}</b></div><div class="rule"><i style="width:${Math.min(100,n/M.q*100)}%"></i></div><p>${c.n?`${c.n===1?'1 marmita adicional entra':c.n+' marmitas adicionais entram'} no complemento, no fim.`:f?'As marmitas do pacote já estão pagas.':'Pacote distribuído. Pode continuar.'}</p>`;
+ $('#mbar').innerHTML=`<span>${Math.min(n,M.q)} de ${M.q} escolhidas</span><b>${c.n?'+ '+brl(c.m):f?(f===1?'falta 1':'faltam '+f):'tudo certo'}</b><i style="width:${Math.min(100,n/M.q*100)}%"></i>`;
+ $('#mbarm').textContent=c.n?`${c.n===1?'1 marmita adicional entra':c.n+' marmitas adicionais entram'} no complemento, no fim.`:f?`${f===1?'Falta 1 marmita':'Faltam '+f+' marmitas'} para completar o pacote.`:'Pacote distribuído. Pode continuar.';
 },
 s(){
  $('#msob').innerHTML=SOB.map(([k,n,v,w])=>`<article><div><b>${n}</b><span>Semana ${w}, ${brl(v)} cada</span></div>${passo(k,n,M.sob[k]||0)}</article>`).join('');
@@ -75,7 +76,7 @@ $('#mm').addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
  else if(f('#mprox')){sem=(sem+1)%4;T.m();scrollTo({top:0,behavior:'instant'})}
  else if(b=f('#mdl [data-d]')){const d=+b.dataset.d;if(d>0&&soma()>=M.q&&!M.mais){pend=b.dataset.id;$('#msp').textContent=`As ${M.q} marmitas já foram distribuídas. Quer acrescentar outras por ${brl(un())} cada? Elas entram num complemento, pago no fim.`;modal('#mais',true,'#mais .rs-go')}else soma1(b.dataset.id,d)}
  else if(b=f('#msob [data-d]')){const k=b.dataset.id;M.sob[k]=Math.max(0,(M.sob[k]||0)+ +b.dataset.d);save();T.s();foca('#msob',k,b.dataset.d)}
- else if(f('#mok')){if(soma()>=M.q)show('s',true);else $('#mbar').animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240})}
+ else if(f('#mok')){if(soma()>=M.q)show('s',true);else $('#mbar').animate([{translate:'0px'},{translate:'-6px'},{translate:'6px'},{translate:'0px'}],{duration:240})}
  else if(b=f('[data-go]')){if(b.dataset.go==='m'){M.visto=true;save();show('m')}else show(b.dataset.go,true)}
  else if(f('.back'))history.back();
  else if(f('#zerar')){M=ZERO();sem=0;save();history.state&&history.state.g==='w'&&history.replaceState({g:'w',s:'p'},'');show('p')}

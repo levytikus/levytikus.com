@@ -91,7 +91,9 @@ function rBar(){
  const c=conta(),P=PRECO[S.pac],alvo=P.min||4;
  $$('#dishes .dish').forEach(el=>{const p=PRATOS.find(x=>x.id===el.dataset.p),q=S.qtd[p.id]||0;el.classList.toggle('on',q>0&&!p.off);el.querySelector('.df').innerHTML=p.off?'<em>Esgotado nesta semana</em>':`<em>${brl(p.l==='fit'?c.uf:c.un)}</em>${step(p,q)}`});
  $('#bar').classList.toggle('w',c.n>0&&!c.ok);
- $('#bar').innerHTML=`<div><span>${c.n?pl(c.n):'Nenhuma marmita ainda'}</span><b>${brl(c.total)}</b></div><div class="rule"><i style="width:${Math.min(100,c.n/alvo*100)}%"></i></div><p>${c.msg}</p>`;
+ const f=(P.min||1)-c.n,mais4=S.pac==='individual'&&c.n>4;
+ $('#bar').innerHTML=`<span>${mais4?c.n+' marmitas, o limite é 4':c.n?pl(c.n)+(f>0?(f===1?', falta 1':', faltam '+f):''):'Escolha suas marmitas'}</span><b>${brl(c.total)}</b><i style="width:${Math.min(100,c.n/alvo*100)}%"></i>`;
+ $('#barm').textContent=c.msg;
 }
 function rE(){
  const c=conta(),d=datas();
@@ -134,7 +136,7 @@ document.addEventListener('click',e=>{const f=s=>e.target.closest(s);let b;
  else if(b=f('.pq')){S.pac=b.dataset.k;save();rQ();$('#rqt').textContent=PAC[S.pac].n;$('#rqp').textContent=`${PAC[S.pac].d} ${PAC[S.pac].l[0]}. Quer avançar?`;modal('#rq',true,'#rq .rs-go')}
  else if(b=f('#dishes [data-d]')){const id=b.dataset.id,d=b.dataset.d;S.qtd[id]=Math.max(0,(S.qtd[id]||0)+ +d);if(!S.qtd[id])delete S.qtd[id];save();rBar();const nb=$(`#dishes [data-id="${id}"][data-d="${d}"]`);(nb.disabled?$(`#dishes [data-id="${id}"][data-d="1"]`):nb).focus({preventScroll:true})}
  else if(b=f('#rec button,#pag button')){if(!b.disabled){S[b.parentNode.id]=b.dataset.v;save();rE()}}
- else if(f('#cnext')){if(conta().ok)show('e',1,true);else{const a=$('#bar');a.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240})}}
+ else if(f('#cnext')){if(conta().ok)show('e',1,true);else{const a=$('#bar');a.animate([{translate:'0px'},{translate:'-6px'},{translate:'6px'},{translate:'0px'}],{duration:240})}}
  else if(b=f('#stage .go'))show(b.dataset.go,1,true);
  else if(f('#stage .back'))history.back();
  else if(f('#novo')){novo();show('q',-1,true)}

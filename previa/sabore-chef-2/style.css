@@ -1304,3 +1304,12 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 /* FAQ: botão para o Personal Chef, no mesmo bordô fino do cabeçalho */
 .fq-b{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 16px;margin:0 0 24px;border-radius:999px;background:#5A1E20;color:#FBF1E6;font:400 14px/1 Commissioner,sans-serif;letter-spacing:.01em;text-decoration:none;transition:background .2s}.fq-b:hover{background:#6E2A2B}.fq-b svg{width:15px;height:15px;flex:none}.fq-b::after{content:"";position:absolute;inset:-5px 0}
 details p:has(+.fq-b){padding-bottom:14px}
+
+/* contador da escolha: faixa fina encostada no menu, sem cobrir os pratos */
+.fx{display:none;position:fixed;z-index:6;align-items:center;justify-content:space-between;gap:14px;background:#FFFBF6;color:#5A5A48;font-size:13px;line-height:1}
+body:has(.scr[data-s=c].on) #bar,body:has(.scr[data-s=m].on) #mbar{display:flex}
+.fx b{font:500 14px/1 Commissioner,sans-serif;color:var(--olD);white-space:nowrap}.fx.w span{color:#8A3B22}
+.fx i{position:absolute;left:0;top:0;height:1.5px;background:#7F8F5C;transition:width .3s}
+.fx-m{margin:16px auto 0;text-align:center;font-size:14px;color:#5A5A48;text-wrap:balance}
+@media(max-width:760px){.fx{left:0;right:0;bottom:calc(var(--tb,57px) + env(safe-area-inset-bottom));height:30px;padding:0 18px;border-top:1px solid var(--risca)}.fx i{top:-1px}body:has(.scr[data-s=c].on,.scr[data-s=m].on) .tabbar{border-top-color:transparent}.scr[data-s=c].on,.scr[data-s=m].on{padding-bottom:34px}}
+@media(min-width:761px){.fx{left:50%;bottom:18px;transform:translateX(-50%);min-width:300px;height:36px;padding:0 20px;border-radius:99px;overflow:hidden;box-shadow:0 6px 22px -12px rgba(70,62,38,.5)}.fx i{top:auto;bottom:0}}
