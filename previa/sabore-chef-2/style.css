@@ -1237,7 +1237,7 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 #cards .pac-t{font:500 27px/1.1 Newsreader,serif;letter-spacing:-.02em;color:#33301C;margin:0 0 8px}#cards .ds{text-wrap:balance}
 @media(min-width:761px){#cards .card:nth-child(2){transition-delay:.18s}#cards .card:nth-child(3){transition-delay:.36s}}
 @media(max-width:760px){#cards{gap:18px}#cards .pac-t{justify-content:center;text-align:center;font-size:26px;margin-bottom:4px}#cards .ds{font-size:15px;line-height:1.4;min-height:0;margin:0 0 14px}
-#cards .badge{top:-15px;right:22px;font-size:13px;padding:6px 14px;margin:0}#cards .pac-l{font-size:14.500px;line-height:1.35;gap:6px;margin:14px 0 12px}#cards .pac-p{padding-bottom:14px}#cards .pac-f{gap:12px}.ph.rv{margin-bottom:18px}}
+#cards .pac-l{font-size:14.500px;line-height:1.35;gap:6px;margin:14px 0 12px}#cards .pac-p{padding-bottom:14px}#cards .pac-f{gap:12px}.ph.rv{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){#cards .card.rv{transform:none}}
 /* Meu Mês em bordô: é o plano mais vantajoso, então é o que mais chama */
 #cards .card.hl{background:#5A1E20!important;color:#FBF1E6}
@@ -1245,7 +1245,7 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 #cards .hl .ds,#cards .hl .pac-p span,#cards .hl .pac-p small,#cards .hl .pac-m{color:#EAD6C6}
 #cards .hl .pac-l li{color:#FBF1E6}#cards .hl .pac-l li::before{border-color:#D5D9C6}
 #cards .hl .pac-p{border-color:rgba(251,241,230,.24)}
-#cards .hl .badge{background:#D5D9C6;color:#2C2A1C}
+#cards .hl .badge{position:static;align-self:flex-start;margin:2px 0 10px;padding:6px 14px;font-size:13px;background:var(--bg);color:#5A1E20}
 #cards .hl .pac-a{background:#FBF1E6;color:#5A1E20}#cards .hl .pac-a:hover{background:#fff}
 #cards .pac-l li{text-wrap:balance}
 @media(max-width:760px){#cards .card.hl{margin-top:12px}}
@@ -1254,3 +1254,7 @@ details p+p{margin-top:-10px}details p:has(+.fql){padding-bottom:12px}
 .md-g>.md:last-child :is(.md-n b,.md-v b,.md-i),#qty>.md:last-child :is(.md-n b,.md-v b,.md-i){color:#FFF6EC}
 .md-g>.md:last-child :is(.md-n>span,.md-v>span),#qty>.md.pq:last-child :is(.md-n>span,.md-v>span){color:#F3E2D4}
 .md-g>.md:last-child .md-v>span+span,#qty>.md:last-child .md-v>span+span{border-color:rgba(251,241,230,.4)}
+/* selo sobreposto no canto superior direito do Meu Mês */
+#cards .topo-tag{position:absolute;top:-16px;right:22px;z-index:2;padding:7px 16px;border-radius:999px;background:var(--olD);color:#FBF4EC;font:600 13.500px/1.2 Commissioner,sans-serif;box-shadow:0 0 0 3px var(--bg)}
+@media(max-width:760px){#cards .hl .badge{align-self:center;margin:4px 0 8px}#cards .card.hl{margin-top:16px}}
+@media(min-width:761px){#cards .card:not(.hl) .ds{margin-bottom:58px}}
