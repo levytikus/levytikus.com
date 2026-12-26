@@ -1323,3 +1323,6 @@ body:has(.scr[data-s=c].on) #bar,body:has(.scr[data-s=m].on) #mbar{display:flex}
 @media(max-width:760px){.wz [data-s=ok] .done-box{gap:8px}.ct{gap:7px}.ct-m{font-size:13px}.ct .btn{min-height:38px}}
 .ct-l{display:flex;gap:20px;justify-content:center}.mm [data-s=r] .ct-i,.mm [data-s=f] .ct-i{display:none}.mm [data-s=w] .mu p{font-size:15px}.mm [data-s=w] .ct-i{height:clamp(150px,calc(100vh - 452px),300px)}
 .wz .done-box .ct-m{font-size:14px;max-width:none;line-height:1.4}.done-box .ct-l .lk{margin:0}
+
+/* campo ativo: a própria borda escurece, sem anel por fora (o anel era cortado nas laterais) */
+input:focus,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!important;box-shadow:inset 0 0 0 1.5px #5E6B40!important}
