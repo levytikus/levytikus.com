@@ -31,7 +31,7 @@ g(){$('#gtx').textContent=`${pl(M.q)}, ${LI[M.l][0]}`;$('#gtot').textContent=brl
 u(){$('#ures').textContent=`Você tem ${pl(M.q)} para distribuir entre as quatro semanas, do jeito que preferir.`},
 m(){
  const d=datas();$('#mres').textContent=`${pl(M.q)}, ${NL[M.l]}`;
- $('#msem').innerHTML=[0,1,2,3].map(w=>`<button type="button" role="tab" data-w="${w}" aria-selected="${w===sem}" aria-checked="${w===sem}"><span class="lg">Semana </span><span class="ct">Sem. </span>${w+1}<i>${soma(w)||''}</i></button>`).join('');
+ $('#msem').innerHTML=[0,1,2,3].map(w=>`<button type="button" role="tab" data-w="${w}" aria-selected="${w===sem}" aria-checked="${w===sem}" aria-label="Semana ${w+1}, ${soma(w)?pl(soma(w)):'nenhuma marmita'}"><span class="lg">Semana </span><span class="ct">Sem. </span>${w+1}<i>${soma(w)||''}</i></button>`).join('');
  $('#mret').innerHTML=`Retirada na segunda, <b>${d.sem[sem]}</b>`;
  $('#mdl').innerHTML=meus().filter(p=>p.w===sem).map((p,i,a)=>{const q=M.qtd[p.id]||0;return `<article class="dish${q?' on':''}${i%2===0&&i===a.length-1?' so':''}">${foto(p,900,1200)}${tag(p)}<b>${p.n}</b><span>${p.d}</span><div class="df">${passo(p.id,p.n,q)}</div></article>`}).join('');
  $('#mprox').textContent=sem<3?`Semana ${sem+2}`:'Semana 1';
