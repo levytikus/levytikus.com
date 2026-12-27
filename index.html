@@ -214,6 +214,20 @@ dialog .links{margin-top:6px}
 .t-n{background:#000F48;color:#fff}
 .tile .lg-fc{width:46%;margin:auto}
 dialog .tile.t-n{justify-content:center}
+/* artes dos produtos novos */
+.shot:not(.fc):not(.fr) .cel{aspect-ratio:auto}.shot:not(.fc):not(.fr) .cel img{height:auto}
+.ct .logo{width:38%}
+.es::after{background:linear-gradient(100deg,rgba(12,34,20,.88) 0%,rgba(12,34,20,.62) 45%,rgba(12,34,20,.25) 100%)}
+.es .logo{width:46%;left:4%}
+.pt{background:radial-gradient(70% 80% at 20% 20%,#F4FBEA,transparent 70%),#D9EFCF}
+.pt .logo{width:42%;left:5%}
+.tj{background:radial-gradient(60% 70% at 85% 10%,rgba(150,60,200,.32),transparent 70%),#16121D}
+.tj .logo{width:40%}
+.le{background:radial-gradient(60% 80% at 15% 15%,#FFFFFF,transparent 70%),#CFE4FA}
+.le .logo{width:46%;left:5%;bottom:auto;top:50%;transform:translateY(-50%)}
+.sb::after{background:linear-gradient(95deg,#F6EFE3 0%,#F6EFE3 36%,rgba(246,239,227,0) 68%)}
+.sb .logo{width:36%;bottom:auto;top:50%;transform:translateY(-50%)}
+.half .art.shot:not(.rb):not(.fr) .cel{width:34%;right:9%}
 @media (max-width:960px){.card.half{grid-column:span 6}}
 @media (max-width:560px){.cat{margin:44px 0 18px}}
 </style>
@@ -250,10 +264,28 @@ dialog .tile.t-n{justify-content:center}
 
   <div class="cat rv"><h3>Sites</h3><p>Páginas sob medida, do pedido online à vitrine institucional.</p></div>
   <div class="grid">
-    <a class="card half rv" href="/previa/rebeca-sangela/">
+    <a class="card half rv" href="https://crecheescolareileao.com.br/">
+      <div class="art shot le" aria-hidden="true"><img class="logo" src="assets/rei-leao-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/rei-leao-tela.webp" alt="" loading="lazy"></div></div>
+      <div class="body">
+        <div class="path"><b>crecheescolareileao.com.br</b><span class="tag">Site</span></div>
+        <h3>Creche Escola Rei Leão</h3>
+        <p class="d">Site da creche escola de Bangu e Senador Camará, do Berçário ao 5º ano. A família conhece as turmas e as duas unidades e agenda a visita pelo WhatsApp.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Ver o site</span>
+      </div>
+    </a>
+    <a class="card half rv" href="https://saborechef.com.br/">
+      <div class="art shot sb" aria-hidden="true"><img class="bg" src="assets/sabore-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/sabore-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/sabore-tela.webp" alt="" loading="lazy"></div></div>
+      <div class="body">
+        <div class="path"><b>saborechef.com.br</b><span class="tag">Site</span></div>
+        <h3>SaboRe</h3>
+        <p class="d">Marmitas artesanais da chef Rebeca Sângela. O cliente escolhe o pacote, monta o cardápio e faz o pedido pelo próprio site.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Ver o site</span>
+      </div>
+    </a>
+    <a class="card half rv" href="https://rebecasangela.com/">
       <div class="art shot rb" aria-hidden="true"><img class="bg" src="assets/rebeca-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/rebeca-logo.webp" alt="" loading="lazy"></div>
       <div class="body">
-        <div class="path">levytikus.com/previa/<b>rebeca-sangela</b><span class="tag">Site</span></div>
+        <div class="path"><b>rebecasangela.com</b><span class="tag">Site</span></div>
         <h3>Rebeca Sângela</h3>
         <p class="d">Site da personal chef Rebeca Sângela, de São Paulo. O cliente monta o pacote de marmitas, escolhe data e turno e faz o pedido online, com sinal e painel de pedidos para a chef.</p>
         <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Ver o site</span>
@@ -268,7 +300,7 @@ dialog .tile.t-n{justify-content:center}
       </div>
     </button>
   </div>
-  <div class="cat rv"><h3>Aplicativos e sistemas</h3><p>Ferramentas para o dia a dia de negócios, condomínios e da biblioteca.</p></div>
+  <div class="cat rv"><h3>Aplicativos e sistemas</h3><p>Ferramentas para o dia a dia de negócios, escolas, condomínios e da biblioteca.</p></div>
   <div class="grid">
     <a class="card third rv" href="/pezim/">
       <div class="art shot pz" aria-hidden="true"><img class="bg" src="assets/pezim-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/pezim-logo.png" alt="" loading="lazy"><div class="cel"><img src="assets/pezim-tela.webp" alt="" loading="lazy"></div></div>
@@ -279,13 +311,31 @@ dialog .tile.t-n{justify-content:center}
         <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer o Pezim</span>
       </div>
     </a>
-    <a class="card third rv" href="/cuti/">
-      <div class="art shot ct" aria-hidden="true"><img class="bg" src="assets/cuti-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/cuti-logo.png" alt="" loading="lazy"><div class="cel"><img src="assets/cuti-tela.webp" alt="" loading="lazy"></div></div>
+    <a class="card third rv" href="/amigga/">
+      <div class="art shot ct" aria-hidden="true"><img class="bg" src="assets/amigga-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/amigga-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/amigga-tela.webp" alt="" loading="lazy"></div></div>
       <div class="body">
-        <div class="path">levytikus.com/<b>cuti</b><span class="tag">App</span></div>
-        <h3>Cuti</h3>
-        <p class="d">A agenda da manicure: link de marcação, lembrete de manutenção, sinal via Pix e atendimento a domicílio, com as cores de cada profissional.</p>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer o Cuti</span>
+        <div class="path"><b>amigga.app.br</b><span class="tag">App</span></div>
+        <h3>Amigga</h3>
+        <p class="d">Agenda online para quem vive de beleza: unhas, cabelo, sobrancelhas, cílios, estética e maquiagem. A cliente marca pelo link e a profissional só atende. Grátis para começar.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer a Amigga</span>
+      </div>
+    </a>
+    <a class="card third rv" href="/ensacolando/">
+      <div class="art shot es" aria-hidden="true"><img class="bg" src="assets/ensacolando-foto.webp" alt="" loading="lazy"><img class="logo" src="assets/ensacolando-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/ensacolando-tela.webp" alt="" loading="lazy"></div></div>
+      <div class="body">
+        <div class="path"><b>levytikus.com/ensacolando</b><span class="tag">App</span></div>
+        <h3>Ensacolando</h3>
+        <p class="d">A loja virtual do sacolão. O cliente monta a sacola pelo celular e o pedido chega pronto no painel, para separar e entregar. Grátis para começar.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer o Ensacolando</span>
+      </div>
+    </a>
+    <a class="card third rv" href="https://patioescolar.com.br/">
+      <div class="art shot pt" aria-hidden="true"><img class="logo" src="assets/patio-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/patio-tela.webp" alt="" loading="lazy"></div></div>
+      <div class="body">
+        <div class="path"><b>patioescolar.com.br</b><span class="tag">Sistema</span></div>
+        <h3>Pátio</h3>
+        <p class="d">Gestão para creches e escolas: chamada, rotina, comunicados, fotos e mensalidades com Pix, no celular da equipe e das famílias. 30 dias grátis.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer o Pátio</span>
       </div>
     </a>
     <button class="card third rv" type="button" data-i="12" aria-haspopup="dialog">
@@ -296,6 +346,15 @@ dialog .tile.t-n{justify-content:center}
         <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Saber mais</span>
       </div>
     </button>
+    <a class="card third rv" href="https://tamju.com/">
+      <div class="art shot tj" aria-hidden="true"><img class="logo" src="assets/tamju-logo.webp" alt="" loading="lazy"><div class="cel"><img src="assets/tamju-tela.webp" alt="" loading="lazy"></div></div>
+      <div class="body">
+        <div class="path"><b>tamju.com</b><span class="tag">App</span></div>
+        <h3>Tamju</h3>
+        <p class="d">A rede de quem estuda, estudou ou trabalha na faculdade: uma tribo por curso, mural, eventos e conversas só com quem aceita. Grátis.</p>
+        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Conhecer o Tamju</span>
+      </div>
+    </a>
     <button class="card third rv" type="button" data-i="3" aria-haspopup="dialog">
       <div class="art ph" aria-hidden="true"><img src="assets/bib-raga.webp" alt="" loading="lazy"></div>
       <div class="body">
