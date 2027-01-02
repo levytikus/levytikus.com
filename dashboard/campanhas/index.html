@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel de campanhas</title>
+<meta name="theme-color" content="#0F1726">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--font-anthropic-sans:"Instrument Sans",system-ui,sans-serif;--color-fg:#172338;--color-fg-muted:#5B6573;--color-bg:#FBFBF7;--color-panel:#fff;--color-border-line:#DADCD2;--color-bad:#B3261E}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--color-fg:#EEF0E8;--color-fg-muted:#A9B1BF;--color-bg:#0F1726;--color-panel:#16213A;--color-border-line:#2C3A57;--color-bad:#FF9A8F}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--color-bg);color:var(--color-fg);font:16px/1.5 var(--font-anthropic-sans);overflow-x:hidden}
+[hidden]{display:none!important}
+.topo{background:#0F1726;border-bottom:1px solid #26334F;color:#EEF0E8}
+.topo>div{max-width:1072px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topo img{height:28px;width:auto;display:block}
+.topo nav{display:flex;gap:4px}
+.topo button{min-height:40px;padding:0 10px;border:0;background:none;color:#DCE0D6;font:500 14px var(--font-anthropic-sans);cursor:pointer;border-radius:6px}
+.topo button:hover{background:#1D2A45}
+#dash-root{padding:20px 16px 48px}
+#porta{min-height:100vh;min-height:100dvh;background:#0F1726;color:#EEF0E8;display:grid;place-items:center;padding:24px;color-scheme:dark}
+#porta>div{width:100%;max-width:360px}
+#porta img{height:40px;width:auto;display:block;margin-bottom:36px}
+#porta h1{font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0}
+#porta p{margin:8px 0 0;color:#B4BCCA;font-size:15px}
+#porta form{display:grid;gap:16px;margin-top:24px}
+#porta label{display:grid;gap:6px;font-size:14px;color:#DCE0D6}
+#porta input{width:100%;height:48px;padding:0 14px;border:1px solid #3A4967;border-radius:8px;background:#16213A;color:#FBFBF7;font:16px var(--font-anthropic-sans)}
+#porta input:-webkit-autofill{-webkit-text-fill-color:#FBFBF7;box-shadow:inset 0 0 0 60px #16213A}
+.campo{position:relative;display:block}.campo input{padding-right:84px!important}
+.campo button{position:absolute;right:4px;top:4px;height:40px;padding:0 10px;border:0;background:none;color:#B4BCCA;font:500 14px var(--font-anthropic-sans);cursor:pointer}
+#porta .ir{justify-self:start;height:44px;padding:0 22px;border:0;border-radius:8px;background:#D4F55A;color:#172338;font:600 15px var(--font-anthropic-sans);cursor:pointer}
+#porta .ir:disabled{opacity:.6}
+.linha{display:flex;gap:16px;align-items:center}
+.linha .volta{border:0;background:none;color:#DCE0D6;font:500 15px var(--font-anthropic-sans);height:44px;cursor:pointer;padding:0 4px}
+#porta .erro{color:#FFB3A9;margin:0;min-height:22px}
+:focus-visible{outline:2px solid #8DB81F;outline-offset:2px}#porta :focus-visible,.topo :focus-visible{outline-color:#D4F55A}
+#aviso{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#172338;color:#FBFBF7;border:1px solid #3A4967;padding:10px 16px;border-radius:8px;font-size:15px;white-space:nowrap;z-index:9}
+</style>
+</head>
+<body>
+<main id="porta"><div>
+  <img src="/assets/logo-levytikus.svg" alt="Levytikus" height="40">
+  <div id="abrindo"><h1>Abrindo o painel</h1></div>
+  <section id="entrar" hidden>
+    <h1>Painel de campanhas</h1>
+    <form id="f-entrar">
+      <label for="email">E-mail<input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required></label>
+      <label for="senha">Senha<span class="campo"><input id="senha" type="password" autocomplete="current-password" required><button type="button" data-ver="senha">Mostrar</button></span></label>
+      <button class="ir" type="submit">Entrar</button>
+      <p class="erro" role="alert"></p>
+    </form>
+  </section>
+  <section id="trocar" hidden>
+    <h1 id="t-titulo">Crie a sua senha</h1>
+    <p id="t-texto">A provisória só serve para este primeiro acesso.</p>
+    <form id="f-trocar">
+      <input type="email" autocomplete="username" value="" id="t-email" hidden>
+      <label for="atual" id="l-atual" hidden>Senha atual<span class="campo"><input id="atual" type="password" autocomplete="current-password"><button type="button" data-ver="atual">Mostrar</button></span></label>
+      <label for="nova">Senha nova, com 8 caracteres ou mais<span class="campo"><input id="nova" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-ver="nova">Mostrar</button></span></label>
+      <div class="linha"><button class="ir" type="submit">Salvar senha</button><button class="volta" id="t-volta" type="button" hidden>Cancelar</button></div>
+      <p class="erro" role="alert"></p>
+    </form>
+  </section>
+</div></main>
+<div id="painel" hidden>
+  <header class="topo"><div><img src="/assets/logo-levytikus.svg" alt="Levytikus" height="28"><nav><button type="button" id="b-senha">Trocar senha</button><button type="button" id="b-sair">Sair</button></nav></div></header>
+  <div id="dash-root"></div>
+</div>
+<div id="aviso" role="status" hidden>Toque em voltar de novo para sair</div>
+<script>
+'use strict';
+const API = window.PAINEL_API || 'https://painel-campanhas.levytikus.workers.dev';
+const $ = (id) => document.getElementById(id), CHAVE = 'painel:sessao';
+const ERROS = { email_ou_senha: 'E-mail ou senha não conferem.', muitas_tentativas: 'Muitas tentativas. Espere 15 minutos.', senha_curta: 'Use 8 caracteres ou mais.', senha_igual: 'Escolha uma senha diferente da atual.', senha_atual: 'A senha atual não confere.', entre_de_novo: 'O acesso venceu. Entre de novo.' };
+let token = null, provisorio = false, dados = {}, pronto = false;
+try { token = localStorage.getItem(CHAVE); } catch { /* navegação sem armazenamento */ }
+function guarda(t, trocar) { token = t; provisorio = !!trocar; try { t && !trocar ? localStorage.setItem(CHAVE, t) : localStorage.removeItem(CHAVE); } catch { /* segue só nesta aba */ } }
+async function chama(metodo, rota, corpo) {
+  let r;
+  try { r = await fetch(API + rota, { method: metodo, headers: { 'content-type': 'application/json', ...(token && { authorization: 'Bearer ' + token }) }, body: corpo && JSON.stringify(corpo), cache: 'no-store' }); }
+  catch { throw new Error('Sem conexão. Tente de novo.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(ERROS[j.erro] || 'Não deu certo agora. Tente de novo.'); e.status = r.status; throw e; }
+  return j;
+}
+function tela(nome) {
+  $('painel').hidden = nome !== 'painel'; $('porta').hidden = nome === 'painel';
+  ['abrindo', 'entrar', 'trocar'].forEach((i) => { $(i).hidden = i !== nome; });
+  document.querySelectorAll('#porta .erro').forEach((p) => { p.textContent = ''; });
+  document.querySelectorAll('#porta input[type=password],#porta .campo input').forEach((i) => { i.value = ''; i.type = 'password'; });
+  document.querySelectorAll('[data-ver]').forEach((b) => { b.textContent = 'Mostrar'; });
+  scrollTo(0, 0);
+}
+function telaTroca() {
+  tela('trocar');
+  $('l-atual').hidden = $('t-volta').hidden = provisorio; $('atual').required = !provisorio;
+  $('t-titulo').textContent = provisorio ? 'Crie a sua senha' : 'Trocar senha'; $('t-texto').hidden = !provisorio;
+}
+function saiu(msg) { guarda(null); dados = {}; if (pronto) { location.reload(); return; } tela('entrar'); if (msg) document.querySelector('#f-entrar .erro').textContent = msg; }
+
+/* Motor do painel: dados, contas e desenhos */
+const contas = {}, desenhos = {}, ouvintes = [];
+const dash = {
+  calc: (id, o) => { contas[id] = o; },
+  data: (id) => ({ status: 'ok', data: contas[id] ? contas[id].fn(...contas[id].inputs.map((i) => dados[i] || [])) : dados[id] || [] }),
+  onData: (f) => { ouvintes.push(f); f(); },
+  draw: (n, f) => { if (f) desenhos[n] = f; else desenha(n); },
+  setLink: (aba) => { navega(aba); tudo(); },
+};
+function desenha(n) { document.querySelectorAll('#dash-root [data-draw="' + n + '"]').forEach((e) => { if (!e.closest('[hidden]')) desenhos[n]?.(e); }); }
+function tudo() { ouvintes.forEach((f) => f()); Object.keys(desenhos).forEach(desenha); }
+const claude = { use: async () => ({ doc: (p) => ({ set: async (d) => {
+  try { dados = (await chama('PUT', '/dados/' + p.split('/').slice(2).join('/'), d)).dados; tudo(); }
+  catch (e) { if (e.status === 401) saiu(); throw e; }
+} }) }) };
+
+/* Voltar do celular: aba → Agora → aviso → só então sai */
+let pelaHistoria = false;
+const nivel = () => history.state?.p ?? 0;
+function arma() { if (pronto && !$('painel').hidden && nivel() === 0) { $('aviso').hidden = true; history.pushState({ p: 1 }, '', location.pathname); } }
+function navega(aba) {
+  if (pelaHistoria) return;
+  arma();
+  if (aba === 'agora') { if (nivel() === 2) history.back(); return; }
+  history[nivel() === 2 ? 'replaceState' : 'pushState']({ p: 2, aba }, '', '#' + aba);
+}
+function vai(aba) { pelaHistoria = true; document.querySelector('[data-aba="' + aba + '"]')?.click(); pelaHistoria = false; }
+addEventListener('pointerdown', arma, true);
+addEventListener('popstate', (e) => {
+  if (!pronto || $('painel').hidden) return;
+  vai(e.state?.p === 2 ? e.state.aba : 'agora'); scrollTo(0, 0);
+  if (!e.state?.p) { $('aviso').hidden = false; clearTimeout(arma.t); arma.t = setTimeout(() => { $('aviso').hidden = true; }, 2500); }
+});
+
+async function abre() {
+  tela('abrindo');
+  let p;
+  try { p = await chama('GET', '/painel'); }
+  catch (e) { if (e.status === 401 || e.status === 403) return saiu(); tela('entrar'); document.querySelector('#f-entrar .erro').textContent = e.message; return; }
+  dados = p.dados; tela('painel');
+  if (pronto) { tudo(); return; }
+  const s = document.createElement('style'); s.textContent = p.css; document.head.append(s);
+  $('dash-root').innerHTML = p.html; // conteúdo nosso, vindo da API depois do login
+  const aba = history.state?.p === 2 ? history.state.aba : location.hash.slice(1);
+  history.replaceState({ p: 0 }, '', location.pathname);
+  new Function('dash', 'claude', p.js)(dash, claude);
+  pronto = true; tudo();
+  if (aba && aba !== 'agora') document.querySelector('[data-aba="' + CSS.escape(aba) + '"]')?.click();
+}
+function envia(form, acao) {
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const b = form.querySelector('.ir'), erro = form.querySelector('.erro'), t = b.textContent;
+    erro.textContent = ''; b.disabled = true; b.textContent = 'Um instante';
+    try { await acao(); } catch (e) { if (e.status === 401 && form.id === 'f-trocar') saiu(e.message); else erro.textContent = e.message; }
+    b.disabled = false; b.textContent = t;
+  });
+}
+envia($('f-entrar'), async () => {
+  const r = await chama('POST', '/entrar', { email: $('email').value, senha: $('senha').value });
+  $('t-email').value = $('email').value.trim(); guarda(r.token, r.trocar);
+  if (r.trocar) telaTroca(); else await abre();
+});
+envia($('f-trocar'), async () => {
+  const r = await chama('POST', '/senha', { atual: $('atual').value, nova: $('nova').value });
+  guarda(r.token); await abre();
+});
+document.querySelectorAll('[data-ver]').forEach((b) => b.addEventListener('click', () => { const i = $(b.dataset.ver), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; }));
+$('b-senha').addEventListener('click', telaTroca);
+$('t-volta').addEventListener('click', () => tela('painel'));
+$('b-sair').addEventListener('click', async () => { await chama('POST', '/sair', {}).catch(() => {}); saiu(); });
+if (token) abre(); else tela('entrar');
+</script>
+</body>
+</html>
